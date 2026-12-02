@@ -19,7 +19,7 @@ On November 25, 2026, Vinicius confirmed his work on Protheus database migration
 
 Vinicius also confirmed Python scripting for servers, support for physical servers and Linux environments, administrative automation, programming instruction, AI in teaching, and harness engineering for AI at SESI.
 
-The reception system replaced the front desk’s paper log and spreadsheets for visitors and fleet movements. The owner’s technical report identifies a modular Node.js application, a local SQLite system of record, and a one-way SQL Server reporting mirror. The Ciplafe experience includes a front desk screenshot with sample data and public-facing navigation. The AI review uses a fictional overnight trip to demonstrate the acceptance test in the browser.
+The reception system replaced the front desk’s paper log and spreadsheets for visitors and fleet movements. The owner’s technical report identifies a modular Node.js application, a local SQLite system of record, and a one-way SQL Server reporting mirror. The AI review uses a fictional overnight trip to demonstrate the acceptance test in the browser.
 
 ## Learning badges
 

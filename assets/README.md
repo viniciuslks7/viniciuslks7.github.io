@@ -18,8 +18,6 @@ Os cinco cartões usam imagens WebP de 1200 × 660 px nesta pasta.
 
 Ao trocar uma capa, atualize a descrição em português em `index.html` e em inglês em `js/main.js`. Se mudar o nome do arquivo, ajuste também a lista de arquivos distribuídos. [Script de build](../scripts/build.mjs)
 
-A experiência profissional na Ciplafe usa `recepcao-ciplafe.webp`, uma captura de 1920 × 920 px da tela da portaria com dados fictícios. A mesma imagem aparece na ficha e pode ser ampliada.
-
 ## Currículos para download
 
 O botão de currículo acompanha o idioma do site. Para atualizar a versão publicada, substitua o PDF em português e o PDF em inglês nos respectivos caminhos.

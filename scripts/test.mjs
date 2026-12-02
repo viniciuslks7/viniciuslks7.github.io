@@ -173,27 +173,12 @@ try {
   const retsuPortuguese = await retsuSummary.innerText();
   const reception = page.locator("#ciplafe-projetos article#recepcao-ciplafe");
   assert.equal(await page.locator('#projects #recepcao-ciplafe, [data-filter="internos"]').count(), 0);
-  await page.locator('#como-trabalho-com-ia a[href="#recepcao-ciplafe"]').click();
-  assert.equal(new URL(page.url()).hash, "#recepcao-ciplafe");
   assert(await reception.isVisible());
   const receptionText = await reception.innerText();
   for (const term of ["Node.js", "SQLite", "SQL Server", "Excel", "frota"]) assert(receptionText.includes(term));
-  assert.equal(await reception.locator("img").count(), 1);
-  const receptionProof = reception.locator("#recepcao-abrir");
-  assert.equal(await receptionProof.getAttribute("href"), "assets/recepcao-ciplafe.webp");
-  await receptionProof.click();
-  const imageViewer = page.locator("#recepcao-imagem");
-  assert(await imageViewer.isVisible());
-  const zoom = imageViewer.locator("#recepcao-zoom");
-  assert.equal(await zoom.getAttribute("aria-pressed"), "false");
-  await zoom.click();
-  assert.equal(await zoom.getAttribute("aria-pressed"), "true");
-  await zoom.click();
-  assert.equal(await zoom.getAttribute("aria-pressed"), "false");
-  await page.keyboard.press("Escape");
-  assert(await imageViewer.isHidden());
-  assert(await receptionProof.evaluate(link => link === document.activeElement));
-  pass("The AI example links to the Ciplafe reception experience, where its screenshot zooms and restores focus");
+  assert.equal(await reception.locator("img, a").count(), 0);
+  assert.equal(await page.locator("#recepcao-imagem").count(), 0);
+  pass("The Ciplafe reception case is presented as text under professional experience");
   await page.locator('[data-filter="all"]').click();
   assert.equal(await page.locator(".project-card:visible").count(), 5);
   assert.equal(await page.locator("#project-count").innerText(), "05 PROJETOS");
@@ -235,6 +220,8 @@ try {
     if (id === "santuario-retsu") {
       assert.match(await page.locator("#project-dialog-title").innerText(), /Retsu/i);
       assert(await page.locator(`#project-dialog a[href="${retsuRepo}"]`).isVisible());
+      assert(await page.locator('#project-dialog a[href$="DesertEnvironment.tsx"]').isVisible());
+      assert(await page.locator('#project-dialog a[href$="docs/research.md"]').isVisible());
     }
     if (id === "auxilium") {
       assert(await page.locator('#project-dialog a[href="https://github.com/viniciuslks7/Aulas-de-React"]').isVisible());
@@ -325,7 +312,10 @@ try {
   assert.equal(await page.locator("#keel-entry-count").textContent(), "0");
   pass("Keel distinguishes an identical retry from a conflicting amount and preserves the ledger across language changes");
   const agentReview = page.locator("#como-trabalho-com-ia .agent-case");
-  assert(await agentReview.locator('a[href="#recepcao-ciplafe"]').isVisible());
+  assert.equal(await agentReview.locator('a[href="#recepcao-ciplafe"]').count(), 0);
+  const agentTools = page.locator('[data-i18n="agentTools"]');
+  assert.match(await agentTools.textContent(), /Cursor como IDE.*Codex e Claude Code/);
+  assert.doesNotMatch(await page.locator("main").textContent(), /Antigravity|GitHub Copilot/i);
   const fleetCase = agentReview.locator("#revisao-frota");
   await fleetCase.locator("summary").press("Enter");
   assert.match(await fleetCase.innerText(), /AGENTS\.md/);
@@ -390,9 +380,8 @@ try {
   assert(englishCovers.every((description, index) => description.trim() && description !== portugueseCovers[index]));
   assert.match(await agentReview.innerText(), /following day[\s\S]*both dates/i);
   assert.match(await reception.innerText(), /fleet/i);
-  await receptionProof.click();
-  assert.equal(await zoom.innerText(), "Original size");
-  await page.keyboard.press("Escape");
+  assert.match(await agentTools.textContent(), /Cursor as my IDE.*Codex and Claude Code/);
+
   assert.equal(await page.locator(".course-spotlight").getAttribute("id"), latestBadge.id);
   assert.equal(await page.locator(".course-spotlight time").getAttribute("datetime"), latestBadge.issued);
   assert.equal((await page.locator(".course-spotlight .course-description p").textContent()).trim(), latestBadge.en);
@@ -603,14 +592,11 @@ try {
       .count(),
     1,
   );
-  assert.equal(await page.locator(".repository-row").count(), 4);
-  assert(await page.locator(`.repository-row a[href="${retsuRepo}"]`).isVisible());
-  assert(
-    (await page.locator("#github").innerText()).includes("Analytics-Dashboard"),
-  );
+  assert.equal(await page.locator("section#github, .repository-row").count(), 0);
+  assert.equal(await page.locator("#projects #github a").getAttribute("href"), "https://github.com/viniciuslks7?tab=repositories");
   assert.equal(await page.locator(".work-details details[open]").count(), 1);
   pass(
-    "Visible GitHub profile, repository index and detailed work context",
+    "GitHub links and professional experience remain without a repeated repository index",
   );
   await page.locator(".work-details details").nth(1).locator("summary").click();
   assert(
@@ -1587,13 +1573,9 @@ try {
   }
   assert.equal(coverSources.size, 5);
   const staticReception = noJS.locator("#ciplafe-projetos #recepcao-ciplafe");
-  assert(await staticReception.locator('a[href="assets/recepcao-ciplafe.webp"]').isVisible());
-  const receptionCover = staticReception.locator('img[src$="assets/recepcao-ciplafe.webp"]');
-  await receptionCover.scrollIntoViewIfNeeded();
-  await receptionCover.evaluate(image => image.decode());
-  assert(await receptionCover.evaluate(image => image.naturalWidth > 0));
+  assert(await staticReception.isVisible());
+  assert.equal(await staticReception.locator("img, a").count(), 0);
   assert(await noJS.locator('[data-project="auxilium"] a[href="https://github.com/viniciuslks7/Aulas-de-React"]').isVisible());
-  assert(await noJS.locator('#como-trabalho-com-ia a[href="#recepcao-ciplafe"]').isVisible());
   const staticReview = noJS.locator("#revisao-frota");
   await staticReview.locator("summary").press("Enter");
   const reviewText = await staticReview.innerText();

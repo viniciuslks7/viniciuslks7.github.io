@@ -17,7 +17,7 @@ Vinicius's bilingual portfolio presents his backend projects, work experience an
 - Layered papercraft dragon anatomy: overlapping scales, antlers, facial planes, mane, whiskers, plated joints/claws, and tail folds
 - Static close-up illustration inspector with face, armor/claws, tail, and whole-dragon views
 - A searchable catalog of 59 learning and participation records, including the Claude 101 completion badge issued by Claude Academy (Anthropic) on October 28, 2026, with its original artwork and issuer verification link
-- Rich visible experience details and a dedicated GitHub repository chapter
+- Rich visible experience details
 - Four-layer architecture explorer with inspectable illustrative code and request tracing
 - Hidden keyboard/touch margin panels and a local bug-hunt extra
 - Real email link, working clipboard copy, GitHub, and LinkedIn
@@ -56,7 +56,7 @@ Pull requests validate their actual head SHA, rather than borrowing an approval 
 
 `npm run test:security` exercises the gate's trusted identity, exact commit selection, polling, API errors and main-only deployment restrictions without using credentials or making network requests. See [docs/SECURITY-GATE.md](docs/SECURITY-GATE.md) for operational limits.
 
-The build includes the five WebP project covers and a separate sample-data screenshot for the Ciplafe experience. It also copies the portrait, illustrations, public badge artwork, local fonts and the two public résumés in `assets/cv/`. The résumé download follows the selected site language, including in the standalone preview. See the [asset list](scripts/build.mjs).
+The build includes the five WebP project covers. It also copies the portrait, illustrations, public badge artwork, local fonts and the two public résumés in `assets/cv/`. The résumé download follows the selected site language, including in the standalone preview. See the [asset list](scripts/build.mjs).
 
 ## Content and sources
 

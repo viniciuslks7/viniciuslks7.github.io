@@ -123,12 +123,11 @@
     fleetReturn: "Return",
     fleetLocalNote: "Portfolio example with fictional data. The test runs in memory in your browser.",
     fleetRun: "Run the test",
-    receptionReviewLink: "Explore the Ciplafe reception system",
     agentMethodMore: "Tools and how I use them",
     agentInstructionsTitle: "Instructions, skills, and MCP",
     agentInstructions: "I write <code>AGENTS.md</code> and <code>CLAUDE.md</code> files that set the project scope, repository conventions, and verification commands. I turn recurring procedures into skills and use MCP to connect agents to the tools and data each task needs.",
     agentToolsTitle: "Development environments",
-    agentTools: "I delegate tasks to agents in Antigravity, Codex and Claude Code. In Cursor and GitHub Copilot, I use editor context to compare implementations and review changes.",
+    agentTools: "I use Cursor as my IDE and work with Codex and Claude Code to investigate code, implement changes, and review the results.",
     resumeDownload: "Download résumé (PDF)",
     philosophyFooter: "LEARNING IS PART OF THE PROCESS.",
     projectsKicker: "CASE STUDIES",
@@ -139,11 +138,6 @@
     filterAll: "All",
     filterMobile: "Mobile",
     filterData: "Data",
-    receptionName: "Ciplafe Reception",
-    receptionOpen: "Enlarge the front desk screenshot with sample data",
-    receptionImageCaption: "Front desk with sample data. Three visitors are on site and one vehicle is out.",
-    receptionZoom: "Original size",
-    receptionImageLabel: "Front desk screenshot",
     keelKind: "Transactional backend",
     keelSummary: "I implemented double-entry transfers. Retrying the same request returns the original receipt without debiting the account again.",
     readCase: "How it was built",
@@ -175,8 +169,7 @@
     retsuKind: "3D exploration",
     retsuSummary: "I built the Retsu clan’s dunes in code. Come for the view, explore the nine blades or follow Lia to the ruined archive.",
     retsuDemo: "Enter the 3D sanctuary",
-    browseSource: "Browse the repository index",
-    allRepositories: "All repositories",
+    allRepositories: "All repositories on GitHub",
     sandboxKicker: "LOCAL LAB",
     sandboxTitle: "Make a request.<br>See the reasoning.",
     sandboxIntro:
@@ -284,24 +277,6 @@
       "I built backend services for educational applications and internal systems using Python and PostgreSQL.",
     workSesi2:
       "I wrote Python scripts for server tasks, automated administrative workflows, and supported physical servers and Linux and Windows environments.",
-    githubKicker: "GITHUB",
-    githubTitle: "Repository index",
-    githubIntro:
-      "Explore an architecture decision, the API tests, a delivery chart or the code that draws the Retsu desert.",
-    githubProfile: "Visit my profile",
-    repoKeel:
-      "The architecture records explain why balances come from ledger entries and how the system handles simultaneous transfers.",
-    repoStarwars:
-      "The tests show how the API validates SWAPI data and organizes characters, planets, and starships.",
-    repoAnalytics:
-      "A dashboard for restaurants to track sales and delivery times. Its React component turns delivery metrics into an ECharts visualization.",
-    repoDecisions: "Architecture decisions ↗︎",
-    repoDemo: "Browser demo ↗︎",
-    repoTests: "Explore the tests ↗︎",
-    repoChart: "Chart source ↗︎",
-    repoRetsu: "See how the dunes and the light in the sky shape the desert you visit in the demo.",
-    retsuSceneSource: "Desert scene code",
-    retsuArtNotes: "Art direction",
     architectureKicker: "KEEL · LOCAL DEMO",
     architectureTitle: "What does the<br>request key protect?",
     architectureIntro:
@@ -641,10 +616,20 @@
       tags: ["Three.js", "React Three Fiber", "TypeScript"],
       repo: "https://github.com/viniciuslks7/santuario-retsu",
       demo: "https://viniciuslks7.github.io/santuario-retsu/",
-      evidence: {
-        href: "https://viniciuslks7.github.io/santuario-retsu/?eco=archive",
-        pt: "Seguir a pista de Lia no arquivo", en: "Follow Lia’s clue in the archive",
-      },
+      evidence: [
+        {
+          href: "https://viniciuslks7.github.io/santuario-retsu/?eco=archive",
+          pt: "Seguir a pista de Lia no arquivo", en: "Follow Lia’s clue in the archive",
+        },
+        {
+          href: "https://github.com/viniciuslks7/santuario-retsu/blob/main/frontend/src/components/scene/DesertEnvironment.tsx",
+          pt: "Código do deserto", en: "Desert scene code",
+        },
+        {
+          href: "https://github.com/viniciuslks7/santuario-retsu/blob/main/docs/research.md",
+          pt: "Direção artística", en: "Art direction",
+        },
+      ],
       pt: {
         summary: "Uma expedição de fantasia sobre memória, juramentos e o que um clã deixa para quem vem depois. As histórias estão espalhadas pelo deserto.",
         challenge: "Como contar a história de um lugar que a pessoa pode visitar em qualquer ordem? O primeiro convite é olhar em volta. Cada objeto dá uma razão para chegar mais perto.",
@@ -673,10 +658,6 @@
   };
   function applyLanguage() {
     document.documentElement.lang = language === "en" ? "en" : "pt-BR";
-    $("#portaria-viewport img").alt = t(
-      "Há atalhos para chegadas e saídas, listas de visitas e veículos, e uma tabela com os movimentos do dia.",
-      "Arrival and departure shortcuts sit above separate visitor and vehicle lists and a table of the day’s movements.",
-    );
     $$("[data-i18n]").forEach((node) => {
       node.innerHTML = translate(node.dataset.i18n);
     });
@@ -956,26 +937,6 @@
     storage.set("vo-analytics-orders", analyticsOrders.value);
     renderAnalyticsDemo();
   });
-  const receptionTrigger = $("#recepcao-abrir");
-  const receptionViewer = $("#recepcao-imagem");
-  const receptionViewport = $("#portaria-viewport");
-  const receptionZoom = $("#recepcao-zoom");
-  function setReceptionZoom(enabled) {
-    receptionZoom.setAttribute("aria-pressed", String(enabled));
-    receptionViewport.classList.toggle("is-zoomed", enabled);
-    receptionViewport.scrollTo(0, 0);
-  }
-  receptionTrigger.setAttribute("aria-haspopup", "dialog");
-  receptionTrigger.setAttribute("aria-controls", receptionViewer.id);
-  receptionTrigger.addEventListener("click", (event) => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    setReceptionZoom(false);
-    openDialog(receptionViewer);
-  });
-  receptionZoom.addEventListener("click", () => {
-    setReceptionZoom(receptionZoom.getAttribute("aria-pressed") !== "true");
-  });
   function revealLinkedProject() {
     const target = document.getElementById(location.hash.slice(1));
     if (!target?.closest(".project-card[hidden]")) return;
@@ -1028,11 +989,12 @@
     const data = project[language];
     const demoLabel = project.demoLabel?.[language] || t("Experimentar a demo", "Try the demo");
     const repoLabel = project.repoLabel?.[language] || t("Explorar no GitHub", "Explore on GitHub");
-    const evidence = project.evidence
-      ? `<a class="text-button" href="${project.evidence.href}" target="_blank" rel="noopener noreferrer">${project.evidence[language]} ↗</a>`
-      : "";
+    const sources = Array.isArray(project.evidence) ? project.evidence : [project.evidence];
+    const evidence = sources.filter(Boolean).map(source =>
+      `<a class="text-button" href="${source.href}" target="_blank" rel="noopener noreferrer">${source[language]} ↗</a>`
+    ).join("");
     $("#project-dialog-content").innerHTML =
-      `<p class="chapter-kicker">CASE_${project.number} / ${project.category}</p><h2 id="project-dialog-title">${data.title ?? project.title}</h2><p class="dossier-subtitle">${data.summary}</p><ul class="tags">${project.tags.map((tag) => `<li>${tag}</li>`).join("")}</ul><div class="dossier-grid"><div><h3>${t("01 / O DESAFIO", "01 / THE CHALLENGE")}</h3><p>${data.challenge}</p></div><div><h3>${t("02 / AS DECISÕES", "02 / THE DECISIONS")}</h3><ul>${data.decisions.map((item) => `<li>${item}</li>`).join("")}</ul></div><div><h3>${t("03 / A IMPLEMENTAÇÃO", "03 / THE IMPLEMENTATION")}</h3><p>${data.implementation}</p></div><div><h3>${t("04 / PARA CONFERIR", "04 / THE EVIDENCE")}</h3><p>${data.proof}</p>${evidence}</div></div><p class="dossier-footnote">${data.note}</p><div class="dialog-actions">${project.demo ? `<a class="button button-primary" href="${project.demo}" target="_blank" rel="noopener noreferrer">${demoLabel} ↗︎</a>` : ""}${project.repo ? `<a class="button button-light" href="${project.repo}" target="_blank" rel="noopener noreferrer">${repoLabel} ↗︎</a>` : `<a class="button button-primary" href="mailto:vinicius.oliveiratwt@gmail.com">${t("Conversar sobre o projeto", "Talk about the project")} ↗︎</a>`}</div>`;
+      `<p class="chapter-kicker">CASE_${project.number} / ${project.category}</p><h2 id="project-dialog-title">${data.title ?? project.title}</h2><p class="dossier-subtitle">${data.summary}</p><ul class="tags">${project.tags.map((tag) => `<li>${tag}</li>`).join("")}</ul><div class="dossier-grid"><div><h3>${t("01 / O DESAFIO", "01 / THE CHALLENGE")}</h3><p>${data.challenge}</p></div><div><h3>${t("02 / AS DECISÕES", "02 / THE DECISIONS")}</h3><ul>${data.decisions.map((item) => `<li>${item}</li>`).join("")}</ul></div><div><h3>${t("03 / A IMPLEMENTAÇÃO", "03 / THE IMPLEMENTATION")}</h3><p>${data.implementation}</p></div><div><h3>${t("04 / PARA CONFERIR", "04 / THE EVIDENCE")}</h3><p>${data.proof}</p><div class='dossier-evidence'>${evidence}</div></div></div><p class="dossier-footnote">${data.note}</p><div class="dialog-actions">${project.demo ? `<a class="button button-primary" href="${project.demo}" target="_blank" rel="noopener noreferrer">${demoLabel} ↗︎</a>` : ""}${project.repo ? `<a class="button button-light" href="${project.repo}" target="_blank" rel="noopener noreferrer">${repoLabel} ↗︎</a>` : `<a class="button button-primary" href="mailto:vinicius.oliveiratwt@gmail.com">${t("Conversar sobre o projeto", "Talk about the project")} ↗︎</a>`}</div>`;
   }
   const projectDialog = $("#project-dialog");
   const caseTriggers = new Map($$("[data-project-open]").map((link) => [link.dataset.projectOpen, link]));
@@ -1460,6 +1422,8 @@
       if (heading) {
         heading.tabIndex = -1;
         heading.focus({ preventScroll: true });
+      } else {
+        $("a[href]", section)?.focus({ preventScroll: true });
       }
       section.scrollIntoView({
         behavior: motionDisabled ? "instant" : "smooth",
@@ -1759,8 +1723,11 @@
     readPaused: false,
     variant: 0,
     launch: null,
+    releasePose: null,
     landed: false,
+    exited: false,
     lastDelivered: null,
+    deliveryBeforeFlight: null,
   };
   let dragonGreetingTimer;
   let activeBadge;
@@ -1787,12 +1754,13 @@
     const dockTop = dock.top - bounds.top;
     const releaseY = stacked
       ? Math.max(y + 22, Math.min(dockTop - 185 * scale - 60 + (targetY - dockTop) * 0.1, 108))
-      : Math.max(y - 18, Math.min(144, targetY - 110 * scale - 16));
+      : Math.max(y - 18, Math.min(112, targetY - 110 * scale - 16));
     return { width: stage.clientWidth, scale, y, endX, releaseX, releaseY,
       startX: -1000 * scale, exitX: stage.clientWidth + 50 };
   }
-  const caravanTransform = (x, y, m, bank = 0) =>
-    `translate(${x}px,${y}px) scale(${m.scale}) translate(525px,135px) rotate(${bank}deg) translate(-525px,-135px)`;
+  function caravanTransform(x, y, m, bank = 0) {
+    return `translate(${x}px,${y}px) scale(${m.scale}) translate(525px,135px) rotate(${bank}deg) translate(-525px,-135px)`;
+  }
   function dragonBadge() {
     return (
       badgeData.find((badge) => badge.id === dragon.selected) || badgeData[0]
@@ -1917,6 +1885,11 @@
     dragon.animations = [];
     dragon.travel = null;
     dragon.launch = null;
+    dragon.releasePose = null;
+    const stage = $("#dragon-stage");
+    delete stage.dataset.launchOrigin;
+    delete stage.dataset.launchCredential;
+    delete stage.dataset.landingContinuity;
     const target = $("[data-slot-destination]");
     if (target) clearFolderPose(target);
     $("#dragon-flight-layer").replaceChildren();
@@ -1928,7 +1901,7 @@
     $("#dragon-spine-fill").setAttribute("d", baseline);
     dragon.metrics = dragonMetrics();
     $("#dragon-caravan").style.transform = caravanTransform(
-      dragon.metrics.endX,
+      dragon.exited ? dragon.metrics.exitX : dragon.metrics.endX,
       dragon.metrics.y,
       dragon.metrics,
     );
@@ -1936,6 +1909,7 @@
   function resetDragon() {
     cancelDragonMotion();
     dragon.state = "ready";
+    dragon.exited = false;
     dragon.lastDelivered = null;
     delete $("#dragon-stage").dataset.landedCredential;
     $$("[data-delivered-badge]").forEach((slot) => slot.removeAttribute("data-delivered-badge"));
@@ -1961,17 +1935,21 @@
     [919, 100],
     [990, 94],
   ];
-  const waveCycle = 3000;
+  // These cuts are inside the artwork's original overlaps. Give both
+  // sides of each cut the same displacement so the skin cannot pull apart.
+  const dragonSeams = [230, 404, 565, 673, 755, 863, 951, 1010, 1232];
+  const waveCycle = 2750;
+  const flightSamples = 240;
   const releaseAt = 0.55, receivedAt = 0.71;
   function dragonWave(x, time) {
-    const length = 875, tau = Math.PI * 2;
+    const length = 790, tau = Math.PI * 2;
     const position = (x - 230) / length;
     const phase = tau * (time / waveCycle - position) + dragon.variant * 0.6;
-    // A quiet head leads the turn. Amplitude increases down the spine; the second
-    // harmonic sharpens the crest without a kink where one joint meets the next.
-    const amplitude = 12 + 22 * position;
-    const wave = Math.sin(phase) + 0.16 * Math.sin(2 * phase + 0.7);
-    const derivative = Math.cos(phase) + 0.32 * Math.cos(2 * phase + 0.7);
+    // Keep the leading head steady and let the bends build toward the tail.
+    const amplitude = 12 + 27 * position + 8 * position ** 2;
+    const amplitudeSlope = 27 + 16 * position;
+    const wave = Math.sin(phase) + 0.12 * Math.sin(2 * phase + 0.7);
+    const derivative = Math.cos(phase) + 0.24 * Math.cos(2 * phase + 0.7);
     // The snout sights the pocket first. The neck follows and settles while
     // the rear of the body still carries the travelling wave.
     const p = time / dragon.duration;
@@ -1981,7 +1959,7 @@
     const brace = cue * nearHead;
     return {
       y: amplitude * wave * (1 - .89 * brace) + 35 * brace,
-      angle: Math.atan((22 * wave - tau * amplitude * derivative) / length) * 180 / Math.PI
+      angle: Math.atan((amplitudeSlope * wave - tau * amplitude * derivative) / length) * 180 / Math.PI
         * (1 - .89 * brace) - 18 * brace,
     };
   }
@@ -2019,22 +1997,16 @@
       return { x: value(1), y: value(2), bank: value(3) };
     };
   }
-  function waveFrames(sample) {
-    return Array.from({ length: 65 }, (_, i) => ({
-      transform: sample((i / 64) * waveCycle),
-      offset: i / 64,
-    }));
-  }
-  function journeyFrames(sample) {
-    return Array.from({ length: 241 }, (_, i) => {
-      const offset = i / 240;
-      return { transform: sample(offset * dragon.duration, offset), offset };
+  function flightFrames(sample, samples) {
+    return Array.from({ length: samples + 1 }, (_, index) => {
+      const progress = index / samples;
+      return { transform: sample(progress * dragon.duration, progress), offset: progress };
     });
   }
   function updateDragonRibbon(time) {
-    const points = [[245, 135], ...dragonAnchors].map(([x, y]) => [
+    const points = [[245, 135], ...dragonAnchors].map(([x, y], index) => [
       x,
-      y + dragonWave(x, time).y,
+      y + dragonSectionPose(Math.max(0, index - 1), x, time).y,
     ]);
     let d = `M${points[0][0]} ${points[0][1].toFixed(2)}`;
     for (let i = 0; i < points.length - 1; i++) {
@@ -2047,20 +2019,22 @@
     $("#dragon-spine-link").setAttribute("d", d);
     $("#dragon-spine-fill").setAttribute("d", d);
   }
-  function dragonTick() {
-    dragon.raf = 0;
-    if (!dragon.travel) return;
-    const time = dragon.travel.currentTime || 0;
+  function renderDragonFrame(time) {
     const previous = dragon.progress;
-    dragon.progress = Math.min(1, Math.max(0, time / dragon.duration));
+    dragon.progress = unit(time / dragon.duration);
     const percent = Math.round(dragon.progress * 100);
     if (percent !== Math.round(previous * 100)) {
       $("#dragon-scrub").value = String(percent);
       $("#dragon-progress").value = percent + "%";
     }
-    updateDragonRibbon(time);
     applyDragonDelivery();
+    updateDragonRibbon(time);
     if (flightPhase(previous) !== flightPhase(dragon.progress)) updateDragonStatus();
+  }
+  function dragonTick() {
+    dragon.raf = 0;
+    if (!dragon.travel) return;
+    renderDragonFrame(dragon.travel.currentTime || 0);
     if (dragon.state === "walking" && dragon.travel.playState === "running")
       dragon.raf = requestAnimationFrame(dragonTick);
   }
@@ -2068,6 +2042,86 @@
   function smooth(n) {
     const t = unit(n);
     return t * t * (3 - 2 * t);
+  }
+  function poseTranslation(pose, turn = pose.angle) {
+    return `translateY(${pose.y}px) rotate(${turn}deg)`;
+  }
+  function dragonSectionPose(index, x, time) {
+    const left = dragonSeams[index];
+    const right = dragonSeams[index + 1];
+    const offset = dragonWave(left, time).y;
+    const slope = (dragonWave(right, time).y - offset) / (right - left);
+    return {
+      y: offset + slope * (x - left),
+      angle: Math.atan(slope) * 180 / Math.PI,
+    };
+  }
+  function dragonSkinTransform(index, pivot, time) {
+    const pose = dragonSectionPose(index, pivot, time);
+    return `translateY(${pose.y}px) skewY(${pose.angle}deg)`;
+  }
+
+  function animateDragonSpine(track) {
+    $$(".dragon-segment").forEach((segment, index) => {
+      const [joint] = dragonAnchors[index];
+      track(segment, time => dragonSkinTransform(index, joint, time));
+    });
+  }
+  function animateDragonHead(track) {
+    track($(".dragon-head"), time => {
+      const neck = dragonWave(230, time);
+      return poseTranslation(neck, neck.angle * 0.8);
+    });
+  }
+  function animateDragonPaws(track) {
+    $$(".dragon-limb").forEach(limb => {
+      const fore = limb.dataset.leg.startsWith("fore");
+      const far = limb.dataset.leg.endsWith("far");
+      const jointX = parseFloat(limb.style.transformOrigin);
+      const section = fore ? 0 : 4;
+      const lag = (far ? 0.014 : 0) + (fore ? 0 : 0.055);
+      track(limb, (time, progress) => {
+        const joint = dragonSectionPose(section, jointX, time);
+        const reach = smooth((progress - 0.39 - lag) / 0.095);
+        const retract = smooth((progress - releaseAt - lag) / 0.105);
+        const extension = reach * (1 - retract);
+        const idle = 7 * Math.sin((time / waveCycle) * 2 * Math.PI - (far ? 1.6 : 0));
+        const curl = (fore ? -37 : 33) + extension * (fore ? 38 : -15)
+          + idle * (1 - extension);
+        return poseTranslation(joint, curl + joint.angle);
+      });
+    });
+  }
+  function animateDragonTail(track) {
+    track($(".dragon-tail"), time => dragonSkinTransform(dragonAnchors.length, dragonAnchors.at(-1)[0], time));
+  }
+  function animateDragonDetails(track) {
+    const oscillate = (amplitude, lag) => time => {
+      const phase = (time / waveCycle) * 2 * Math.PI - lag;
+      return `rotate(${amplitude * Math.sin(phase)}deg)`;
+    };
+    [
+      [".dragon-whisker", 8, 0.6],
+      [".dragon-mane", 5, 0.85],
+      [".dragon-beard", 7, 1.05],
+      [".dragon-tail-tassel", 10, 1.55],
+    ].forEach(([selector, amplitude, lag]) => track($(selector), oscillate(amplitude, lag), flightSamples / 2));
+    $$(".dragon-fin").forEach((fin, index) => track(fin, oscillate(4, index * 0.6 + 0.8), flightSamples / 2));
+  }
+  function cargoTransform(section, route, time, progress) {
+    const [joint] = dragonAnchors[section];
+    const body = dragonSectionPose(section, joint, time);
+    const bank = route(Math.max(0, progress - 0.014)).bank;
+    const elapsed = Math.max(0, time - dragon.duration * releaseAt) / 1000;
+    const recoil = 9 * Math.exp(-1.6 * elapsed) * Math.sin(5.9 * elapsed);
+    const swing = -0.78 * bank - 0.40 * dragonWave(joint, time - 180).angle + recoil;
+    return poseTranslation({ y: body.y * 1050 / 1240, angle: swing });
+  }
+  function animateDragonCargo(track, route) {
+    $$(".cargo-hinge").forEach(hinge => {
+      const section = Number(hinge.dataset.cargoSegment);
+      track(hinge, (time, progress) => cargoTransform(section, route, time, progress));
+    });
   }
   function clearFolderPose(slot) {
     for (const property of ["--flap-angle", "--pocket-dip", "--ink-impact"]) {
@@ -2086,27 +2140,54 @@
     slot.style.setProperty("--pocket-dip", (tap * 5).toFixed(2) + "px");
     slot.style.setProperty("--ink-impact", Math.sin(Math.PI * unit(reception / 0.5)).toFixed(3));
   }
+  function sampleDragonRelease(route, metrics) {
+    const hinge = $(".cargo-hinge");
+    const source = $(".mail-packet", hinge);
+    const hingeStyle = getComputedStyle(hinge);
+    const [pivotX, pivotY] = hingeStyle.transformOrigin.split(" ").map(parseFloat);
+    const left = parseFloat(hingeStyle.left), top = parseFloat(hingeStyle.top);
+    // Read the unanimated mount once, before the flight tracks are installed.
+    const layer = $("#dragon-flight-layer").getBoundingClientRect();
+    const art = source.getBoundingClientRect();
+    const restTransform = getComputedStyle($("#dragon-caravan")).transform;
+    const rest = new DOMMatrix(restTransform === "none" ? undefined : restTransform);
+    const mount = rest.inverse().transformPoint(new DOMPoint(
+      art.left + art.width / 2 - layer.left,
+      art.top + art.height / 2 - layer.top,
+    ));
+    const section = Number(hinge.dataset.cargoSegment);
+    const carriage = progress => {
+      const pose = route(progress);
+      const body = new DOMMatrix(caravanTransform(pose.x, pose.y, metrics, pose.bank));
+      const tether = new DOMMatrix(cargoTransform(section, route, progress * dragon.duration, progress));
+      return body.translate(left + pivotX, top + pivotY)
+        .multiply(tether).translate(-pivotX, -pivotY);
+    };
+    const matrix = carriage(releaseAt);
+    const packet = new DOMPoint(mount.x - left, mount.y - top);
+    const center = matrix.transformPoint(packet);
+    const sampleStep = 1 / flightSamples;
+    const before = carriage(releaseAt - sampleStep).transformPoint(packet);
+    const after = carriage(releaseAt + sampleStep).transformPoint(packet);
+    const velocityScale = (receivedAt - releaseAt) / (2 * sampleStep);
+    const width = source.offsetWidth * Math.hypot(matrix.a, matrix.b);
+    const height = source.offsetHeight * Math.hypot(matrix.c, matrix.d);
+    return {
+      x: center.x, y: center.y, width, height,
+      vx: (after.x - before.x) * velocityScale,
+      vy: (after.y - before.y) * velocityScale,
+      angle: Math.atan2(matrix.b, matrix.a) * 180 / Math.PI,
+    };
+  }
   function launchDragonCredential() {
     const source = $(".cargo-hinge .mail-packet");
     const layer = $("#dragon-flight-layer");
-    const stage = layer.getBoundingClientRect();
-    // Seeking straight into a handoff should find the same release position as playback.
-    const time = dragon.travel.currentTime;
-    const jumped = Math.abs(dragon.progress - releaseAt) > 0.003;
-    if (jumped) dragon.animations.forEach((a) => { a.currentTime = releaseAt * dragon.duration; });
-    const rect = source.getBoundingClientRect();
-    const vehicle = new DOMMatrix(getComputedStyle($("#dragon-caravan")).transform);
-    const hinge = new DOMMatrix(getComputedStyle(source.closest(".cargo-hinge")).transform);
-    const matrix = vehicle.multiply(hinge);
-    if (jumped) dragon.animations.forEach((a) => { a.currentTime = time; });
-
-    const width = source.offsetWidth * Math.hypot(matrix.a, matrix.b);
-    const height = source.offsetHeight * Math.hypot(matrix.c, matrix.d);
+    const pose = dragon.releasePose;
     const card = source.cloneNode(true);
     card.classList.add("dragon-flight-card");
     card.setAttribute("aria-hidden", "true");
-    card.style.width = width + "px";
-    card.style.height = height + "px";
+    card.style.width = pose.width + "px";
+    card.style.height = pose.height + "px";
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     svg.setAttribute("class", "courier-streaks");
     svg.setAttribute("aria-hidden", "true");
@@ -2114,39 +2195,57 @@
     svg.append(trail);
     layer.replaceChildren(svg, card);
     dragon.launch = {
-      card, trail, width, height,
-      x: rect.left + rect.width / 2 - stage.left,
-      y: rect.top + rect.height / 2 - stage.top,
-      angle: Math.atan2(matrix.b, matrix.a) * 180 / Math.PI,
+      ...pose, card, trail,
       target: $("[data-slot-art]", dragonSlot()),
     };
+    const radians = pose.angle * Math.PI / 180;
+    const boundsWidth = Math.abs(pose.width * Math.cos(radians)) + Math.abs(pose.height * Math.sin(radians));
+    const boundsHeight = Math.abs(pose.width * Math.sin(radians)) + Math.abs(pose.height * Math.cos(radians));
     $("#dragon-stage").dataset.launchOrigin = JSON.stringify({
-      x: rect.left - stage.left, y: rect.top - stage.top, width: rect.width,
+      x: pose.x - boundsWidth / 2, y: pose.y - boundsHeight / 2, width: boundsWidth,
     });
     $(".cargo-hinge").style.visibility = "hidden";
     $("#dragon-stage").dataset.launchCredential = dragon.selected;
   }
-  function courierPoint(f, targetX, targetY, progress) {
-    // Leave the envelope suspended under the open claw for a beat, then
-    // settle over the real seal before its folder closes around it.
-    const t = smooth((progress - .105) / .78), u = 1 - t;
-    const dx = targetX - f.x, dy = targetY - f.y;
-    const lift = Math.min(90, Math.max(32, Math.hypot(dx, dy) * 0.26));
-    const crest = Math.max(12, Math.min(f.y, targetY) - lift);
-    // The bridle imparts forward momentum, even when the pocket is behind
-    // the guardian. The letter banks around its destination and drops in.
-    const lead = Math.min(100, Math.max(34, Math.abs(dx) * 0.38));
-    const overshoot = Math.min(30, Math.abs(dx) * 0.1 + 10);
-    const x = u**3*f.x + 3*u*u*t*(f.x + lead) + 3*u*t*t*(targetX + overshoot) + t**3*targetX;
-    const y = u**3*f.y + 3*u*u*t*crest + 3*u*t*t*(targetY - lift) + t**3*targetY;
-    return { x, y, t };
+  function courierBezier(a, b, c, d, t) {
+    const u = 1 - t;
+    return u ** 3 * a + 3 * u ** 2 * t * b + 3 * u * t ** 2 * c + t ** 3 * d;
+  }
+  function courierPoint(f, target, bend, progress) {
+    // Drop before crossing the face. Both curves share their horizontal
+    // velocity at the low point. The envelope settles at the folder.
+    const t = progress + 0.50 * progress ** 2 * (1 - progress);
+    const dropEnd = 0.39;
+    const crossSpeed = (target.x - f.x) * 1.2;
+    if (t < dropEnd) {
+      const q = t / dropEnd;
+      return {
+        x: courierBezier(f.x, f.x + f.vx * dropEnd / 3, bend.x - crossSpeed * dropEnd / 3, bend.x, q),
+        y: courierBezier(f.y, f.y + f.vy * dropEnd / 3, bend.y, bend.y, q),
+      };
+    }
+    const q = (t - dropEnd) / (1 - dropEnd);
+    return {
+      x: courierBezier(bend.x, bend.x + crossSpeed * (1 - dropEnd) / 3, target.x, target.x, q),
+      y: courierBezier(bend.y, bend.y, target.y, target.y, q),
+    };
   }
   function drawCourier(f, q) {
     const stage = $("#dragon-flight-layer").getBoundingClientRect();
     const target = f.target.getBoundingClientRect();
-    const tx = target.left + target.width / 2 - stage.left;
-    const ty = target.top + target.height / 2 - stage.top;
-    const { x, y, t } = courierPoint(f, tx, ty, q);
+    const destination = {
+      x: target.left + target.width / 2 - stage.left,
+      y: target.top + target.height / 2 - stage.top,
+    };
+    const bend = {
+      x: f.x + (destination.x - f.x) * 0.07,
+      y: Math.min(stage.height - 48, Math.max(
+        f.y + Math.max(56, f.width * 3),
+        f.y + (destination.y - f.y) * 0.25,
+      )),
+    };
+    const { x, y } = courierPoint(f, destination, bend, q);
+    const t = smooth(q);
     const width = f.width + (target.width - f.width) * t;
     const height = f.height + (target.height - f.height) * t;
     const turn = Math.sin(Math.PI * t) * (28 - 55 * t);
@@ -2161,7 +2260,7 @@
       const end = Math.max(0, q - 0.027 - Math.abs(line) * 0.022);
       const start = Math.max(0, end - 0.13 + Math.abs(line) * 0.034);
       const samples = Array.from({ length: 7 }, (_, i) => {
-        const p = courierPoint(f, tx, ty, start + (end - start) * i / 6);
+        const p = courierPoint(f, destination, bend, start + (end - start) * i / 6);
         return [p.x, p.y + line * (2 + i * 0.6)];
       });
       const trace = samples.map(([px, py]) => `${px.toFixed(1)},${py.toFixed(1)}`);
@@ -2173,19 +2272,32 @@
     return target;
   }
   function applyDragonDelivery() {
-    const q = unit((dragon.progress - releaseAt) / (receivedAt - releaseAt));
-    if (dragonCanMove()) poseFolder(dragonSlot(), dragon.progress);
-    if (dragon.progress < receivedAt && dragon.landed) dragon.landed = false;
+    const slot = dragonSlot();
+    if (dragon.progress < receivedAt && dragon.landed) {
+      dragon.landed = false;
+      const before = dragon.deliveryBeforeFlight;
+      if (!before.delivered) slot.removeAttribute("data-delivered-badge");
+      dragon.lastDelivered = before.lastDelivered;
+      if (before.lastDelivered) $("#dragon-stage").dataset.landedCredential = before.lastDelivered;
+      else delete $("#dragon-stage").dataset.landedCredential;
+      delete $("#dragon-stage").dataset.landingContinuity;
+    }
     if (dragon.progress < releaseAt) {
       if (dragon.launch) $("#dragon-flight-layer").replaceChildren();
       dragon.launch = null;
       $(".cargo-hinge").style.visibility = "";
+      poseFolder(slot, dragon.progress);
       return;
     }
-    if (dragon.landed) return;
+    if (dragon.landed) {
+      poseFolder(slot, dragon.progress);
+      return;
+    }
     if (!dragon.launch) launchDragonCredential();
     const f = dragon.launch;
+    const q = unit((dragon.progress - releaseAt) / (receivedAt - releaseAt));
     const target = drawCourier(f, q);
+    poseFolder(slot, dragon.progress);
     if (q < 1) return;
 
     const landed = f.card.getBoundingClientRect();
@@ -2208,10 +2320,11 @@
           (badgeData.findIndex((b) => b.id === dragon.selected) + 1) %
             badgeData.length
         ].id;
-      startDragonJourney({ autoplay: true, preserveDelivery: true });
+      startDragonJourney({ preserveDelivery: true });
       return;
     }
     dragon.state = "delivered";
+    dragon.exited = true;
     dragon.progress = 1;
     dragon.userPaused = manual;
     applyRestPose();
@@ -2222,20 +2335,27 @@
     updateDragonStatus();
   }
   function startDragonJourney({
-    autoplay = false,
     paused = false,
     preserveDelivery = false,
     continuation = false,
+    progress = 0,
   } = {}) {
     cancelDragonMotion();
     dragon.played = true;
     dragon.state = "walking";
+    dragon.exited = false;
     dragon.userPaused = paused;
-    dragon.progress = 0;
-    $("#dragon-scrub").value = "0";
-    $("#dragon-progress").value = "0%";
-    dragon.metrics = dragonMetrics();
-    if (!continuation) dragon.cycle++;
+    dragon.progress = progress;
+    const percent = Math.round(progress * 100);
+    $("#dragon-scrub").value = String(percent);
+    $("#dragon-progress").value = percent + "%";
+    if (!continuation) {
+      dragon.cycle++;
+      dragon.deliveryBeforeFlight = {
+        delivered: dragonSlot().hasAttribute("data-delivered-badge"),
+        lastDelivered: dragon.lastDelivered,
+      };
+    }
     dragon.variant = (dragon.cycle - 1) % 3;
     dragon.landed = false;
     dragon.readPaused =
@@ -2244,6 +2364,7 @@
         preserveDelivery &&
         Boolean($("[data-delivered-badge]")));
     renderDragonMission();
+    dragon.metrics = dragonMetrics();
     if (!dragonCanMove() || !Element.prototype.animate) {
       dragon.state = "delivered";
       dragon.progress = 1;
@@ -2255,116 +2376,27 @@
       updateDragonStatus();
       return;
     }
-    const m = dragon.metrics,
-      start = document.timeline.currentTime,
-      token = dragon.generation;
-    const route = dragonRoute(m);
-    const routeFrames = Array.from({ length: 151 }, (_, i) => {
-      const offset = i / 150, pose = route(offset);
-      return { offset, transform: caravanTransform(pose.x, pose.y, m, pose.bank) };
+    const metrics = dragon.metrics;
+    const route = dragonRoute(metrics);
+    const token = dragon.generation;
+    const duration = dragon.duration;
+    // The route is the clock. Each body track samples the same timeline,
+    // and the folder and envelope render from the route's current frame.
+    const start = document.timeline.currentTime - progress * duration;
+    const track = (element, sample, samples = flightSamples) =>
+      addDragonAnimation(element, flightFrames(sample, samples), { duration, easing: "linear" }, start);
+    dragon.releasePose = sampleDragonRelease(route, metrics);
+    dragon.travel = track($("#dragon-caravan"), (_time, progress) => {
+      const pose = route(progress);
+      return caravanTransform(pose.x, pose.y, metrics, pose.bank);
     });
-    dragon.travel = addDragonAnimation(
-      $("#dragon-caravan"), routeFrames,
-      { duration: dragon.duration, easing: "linear" }, start,
-    );
-    const journeyOptions = { duration: dragon.duration, easing: "linear" };
-    const options = {
-      duration: waveCycle,
-      iterations: Infinity,
-      easing: "linear",
-    };
-    $$(".dragon-segment").forEach((segment, i) =>
-      addDragonAnimation(
-        segment,
-        journeyFrames((time) => {
-          const w = dragonWave(dragonAnchors[i][0], time);
-          return `translateY(${w.y}px) rotate(${w.angle}deg)`;
-        }),
-        journeyOptions,
-        start,
-      ),
-    );
-    $$(".cargo-hinge").forEach((hinge) => {
-      const x = dragonAnchors[Number(hinge.dataset.cargoSegment)][0];
-      const frames = journeyFrames((time, offset) => {
-        const body = dragonWave(x, time);
-        // Gravity keeps the mail beneath its joint. Delayed banking and a
-        // damped kick after the release make the remaining envelopes swing.
-        const bank = route(Math.max(0, offset - 0.014)).bank;
-        const elapsed = Math.max(0, time - dragon.duration * releaseAt) / 1000;
-        const recoil = 9 * Math.exp(-1.6 * elapsed) * Math.sin(5.9 * elapsed);
-        const swing = -0.78 * bank - 0.40 * dragonWave(x, time - 180).angle + recoil;
-        return `translateY(${body.y * 1050 / 1240}px) rotate(${swing}deg)`;
-      });
-      addDragonAnimation(hinge, frames, journeyOptions, start);
-    });
-    $$(".dragon-limb").forEach((limb) => {
-      const fore = limb.dataset.leg.includes("fore"),
-        far = limb.dataset.leg.includes("far"),
-        x = fore ? 345 : 805;
-      addDragonAnimation(
-        limb,
-        journeyFrames((time, progress) => {
-          const w = dragonWave(x, time);
-          const lag = (far ? .014 : 0) + (fore ? 0 : .055);
-          const reach = smooth((progress - .39 - lag) / .095);
-          const retract = smooth((progress - .57 - lag) / .075);
-          const extension = reach * (1 - retract);
-          const idle = 7 * Math.sin((time / waveCycle) * 2 * Math.PI - (far ? 1.6 : 0));
-          const curl = (fore ? -37 : 33) + extension * (fore ? 38 : -15)
-            + idle * (1 - extension);
-          return `translateY(${w.y - 16 + extension * 9}px) rotate(${curl + w.angle * 0.5}deg)`;
-        }),
-        journeyOptions,
-        start,
-      );
-    });
-    addDragonAnimation(
-      $(".dragon-head"),
-      journeyFrames((time) => {
-        const w = dragonWave(230, time);
-        return `translateY(${w.y}px) rotate(${w.angle * 0.8}deg)`;
-      }),
-      journeyOptions,
-      start,
-    );
-    addDragonAnimation(
-      $(".dragon-tail"),
-      journeyFrames((time) => {
-        const w = dragonWave(990, time);
-        return `translateY(${w.y}px) rotate(${Math.max(-8, Math.min(8, w.angle * 0.65 + 3 * Math.sin((time / waveCycle) * 2 * Math.PI - 1.3)))}deg)`;
-      }),
-      journeyOptions,
-      start,
-    );
-    [
-      [".dragon-whisker", 8, 0.6],
-      [".dragon-mane", 5, 0.85],
-      [".dragon-beard", 7, 1.05],
-      [".dragon-tail-tassel", 10, 1.55],
-    ].forEach(([selector, amplitude, lag]) =>
-      addDragonAnimation(
-        $(selector),
-        waveFrames(
-          (time) =>
-            `rotate(${amplitude * Math.sin((time / waveCycle) * 2 * Math.PI - lag)}deg)`,
-        ),
-        options,
-        start,
-      ),
-    );
-    $$(".dragon-fin").forEach((fin, i) =>
-      addDragonAnimation(
-        fin,
-        waveFrames(
-          (time) =>
-            `rotate(${4 * Math.sin((time / waveCycle) * 2 * Math.PI - i * 0.6 - 0.8)}deg)`,
-        ),
-        options,
-        start,
-      ),
-    );
-    updateDragonRibbon(0);
+    animateDragonSpine(track);
+    animateDragonHead(track);
+    animateDragonPaws(track);
+    animateDragonTail(track);
+    animateDragonDetails(track);
+    animateDragonCargo(track, route);
+    renderDragonFrame(progress * duration);
     dragon.travel.onfinish = () => finishDragon(token);
     syncDragonMotion();
   }
@@ -2389,7 +2421,7 @@
     }
     updateDragonStatus();
     if (!blocked && !dragon.played && !motionDisabled) {
-      startDragonJourney({ autoplay: true });
+      startDragonJourney();
     }
   }
   function greetDragon() {
@@ -2505,9 +2537,7 @@
       animation.pause();
       animation.currentTime = (percent / 100) * dragon.duration;
     });
-    dragon.progress = percent / 100;
-    updateDragonRibbon((percent / 100) * dragon.duration);
-    applyDragonDelivery();
+    renderDragonFrame((percent / 100) * dragon.duration);
     $("#dragon-progress").value = percent + "%";
     if (percent >= 100) finishDragon(dragon.generation, { manual: true });
     else {
@@ -2543,18 +2573,12 @@
     if (Math.abs(width - dragonWidth) < 2) return;
     dragonWidth = width;
     if (dragon.state === "walking") {
-      const p = dragon.progress,
-        paused = dragon.userPaused,
-        cycle = dragon.cycle;
       startDragonJourney({
-        paused,
+        paused: dragon.userPaused,
         preserveDelivery: true,
         continuation: true,
+        progress: dragon.progress,
       });
-      dragon.cycle = cycle;
-      dragon.animations.forEach((a) => (a.currentTime = p * dragon.duration));
-      updateDragonRibbon(p * dragon.duration);
-      dragonTick();
     } else applyRestPose();
   });
   $("#dragon-loop").addEventListener("change", () => {

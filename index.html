@@ -93,7 +93,6 @@
       >
         <a href="#projects" data-i18n="navProjects">Projetos</a
         ><a href="#story" data-i18n="navStory">História</a
-        ><a href="#github">GitHub</a
         ><a href="#credentials" data-i18n="navCredentials">Credenciais</a
         ><a href="#contact" data-i18n="navContact">Contato</a>
       </nav>
@@ -140,7 +139,6 @@
       <a href="#projects" data-i18n="navProjects">Projetos</a
       ><a href="#story" data-i18n="navStory">História</a
       ><a href="#agent-method-title" id="mobile-agent-link" data-i18n="mobileAgentLink">Como trabalho com IA</a
-      ><a href="#github">GitHub</a
       ><a href="#credentials" data-i18n="navCredentials">Credenciais</a
       ><a href="#contact" data-i18n="navContact">Contato</a
       ><button class="text-button" data-open="quick" data-i18n="quickView">Resumo profissional</button>
@@ -337,13 +335,11 @@
             </div>
           </article>
         </div>
-        <div class="project-more">
-          <a
-            class="text-button"
-            href="#github"
-            ><span data-i18n="browseSource">Ver o índice de repositórios</span>
-            <span aria-hidden="true">↓</span></a
-          >
+        <div class="project-more" id="github">
+          <a class="text-button" href="https://github.com/viniciuslks7?tab=repositories" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="allRepositories">Todos os repositórios no GitHub</span>
+            <span aria-hidden="true">↗︎</span>
+          </a>
         </div>
         <div class="sandbox reveal">
           <div class="sandbox-copy">
@@ -637,10 +633,6 @@ amountCents: 5000</pre
               <h4 id="recepcao-name" data-i18n="ciplafeReceptionTitle">Sistema de Recepção</h4>
               <p data-i18n="ciplafeReceptionBody">Desenvolvi a aplicação em Node.js que a portaria usa para registrar visitas e movimentações da frota. A equipe consulta o histórico e exporta os registros para Excel.</p>
               <p data-i18n="ciplafeReceptionData">Os registros ficam no SQLite local. O SQL Server recebe uma cópia para consulta e auditoria, o que permite ao balcão continuar atendendo enquanto o espelho está indisponível.</p>
-              <a id="recepcao-abrir" class="reception-capture" href="assets/recepcao-ciplafe.webp">
-                <img src="assets/recepcao-ciplafe.webp" width="1920" height="920" loading="lazy" decoding="async" alt="" />
-                <span data-i18n="receptionOpen">Ampliar a tela da Portaria com dados fictícios</span>
-              </a>
             </article>
             <article>
               <h4 data-i18n="ciplafePropertyTitle">Sistema de Gestão Patrimonial</h4>
@@ -772,7 +764,6 @@ amountCents: 5000</pre
                 <button id="revisao-frota-executar" class="button button-light" type="button" data-i18n="fleetRun" hidden>Executar o teste</button>
                 <p id="revisao-frota-resultado" role="status" aria-atomic="true"></p>
               </details>
-              <a class="agent-case-link" href="#recepcao-ciplafe" data-i18n="receptionReviewLink">Conhecer a Recepção da Ciplafe</a>
             </section>
             <details class="agent-toolkit">
               <summary data-i18n="agentMethodMore">Ferramentas e método de trabalho</summary>
@@ -787,169 +778,11 @@ amountCents: 5000</pre
               </div>
               <div>
                 <h4 data-i18n="agentToolsTitle">Ambientes de desenvolvimento</h4>
-                <p data-i18n="agentTools">No Antigravity, no Codex e no Claude Code, distribuo tarefas entre agentes. No Cursor e no GitHub Copilot, uso o contexto do editor para comparar implementações e revisar alterações.</p>
+                <p data-i18n="agentTools">Uso o Cursor como IDE e trabalho com Codex e Claude Code para investigar o código, implementar mudanças e revisar o resultado.</p>
               </div>
               </div>
             </details>
           </article>
-        </div>
-      </section>
-      <section
-        class="page-section github-section"
-        id="github"
-        aria-labelledby="github-title"
-      >
-        <div class="github-heading">
-          <div>
-            <p class="chapter-kicker">
-              <span class="mini-square" aria-hidden="true"></span
-              ><span data-i18n="githubKicker"
-                >GITHUB</span
-              >
-            </p>
-            <h2 id="github-title" data-i18n="githubTitle">
-              Índice de repositórios
-            </h2>
-            <p data-i18n="githubIntro">
-              Explore uma decisão de arquitetura, os testes da API, um gráfico de
-              entregas ou o código que desenha o deserto dos Retsu.
-            </p>
-          </div>
-          <a
-            class="github-profile-card"
-            href="https://github.com/viniciuslks7"
-            target="_blank"
-            rel="noopener noreferrer"
-            ><span aria-hidden="true" class="github-monogram">&lt;/&gt;</span
-            ><strong>@viniciuslks7</strong
-            ><span data-i18n="githubProfile">Visitar meu perfil</span
-            ><span aria-hidden="true">↗︎</span></a
-          >
-        </div>
-        <div class="repository-list">
-          <article class="repository-row">
-            <div>
-              <h3><a
-                class="repo-title"
-                href="https://github.com/viniciuslks7/Keel"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Keel <span aria-hidden="true">↗</span></a></h3>
-              <p data-i18n="repoKeel">
-                Os registros de arquitetura explicam por que o saldo deriva
-                dos lançamentos e como duas transferências simultâneas são tratadas.
-              </p>
-              <span class="repo-stack"
-                >TypeScript / Fastify / PostgreSQL / Vitest</span
-              >
-            </div>
-            <div class="repo-links">
-              <a
-                href="https://github.com/viniciuslks7/Keel/blob/main/README.md"
-                aria-label="README — Keel"
-                target="_blank"
-                rel="noopener noreferrer"
-                >README ↗︎</a
-              ><a
-                href="https://github.com/viniciuslks7/Keel/tree/main/docs/adr"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-i18n="repoDecisions"
-                >Decisões de arquitetura ↗︎</a
-              ><a
-                href="https://viniciuslks7.github.io/Keel/"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-i18n="repoDemo"
-                >Demo no navegador ↗︎</a
-              >
-            </div>
-          </article>
-          <article class="repository-row">
-            <div>
-              <h3><a
-                class="repo-title"
-                href="https://github.com/viniciuslks7/API-Starwars"
-                target="_blank"
-                rel="noopener noreferrer"
-                >API-Starwars <span aria-hidden="true">↗</span></a></h3>
-              <p data-i18n="repoStarwars">
-                A suíte de testes mostra como a API valida dados da SWAPI e
-                organiza personagens, planetas e naves.
-              </p>
-              <span class="repo-stack"
-                >Python / HTTPX / Pydantic / Google Cloud</span
-              >
-            </div>
-            <div class="repo-links">
-              <a
-                href="https://github.com/viniciuslks7/API-Starwars/blob/main/README.md"
-                aria-label="README — API-Starwars"
-                target="_blank"
-                rel="noopener noreferrer"
-                >README ↗︎</a
-              ><a
-                href="https://github.com/viniciuslks7/API-Starwars/tree/main/tests"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-i18n="repoTests"
-                >Explorar os testes ↗︎</a
-              >
-            </div>
-          </article>
-          <article class="repository-row">
-            <div>
-              <h3><a
-                class="repo-title"
-                href="https://github.com/viniciuslks7/Analytics-Dashboard"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Analytics-Dashboard <span aria-hidden="true">↗</span></a></h3>
-              <p data-i18n="repoAnalytics">
-                Um painel para restaurantes acompanharem vendas e prazos de entrega.
-                O componente em React traduz métricas de entrega em um gráfico com ECharts.
-              </p>
-              <span class="repo-stack"
-                >React / TypeScript / FastAPI / PostgreSQL / ECharts</span
-              >
-            </div>
-            <div class="repo-links">
-              <a
-                href="https://github.com/viniciuslks7/Analytics-Dashboard/blob/main/README.md"
-                aria-label="README — Analytics-Dashboard"
-                target="_blank"
-                rel="noopener noreferrer"
-                >README ↗︎</a
-              ><a
-                href="https://github.com/viniciuslks7/Analytics-Dashboard/blob/main/frontend/src/components/Charts/DeliveryMetricsChart.tsx"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-i18n="repoChart"
-                >Código do gráfico ↗︎</a
-              >
-            </div>
-          </article>
-          <article class="repository-row">
-            <div>
-              <h3><a class="repo-title" href="https://github.com/viniciuslks7/santuario-retsu" target="_blank" rel="noopener noreferrer">Santuário Retsu <span aria-hidden="true">↗</span></a></h3>
-              <p data-i18n="repoRetsu">Acompanhe no código como o relevo das dunas e a luz do céu dão forma ao deserto que você visita na demo.</p>
-              <span class="repo-stack">Three.js / React Three Fiber / TypeScript</span>
-            </div>
-            <div class="repo-links">
-              <a href="https://github.com/viniciuslks7/santuario-retsu/blob/main/frontend/src/components/scene/DesertEnvironment.tsx" target="_blank" rel="noopener noreferrer" data-i18n="retsuSceneSource">Código do deserto</a>
-              <a href="https://github.com/viniciuslks7/santuario-retsu/blob/main/docs/research.md" target="_blank" rel="noopener noreferrer" data-i18n="retsuArtNotes">Direção artística</a>
-            </div>
-          </article>
-        </div>
-        <div class="github-footer">
-          <a
-            class="text-button"
-            href="https://github.com/viniciuslks7?tab=repositories"
-            target="_blank"
-            rel="noopener noreferrer"
-            ><span data-i18n="allRepositories">Todos os repositórios</span>
-            ↗︎</a
-          >
         </div>
       </section>
       <section
@@ -1035,7 +868,7 @@ amountCents: 5000</pre
             <span class="skill-icon" aria-hidden="true">✷</span>
             <h3 data-i18n="skillPracticeTitle">Prática de engenharia</h3>
             <p>
-              Tests · CI/CD · Claude Code · Cursor · GitHub Copilot · MCP ·
+              Tests · CI/CD · Codex · Claude Code · Cursor · MCP ·
               Spec-Driven Development
             </p>
             <span class="small-label" data-i18n="skillPractice"
@@ -1204,9 +1037,17 @@ amountCents: 5000</pre
   <linearGradient id="dragon-ridge" x1="0" y1="0" x2=".75" y2="1">
     <stop stop-color="#e0b481"/><stop offset=".29" stop-color="#d7784e"/><stop offset=".66" stop-color="#9c392c"/><stop offset="1" stop-color="#672b26"/>
   </linearGradient>
+  <clipPath id="dragon-skin-clip-0"><rect x="211" y="-100" width="194" height="560"/></clipPath>
+  <clipPath id="dragon-skin-clip-1"><rect x="403" y="-100" width="163" height="560"/></clipPath>
+  <clipPath id="dragon-skin-clip-2"><rect x="564" y="-100" width="110" height="560"/></clipPath>
+  <clipPath id="dragon-skin-clip-3"><rect x="672" y="-100" width="84" height="560"/></clipPath>
+  <clipPath id="dragon-skin-clip-4"><rect x="754" y="-100" width="110" height="560"/></clipPath>
+  <clipPath id="dragon-skin-clip-5"><rect x="862" y="-100" width="90" height="560"/></clipPath>
+  <clipPath id="dragon-skin-clip-6"><rect x="950" y="-100" width="61" height="560"/></clipPath>
+  <clipPath id="dragon-skin-clip-7"><rect x="1009" y="-100" width="232" height="560"/></clipPath>
 </defs>
 
-<g class="dragon-tail" stroke="#422723" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" style="transform-origin: 990px 94px">
+<g class="dragon-tail" clip-path="url(#dragon-skin-clip-7)" stroke="#422723" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" style="transform-origin: 990px 94px">
   <path d="M961 72.2C966 71.6 971 71.3 976 71C987.3 70.4 998.7 71.1 1010 73C1020 74.7 1030 78.9 1040 82C1054.7 86.6 1069.3 92.7 1084 96C1099.3 99.4 1114.7 102.8 1130 102C1145 101.2 1160 97.8 1175 91C1186.7 85.7 1198.3 74.3 1210 66L1210 70C1198.3 80.3 1186.7 94.3 1175 101C1160 109.6 1145 113.5 1130 116C1114.7 118.5 1099.3 117.7 1084 116C1069.3 114.4 1054.7 108.6 1040 106C1030 104.2 1020 102.8 1010 103C998.7 103.2 987.3 104.4 976 107C971 108.2 966 109.5 961 111Z" fill="url(#dragon-skin)"/>
   <path d="M961 74.1C966 73.5 971 73.1 976 72.8C987.3 72.1 998.7 72.7 1010 74.5C1020 76.1 1030 80.2 1040 83.2C1054.7 87.7 1069.3 93.8 1084 97C1099.3 100.3 1114.7 103.6 1130 102.7C1145 101.8 1160 98.3 1175 91.5C1186.7 86.2 1198.3 74.6 1210 66.2L1210 69.1C1198.3 79 1186.7 92.4 1175 98.8C1160 107 1145 110.7 1130 112.8C1114.7 115 1099.3 113.6 1084 111.5C1069.3 109.5 1054.7 103.6 1040 100.6C1030 98.5 1020 96.5 1010 96.2C998.7 95.9 987.3 96.7 976 98.9C971 99.9 966 101 961 102.3Z" fill="url(#dragon-scales)" stroke="none"/>
   <path d="M961 103.6C966 102.3 971 101.2 976 100.2C987.3 97.9 998.7 97.1 1010 97.3C1020 97.5 1030 99.4 1040 101.4C1054.7 104.4 1069.3 110.3 1084 112.2C1099.3 114.2 1114.7 115.5 1130 113.3C1145 111.2 1160 107.4 1175 99.1C1186.7 92.7 1198.3 79.2 1210 69.2L1210 69.8C1198.3 80.1 1186.7 93.9 1175 100.5C1160 109.1 1145 113 1130 115.4C1114.7 117.8 1099.3 116.9 1084 115.1C1069.3 113.4 1054.7 107.6 1040 104.9C1030 103.1 1020 101.6 1010 101.7C998.7 101.7 987.3 102.8 976 105.4C971 106.5 966 107.8 961 109.3Z" fill="url(#dragon-belly)" stroke-width="1"/>
@@ -1257,6 +1098,7 @@ amountCents: 5000</pre
   <path d="M224 124.2Q238.8 111.3 252.7 90.9Q250.8 104.7 243.2 116.8ZM243.1 116.9Q259.3 106.2 274.4 83.7Q272.4 94.9 264.1 102.9ZM264 102.8Q282 87.2 299 57.9Q296.7 74.7 287.4 89.7ZM287.3 89.5Q307 76.7 325.4 52Q323 65.7 312.8 78.5ZM312.7 78.2Q333.5 60.4 353 30.9Q350.4 50.3 339.7 70.4ZM339.6 70Q361.3 55.9 381.8 33.4Q379 48.5 367.8 67.9ZM367.7 67.5Q390.5 48.1 411.9 24.1Q409.1 45.4 397.3 76.3ZM397.2 75.8Q420.1 61.1 441.5 48.8Q438.7 64.7 426.9 92.8Z" fill="url(#dragon-ridge)" stroke-width="1.5"/>
   <path d="M230.2 119.3Q239 111.3 249.4 95.7M249.9 108.8Q259.5 106.2 270.9 87.6M271.6 93.7Q282.3 87.2 295 63.7M295.6 81.2Q307.3 76.7 321.1 56.7M321.5 70.5Q333.8 60.4 348.4 37.6M348.7 63.7Q361.7 55.9 377 38.6M377.3 63.9Q390.9 48.1 406.9 31.5M406.8 76.1Q420.4 61.1 436.5 54.3" fill="none" stroke="#e9b684" stroke-width="1.05"/>
   </g>
+  <g class="dragon-skin-section" clip-path="url(#dragon-skin-clip-0)">
   <path d="M212 121.4C219 121.3 226 120.8 233 118C248.3 111.9 263.7 96.8 279 89C297.7 79.5 316.3 70.6 335 66C350 62.3 365 60.4 380 64C393 67.1 406 75.1 419 82.7L419 175.8C406 169.6 393 163.4 380 160C365 156.1 350 154.7 335 156C316.3 157.7 297.7 164.2 279 169C263.7 172.9 248.3 180.3 233 182C226 182.8 219 181.8 212 180.6Z" fill="url(#dragon-skin)" stroke="none"/>
   <path d="M212 122C219 121.9 226 121.4 233 118.6C248.3 112.6 263.7 97.6 279 89.8C297.7 80.3 316.3 71.5 335 66.9C350 63.2 365 61.3 380 65C393 68.1 406 76 419 83.6L419 95.7C406 88.3 393 80.6 380 77.4C365 73.8 350 75.2 335 78.6C316.3 82.8 297.7 91.3 279 100.2C263.7 107.5 248.3 121.5 233 127C226 129.5 219 129.7 212 129.7Z" fill="#6d2a24" stroke="none" opacity=".22"/>
   <path d="M212 135.6C219 135.8 226 135.7 233 133.4C248.3 128.3 263.7 115.1 279 108.2C297.7 99.8 316.3 91.5 335 87.6C350 84.5 365 83.3 380 87C393 90.3 406 97.7 419 105L419 119.5C406 112.4 393 105.2 380 101.9C365 98.2 350 98.8 335 101.5C316.3 105 297.7 113 279 120.6C263.7 126.9 248.3 138.9 233 143.3C226 145.3 219 145.2 212 144.8Z" fill="#f7bb85" stroke="none" opacity=".19"/>
@@ -1267,12 +1109,14 @@ amountCents: 5000</pre
   <path d="M212 124.1C219 124 226 123.6 233 120.9C248.3 115 263.7 100.2 279 92.6C297.7 83.3 316.3 74.5 335 70C350 66.4 365 64.7 380 68.3C393 71.5 406 79.3 419 86.9" fill="none" stroke="#ebaa78" stroke-width="1.5"/>
   <path d="M212 167.6C219 168.5 226 169.1 233 167.9C248.3 165.3 263.7 156.2 279 151.4C297.7 145.6 316.3 138.5 335 136.2C350 134.3 365 135 380 138.9C393 142.2 406 148.8 419 155.3" fill="none" stroke="#7d3b2c" stroke-width="1.9"/>
   <path d="M212 180.6C219 181.8 226 182.8 233 182C248.3 180.3 263.7 172.9 279 169C297.7 164.2 316.3 157.7 335 156C350 154.7 365 156.1 380 160C393 163.4 406 169.6 419 175.8" fill="none" stroke="#4d2f29" stroke-width="2.4"/>
+  </g>
 </g>
 <g class="dragon-segment" data-segment="1" data-phase="0.1" style="transform-origin: 484px 148px">
   <g class="dragon-fin" style="transform-origin: 484px 120.1px">
   <path d="M414 85Q436.5 65.9 457.5 48.6Q454.7 69.6 443.1 102.3ZM443 101.9Q464.8 87.8 485.3 77.5Q482.6 92.7 471.3 119.6ZM471.2 119.2Q492.5 101.1 512.4 82.9Q509.7 102.7 498.8 130.2ZM498.7 129.8Q519.5 116.3 539 98.4Q536.4 112.8 525.7 129ZM525.6 128.7Q546.1 111.1 565.4 82Q562.8 101.2 552.2 118.4ZM552.1 118.2Q572.5 105 591.5 79.1Q589 93.3 578.5 104.1Z" fill="url(#dragon-ridge)" stroke-width="1.5"/>
   <path d="M423.5 85.8Q436.8 65.9 452.6 55.9M452.2 103.2Q465.2 87.8 480.5 82.8M480.2 118.9Q492.8 101.1 507.7 89.7M507.5 126.7Q519.8 116.3 534.5 103.4M534.2 121.5Q546.4 111.1 560.9 88.7M560.7 109.6Q572.8 105 587.1 84" fill="none" stroke="#e9b684" stroke-width="1.05"/>
   </g>
+  <g class="dragon-skin-section" clip-path="url(#dragon-skin-clip-1)">
   <path d="M389 66.9C402.7 72.2 416.3 81.5 430 89C446.3 97.9 462.7 110.9 479 118C491 123.2 503 127.5 515 126C531.7 123.9 548.3 115.4 565 107C567 106 569 104.9 571 103.7L571 187.2C569 188.6 567 189.8 565 191C548.3 200.7 531.7 209.1 515 212C503 214.1 491 210.4 479 206C462.7 200 446.3 188.6 430 181C416.3 174.6 402.7 167.5 389 162.8Z" fill="url(#dragon-skin)" stroke="none"/>
   <path d="M389 67.8C402.7 73.2 416.3 82.5 430 89.9C446.3 98.8 462.7 111.8 479 118.9C491 124.1 503 128.4 515 126.9C531.7 124.7 548.3 116.3 565 107.8C567 106.8 569 105.7 571 104.6L571 115.4C569 116.6 567 117.7 565 118.8C548.3 127.4 531.7 135.8 515 138C503 139.7 491 135.4 479 130.3C462.7 123.4 446.3 110.6 430 101.9C416.3 94.6 402.7 85.6 389 80.3Z" fill="#6d2a24" stroke="none" opacity=".22"/>
   <path d="M389 89.9C402.7 95.1 416.3 103.9 430 111.1C446.3 119.7 462.7 132.3 479 139.1C491 144.1 503 148.3 515 146.6C531.7 144.3 548.3 135.9 565 127.2C567 126.1 569 125 571 123.8L571 136.7C569 138 567 139.1 565 140.2C548.3 149.1 531.7 157.5 515 160C503 161.7 491 157.6 479 152.8C462.7 146.1 446.3 133.7 430 125.3C416.3 118.3 402.7 109.9 389 104.8Z" fill="#f7bb85" stroke="none" opacity=".19"/>
@@ -1283,12 +1127,14 @@ amountCents: 5000</pre
   <path d="M389 71.2C402.7 76.5 416.3 85.7 430 93.1C446.3 102 462.7 114.9 479 122C491 127.1 503 131.4 515 129.9C531.7 127.7 548.3 119.3 565 110.8C567 109.8 569 108.7 571 107.5" fill="none" stroke="#ebaa78" stroke-width="1.5"/>
   <path d="M389 141.7C402.7 146.6 416.3 154.2 430 160.8C446.3 168.6 462.7 180.4 479 186.6C491 191.2 503 195 515 193.1C531.7 190.3 548.3 181.9 565 172.5C567 171.4 569 170.2 571 168.9" fill="none" stroke="#7d3b2c" stroke-width="1.9"/>
   <path d="M389 162.8C402.7 167.5 416.3 174.6 430 181C446.3 188.6 462.7 200 479 206C491 210.4 503 214.1 515 212C531.7 209.1 548.3 200.7 565 191C567 189.8 569 188.6 571 187.2" fill="none" stroke="#4d2f29" stroke-width="2.4"/>
+  </g>
 </g>
 <g class="dragon-segment" data-segment="2" data-phase="0.2" style="transform-origin: 624px 117px">
   <g class="dragon-fin" style="transform-origin: 624px 71.1px">
   <path d="M566 111.3Q586.1 94 605 62Q602.5 80.8 592.1 94.9ZM592 94.8Q611.5 82.1 629.8 55Q627.4 68.5 617.3 79ZM617.2 78.9Q636 62.7 653.6 34.6Q651.3 52.1 641.6 68.3ZM641.5 68.2Q659.7 56.3 676.7 35.4Q674.4 48 665.1 61.5ZM665 61.4Q682.5 46.3 698.9 24.4Q696.7 40.7 687.7 61.1Z" fill="url(#dragon-ridge)" stroke-width="1.5"/>
   <path d="M574.5 102.1Q586.5 94 600.6 68.5M600.2 84.9Q611.8 82.1 625.6 59.7M625.1 71Q636.3 62.7 649.5 40.7M649.2 61.5Q659.9 56.3 672.7 39.8M672.3 56.4Q682.8 46.3 695.1 30.1" fill="none" stroke="#e9b684" stroke-width="1.05"/>
   </g>
+  <g class="dragon-skin-section" clip-path="url(#dragon-skin-clip-2)">
   <path d="M541 118.4C549 115.1 557 111 565 107C583.3 97.7 601.7 81.7 620 73C637.7 64.7 655.3 57.7 673 56C675.3 55.8 677.7 55.8 680 55.9L680 126.9C677.7 127.1 675.3 127.5 673 128C655.3 132.1 637.7 140.7 620 151C601.7 161.7 583.3 180.3 565 191C557 195.6 549 200 541 203.6Z" fill="url(#dragon-skin)" stroke="none"/>
   <path d="M541 119.3C549 115.9 557 111.9 565 107.8C583.3 98.6 601.7 82.5 620 73.8C637.7 65.4 655.3 58.5 673 56.7C675.3 56.5 677.7 56.5 680 56.6L680 65.8C677.7 65.7 675.3 65.8 673 66.1C655.3 68.2 637.7 75.3 620 83.9C601.7 92.9 583.3 109.3 565 118.8C557 122.9 549 127 541 130.4Z" fill="#6d2a24" stroke="none" opacity=".22"/>
   <path d="M541 138.9C549 135.5 557 131.3 565 127.2C583.3 117.6 601.7 100.9 620 91.7C637.7 82.9 655.3 75.6 673 73.3C675.3 73 677.7 72.9 680 72.9L680 83.9C677.7 83.9 675.3 84.1 673 84.4C655.3 87.1 637.7 94.7 620 103.8C601.7 113.3 583.3 130.4 565 140.2C557 144.5 549 148.6 541 152.1Z" fill="#f7bb85" stroke="none" opacity=".19"/>
@@ -1299,12 +1145,14 @@ amountCents: 5000</pre
   <path d="M541 122.3C549 118.9 557 114.8 565 110.8C583.3 101.5 601.7 85.3 620 76.5C637.7 68.1 655.3 61.1 673 59.2C675.3 59 677.7 59 680 59.1" fill="none" stroke="#ebaa78" stroke-width="1.5"/>
   <path d="M541 184.9C549 181.3 557 177 565 172.5C583.3 162.2 601.7 144.1 620 133.8C637.7 124 655.3 115.7 673 112.2C675.3 111.7 677.7 111.4 680 111.3" fill="none" stroke="#7d3b2c" stroke-width="1.9"/>
   <path d="M541 203.6C549 200 557 195.6 565 191C583.3 180.3 601.7 161.7 620 151C637.7 140.7 655.3 132.1 673 128C675.3 127.5 677.7 127.1 680 126.9" fill="none" stroke="#4d2f29" stroke-width="2.4"/>
+  </g>
 </g>
 <g class="dragon-segment" data-segment="3" data-phase="0.3" style="transform-origin: 721px 112px">
   <g class="dragon-fin" style="transform-origin: 721px 67.7px">
   <path d="M677 60Q694.1 45.2 710.2 26.5Q708.1 42.5 699.2 64.1ZM699.1 64.1Q715.4 53.4 730.6 42.2Q728.5 53.5 720.2 71.3ZM720.1 71.3Q735.8 57.7 750.5 44.1Q748.5 58.7 740.4 80.4ZM740.3 80.4Q755.9 70.1 770.4 60.7Q768.4 71.5 760.5 89.1ZM760.4 89.1Q775.7 75.8 790 62.7Q788.1 76.9 780.2 97.8Z" fill="url(#dragon-ridge)" stroke-width="1.5"/>
   <path d="M684.2 56.7Q694.4 45.2 706.5 32.1M706 62.7Q715.6 53.4 727 46.1M726.7 70.5Q736 57.7 747 49.1M746.9 79.8Q756.1 70.1 767 64.5M766.8 88.4Q775.9 75.8 786.6 67.6" fill="none" stroke="#e9b684" stroke-width="1.05"/>
   </g>
+  <g class="dragon-skin-section" clip-path="url(#dragon-skin-clip-3)">
   <path d="M652 60.3C659 58.2 666 56.7 673 56C685.7 54.7 698.3 59.8 711 64C725.7 68.8 740.3 77 755 83C762.3 86 769.7 89.4 777 92.7L777 155.3C769.7 152.5 762.3 149.6 755 147C740.3 141.9 725.7 133.4 711 130C698.3 127.1 685.7 125.1 673 128C666 129.6 659 131.9 652 134.8Z" fill="url(#dragon-skin)" stroke="none"/>
   <path d="M652 61C659 58.9 666 57.4 673 56.7C685.7 55.5 698.3 60.5 711 64.7C725.7 69.5 740.3 77.6 755 83.6C762.3 86.7 769.7 90.1 777 93.3L777 101.4C769.7 98.3 762.3 94.9 755 92C740.3 86 725.7 77.9 711 73.2C698.3 69.2 685.7 64.6 673 66.1C666 66.9 659 68.5 652 70.7Z" fill="#6d2a24" stroke="none" opacity=".22"/>
   <path d="M652 78.2C659 75.9 666 74.2 673 73.3C685.7 71.6 698.3 76 711 79.8C725.7 84.3 740.3 92.5 755 98.4C762.3 101.3 769.7 104.6 777 107.7L777 117.4C769.7 114.4 762.3 111.1 755 108.3C740.3 102.6 725.7 94.3 711 90.1C698.3 86.4 685.7 82.5 673 84.4C666 85.5 659 87.3 652 89.7Z" fill="#f7bb85" stroke="none" opacity=".19"/>
@@ -1315,12 +1163,14 @@ amountCents: 5000</pre
   <path d="M652 63.6C659 61.5 666 60 673 59.2C685.7 57.9 698.3 62.9 711 67C725.7 71.7 740.3 79.9 755 85.9C762.3 88.9 769.7 92.3 777 95.5" fill="none" stroke="#ebaa78" stroke-width="1.5"/>
   <path d="M652 118.4C659 115.7 666 113.6 673 112.2C685.7 109.6 698.3 112.3 711 115.5C725.7 119.2 740.3 127.6 755 132.9C762.3 135.6 769.7 138.7 777 141.5" fill="none" stroke="#7d3b2c" stroke-width="1.9"/>
   <path d="M652 134.8C659 131.9 666 129.6 673 128C685.7 125.1 698.3 127.1 711 130C725.7 133.4 740.3 141.9 755 147C762.3 149.6 769.7 152.5 777 155.3" fill="none" stroke="#4d2f29" stroke-width="2.4"/>
+  </g>
 </g>
 <g class="dragon-segment" data-segment="4" data-phase="0.4" style="transform-origin: 824px 119px">
   <g class="dragon-fin" style="transform-origin: 824px 106.3px">
   <path d="M774 95.2Q789.1 82 803.2 69Q801.3 83 793.6 103.2ZM793.5 103.3Q808.2 93.4 822 83.3Q820.2 93.5 812.6 108.5ZM812.5 108.6Q826.8 96.1 840.1 80.6Q838.4 93.9 831 109.8ZM830.9 109.9Q844.5 100.8 857.2 87.7Q855.5 97.1 848.5 108ZM848.4 108.2Q861.4 96.8 873.5 79.7Q871.9 91.7 865.2 103.7ZM865.1 103.9Q877.7 95.4 889.4 80.9Q887.9 89.6 881.4 98Z" fill="url(#dragon-ridge)" stroke-width="1.5"/>
   <path d="M780.4 94.5Q789.3 82 799.9 73.8M799.7 102Q808.4 93.4 818.8 86.8M818.5 106.1Q827 96.1 837 85.2M836.7 106.4Q844.7 100.8 854.2 91M853.9 104Q861.6 96.8 870.6 83.8M870.4 99.1Q877.9 95.4 886.7 83.9" fill="none" stroke="#e9b684" stroke-width="1.05"/>
   </g>
+  <g class="dragon-skin-section" clip-path="url(#dragon-skin-clip-4)">
   <path d="M749 80.4C751 81.3 753 82.2 755 83C772.7 90.3 790.3 99.8 808 104C821 107.1 834 106.9 847 105C857 103.5 867 100.1 877 96.5L877 147.8C867 152.2 857 156.3 847 159C834 162.5 821 165.7 808 164C790.3 161.7 772.7 153.2 755 147C753 146.3 751 145.5 749 144.7Z" fill="url(#dragon-skin)" stroke="none"/>
   <path d="M749 81.1C751 82 753 82.8 755 83.6C772.7 90.9 790.3 100.4 808 104.6C821 107.7 834 107.5 847 105.5C857 104.1 867 100.6 877 97L877 103.7C867 107.4 857 110.9 847 112.6C834 114.7 821 115.3 808 112.4C790.3 108.4 772.7 99.1 755 92C753 91.2 751 90.3 749 89.4Z" fill="#6d2a24" stroke="none" opacity=".22"/>
   <path d="M749 95.9C751 96.7 753 97.6 755 98.4C772.7 105.4 790.3 114.6 808 118.4C821 121.2 834 120.2 847 118C857 116.2 867 112.6 877 108.8L877 116.8C867 120.6 857 124.4 847 126.3C834 128.9 821 130.3 808 127.7C790.3 124.2 772.7 115.1 755 108.3C753 107.5 751 106.7 749 105.8Z" fill="#f7bb85" stroke="none" opacity=".19"/>
@@ -1331,12 +1181,14 @@ amountCents: 5000</pre
   <path d="M749 83.3C751 84.2 753 85.1 755 85.9C772.7 93.1 790.3 102.6 808 106.7C821 109.7 834 109.4 847 107.4C857 105.9 867 102.4 877 98.8" fill="none" stroke="#ebaa78" stroke-width="1.5"/>
   <path d="M749 130.6C751 131.4 753 132.2 755 132.9C772.7 139.4 790.3 148.1 808 150.8C821 152.8 834 150.3 847 147.1C857 144.7 867 140.7 877 136.5" fill="none" stroke="#7d3b2c" stroke-width="1.9"/>
   <path d="M749 144.7C751 145.5 753 146.3 755 147C772.7 153.2 790.3 161.7 808 164C821 165.7 834 162.5 847 159C857 156.3 867 152.2 877 147.8" fill="none" stroke="#4d2f29" stroke-width="2.4"/>
+  </g>
 </g>
 <g class="dragon-segment" data-segment="5" data-phase="0.5" style="transform-origin: 919px 100px">
   <g class="dragon-fin" style="transform-origin: 919px 81.3px">
   <path d="M875 100.5Q887.3 89.6 898.9 72Q897.4 83.5 891 94.7ZM890.9 94.9Q902.9 86.7 914.1 72.7Q912.6 81 906.5 88.9ZM906.4 89.2Q917.9 78.9 928.7 62.3Q927.3 73 921.3 83.2ZM921.3 83.6Q932.3 76 942.6 63.4Q941.2 71 935.5 79ZM935.5 79.4Q945.9 69.9 955.8 56.1Q954.4 65.9 949.1 76.2ZM949.5 76.6Q959.3 69.6 968.6 59.6Q967.3 66.4 962.3 74.4Z" fill="url(#dragon-ridge)" stroke-width="1.5"/>
   <path d="M880.2 95.6Q887.5 89.6 896.2 76M896 90.2Q903.1 86.7 911.5 75.6M911.3 84.4Q918.1 78.9 926.2 66M925.9 79.2Q932.4 76 940.2 66M939.9 75.7Q946.1 69.9 953.5 59.5M953.6 73.3Q959.5 69.6 966.4 61.9" fill="none" stroke="#e9b684" stroke-width="1.05"/>
   </g>
+  <g class="dragon-skin-section" clip-path="url(#dragon-skin-clip-5)">
   <path d="M850 104.5C863.3 102 876.7 96.3 890 92C904.3 87.3 918.7 80.5 933 77C942.3 74.7 951.7 73.2 961 72.2L961 111C951.7 113.8 942.3 117.2 933 121C918.7 126.8 904.3 135.7 890 142C876.7 147.9 863.3 154.2 850 158.2Z" fill="url(#dragon-skin)" stroke="none"/>
   <path d="M850 105C863.3 102.6 876.7 96.9 890 92.5C904.3 87.8 918.7 81 933 77.4C942.3 75.1 951.7 73.6 961 72.6L961 77.6C951.7 78.9 942.3 80.7 933 83.2C918.7 87 904.3 94.1 890 99C876.7 103.6 863.3 109.3 850 112Z" fill="#6d2a24" stroke="none" opacity=".22"/>
   <path d="M850 117.4C863.3 114.6 876.7 108.7 890 104C904.3 98.9 918.7 91.6 933 87.6C942.3 84.9 951.7 82.9 961 81.5L961 87.5C951.7 89.2 942.3 91.5 933 94.4C918.7 98.8 904.3 106.4 890 111.8C876.7 116.7 863.3 122.6 850 125.7Z" fill="#f7bb85" stroke="none" opacity=".19"/>
@@ -1347,12 +1199,14 @@ amountCents: 5000</pre
   <path d="M850 106.9C863.3 104.4 876.7 98.7 890 94.2C904.3 89.5 918.7 82.6 933 79C942.3 76.6 951.7 75 961 73.9" fill="none" stroke="#ebaa78" stroke-width="1.5"/>
   <path d="M850 146.3C863.3 142.7 876.7 136.6 890 131C904.3 125 918.7 116.6 933 111.3C942.3 107.9 951.7 104.9 961 102.5" fill="none" stroke="#7d3b2c" stroke-width="1.9"/>
   <path d="M850 158.2C863.3 154.2 876.7 147.9 890 142C904.3 135.7 918.7 126.8 933 121C942.3 117.2 951.7 113.8 961 111" fill="none" stroke="#4d2f29" stroke-width="2.4"/>
+  </g>
 </g>
 <g class="dragon-segment" data-segment="6" data-phase="0.6" style="transform-origin: 990px 94px">
   <g class="dragon-fin" style="transform-origin: 990px 70.9px">
   <path d="M964 74.6Q973.2 66.2 981.8 54.9Q980.6 63.4 975.9 73.2ZM978 73.5Q986.6 67.4 994.6 59.4Q993.5 65.3 989.1 72.9ZM992 73.5Q1000 66.1 1007.4 57.1Q1006.4 64.5 1002.3 73.8ZM1006 74.7Q1013.4 69.3 1020.3 63.4Q1019.4 68.5 1015.6 75.9Z" fill="url(#dragon-ridge)" stroke-width="1.5"/>
   <path d="M967.9 71.7Q973.3 66.2 979.8 57.8M981.6 71Q986.7 67.4 992.7 61.4M995.4 71.4Q1000.1 66.1 1005.7 59.7M1009.1 73Q1013.5 69.3 1018.7 65.1" fill="none" stroke="#e9b684" stroke-width="1.05"/>
   </g>
+  <g class="dragon-skin-section" clip-path="url(#dragon-skin-clip-6)">
   <path d="M939 75.6C951.3 73 963.7 71.6 976 71C987.3 70.4 998.7 71.1 1010 73C1015.7 74 1021.3 75.7 1027 77.6L1027 104C1021.3 103.3 1015.7 102.9 1010 103C998.7 103.2 987.3 104.4 976 107C963.7 109.9 951.3 113.9 939 118.6Z" fill="url(#dragon-skin)" stroke="none"/>
   <path d="M939 76.1C951.3 73.4 963.7 72 976 71.4C987.3 70.8 998.7 71.4 1010 73.3C1015.7 74.3 1021.3 76 1027 77.9L1027 81.3C1021.3 79.6 1015.7 78 1010 77.2C998.7 75.5 987.3 75.2 976 76C963.7 77 951.3 78.7 939 81.7Z" fill="#6d2a24" stroke="none" opacity=".22"/>
   <path d="M939 86C951.3 82.8 963.7 80.8 976 79.6C987.3 78.6 998.7 78.8 1010 80.2C1015.7 80.9 1021.3 82.4 1027 84L1027 88.1C1021.3 86.6 1015.7 85.4 1010 84.8C998.7 83.7 987.3 83.8 976 85.2C963.7 86.7 951.3 89.2 939 92.6Z" fill="#f7bb85" stroke="none" opacity=".19"/>
@@ -1363,11 +1217,12 @@ amountCents: 5000</pre
   <path d="M939 77.6C951.3 74.9 963.7 73.4 976 72.6C987.3 71.9 998.7 72.5 1010 74.3C1015.7 75.3 1021.3 77 1027 78.8" fill="none" stroke="#ebaa78" stroke-width="1.5"/>
   <path d="M939 109.2C951.3 104.9 963.7 101.5 976 99.1C987.3 96.9 998.7 96.1 1010 96.4C1015.7 96.5 1021.3 97.3 1027 98.2" fill="none" stroke="#7d3b2c" stroke-width="1.9"/>
   <path d="M939 118.6C951.3 113.9 963.7 109.9 976 107C987.3 104.4 998.7 103.2 1010 103C1015.7 102.9 1021.3 103.3 1027 104" fill="none" stroke="#4d2f29" stroke-width="2.4"/>
+  </g>
 </g>
 </g>
 <g class="dragon-legs">
-<g class="dragon-limb" data-leg="fore-near" data-phase="0" style="transform-origin: 354px 176px">
-  <g transform="translate(354 176) rotate(-10) scale(1.02)" stroke="#402823" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<g class="dragon-limb" data-leg="fore-near" data-phase="0" style="transform-origin: 354px 151px">
+  <g transform="translate(354 151) rotate(-10) scale(1.02)" stroke="#402823" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <path d="M-12-12Q-2-16 11-7Q24 2 33 13Q40 23 34 33Q29 41 18 38Q11 31 17 23Q5 15-8 8Z" fill="url(#dragon-skin)"/>
   <path d="M-12-12Q-2-16 11-7Q24 2 33 13Q40 23 34 33Q29 41 18 38Q11 31 17 23Q5 15-8 8Z" fill="url(#dragon-scales)" stroke="none"/>
   <path d="M24 25Q38 26 30 40Q21 52 5 60Q-8 69-12 80L-21 76Q-21 65-12 55L13 34Q18 27 24 25Z" fill="url(#dragon-horn)"/>
@@ -3424,7 +3279,7 @@ amountCents: 5000</pre
         data-i18n-aria="previousPanel"
       >
         ←</button
-      ><span id="chapter-position" aria-live="polite">01 / 07</span
+      ><span id="chapter-position" aria-live="polite">01 / 06</span
       ><button
         id="chapter-next"
         aria-label="Próximo painel"
@@ -3545,20 +3400,6 @@ amountCents: 5000</pre
         Um estudo estático do desenho. O voo fica pausado enquanto você olha de
         perto.
       </p>
-    </dialog>
-    <dialog
-      id="recepcao-imagem"
-      class="reception-preview"
-      aria-labelledby="recepcao-imagem-title">
-      <button type="button" class="dialog-close" data-close aria-label="Fechar" data-i18n-aria="closeLabel" autofocus>×</button>
-      <h2 id="recepcao-imagem-title" data-i18n="receptionName">Recepção da Ciplafe</h2>
-      <div class="reception-caption">
-        <p data-i18n="receptionImageCaption">Portaria com dados fictícios. Três visitas estão em aberto e um veículo está na rua.</p>
-        <button type="button" class="button button-light" id="recepcao-zoom" aria-controls="portaria-viewport" aria-pressed="false" data-i18n="receptionZoom">Tamanho original</button>
-      </div>
-      <div class="reception-viewport" id="portaria-viewport" tabindex="0" role="region" aria-label="Captura da tela de Portaria" data-i18n-aria="receptionImageLabel">
-        <img src="assets/recepcao-ciplafe.webp" width="1920" height="920" loading="lazy" alt="Há atalhos para chegadas e saídas, listas de visitas e veículos, e uma tabela com os movimentos do dia." />
-      </div>
     </dialog>
     <dialog
       id="project-dialog"

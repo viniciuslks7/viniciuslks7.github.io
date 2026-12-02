@@ -19,7 +19,6 @@ for (const path of [
   "cover-auxilium.webp",
   "cover-analytics.webp",
   "santuario-retsu.webp",
-  "recepcao-ciplafe.webp",
   "favicon.svg",
   "social-cover.svg",
   "social-cover.png",

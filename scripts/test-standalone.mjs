@@ -81,15 +81,11 @@ try {
   pass("Each selected project has its own embedded raster cover that decodes offline");
   await page.locator('[data-filter="3d"]').click();
   assert.equal(await page.locator(".project-card:visible").getAttribute("data-project"), "santuario-retsu");
-  const receptionLink = page.locator("#ciplafe-projetos #recepcao-ciplafe #recepcao-abrir");
-  assert.match(await receptionLink.getAttribute("href"), /^data:image\/webp;base64,/);
-  await receptionLink.click();
-  const receptionImage = page.locator("#recepcao-imagem img");
-  await receptionImage.evaluate(image => image.decode());
-  assert(await receptionImage.evaluate(image => image.naturalWidth > 0));
-  await page.keyboard.press("Escape");
-  assert(await page.locator('#como-trabalho-com-ia a[href="#recepcao-ciplafe"]').isVisible());
-  pass("The Ciplafe experience opens its bundled reception screenshot offline");
+  const reception = page.locator("#ciplafe-projetos #recepcao-ciplafe");
+  assert(await reception.isVisible());
+  assert.equal(await reception.locator("img, a").count(), 0);
+  assert.equal(await page.locator('#como-trabalho-com-ia a[href="#recepcao-ciplafe"]').count(), 0);
+  pass("The Ciplafe reception case remains readable in the offline experience section");
   const fleetReview = page.locator("#revisao-frota");
   await fleetReview.locator("summary").click();
   await fleetReview.locator("#revisao-frota-executar").click();
@@ -385,6 +381,10 @@ try {
         document.querySelector("#dragon-progress").value.replace("%", ""),
       ) >= 30,
   );
+  const firstLandingFrame = flight.waitForFunction((id) => {
+    const { landedCredential, landingContinuity } = document.querySelector("#dragon-stage").dataset;
+    return landedCredential === id && landingContinuity;
+  }, firstBadge, { timeout: 45000 });
   await flight
     .locator(".dragon-scene")
     .screenshot({ path: "test-results/v5-flight-wave.png" });
@@ -396,18 +396,9 @@ try {
   await flight
     .locator(".dragon-scene")
     .screenshot({ path: "test-results/v5-flight-toss.png" });
-  await flight.waitForFunction(
-    (id) =>
-      document.querySelector("#dragon-stage").dataset.landedCredential === id,
-    firstBadge,
-  );
+  const firstLanding = JSON.parse(await (await firstLandingFrame).jsonValue());
   assert(
     await flight.locator(`[data-delivered-badge="${firstBadge}"]`).isVisible(),
-  );
-  const firstLanding = JSON.parse(
-    await flight
-      .locator("#dragon-stage")
-      .getAttribute("data-landing-continuity"),
   );
   assert(
     Math.abs(firstLanding.dx) < 2 &&
@@ -750,16 +741,65 @@ try {
     const landings = await collection.evaluate(() => {
       const select = document.querySelector("#dragon-mission");
       const slider = document.querySelector("#dragon-scrub");
+      slider.step = "0.01";
       const slots = [...document.querySelectorAll("[data-badge-slot]")];
       const seek = (value) => {
         slider.value = value;
         slider.dispatchEvent(new Event("input", { bubbles: true }));
       };
+      const artwork = document.querySelector(".paper-dragon");
+      const dorsal = [...artwork.querySelectorAll(".dragon-segment")];
+      const sections = [artwork.querySelector(".dragon-head"), ...dorsal, artwork.querySelector(".dragon-tail")];
+      const joints = [[230, 145], [404, 126], [565, 149], [673, 92], [755, 115], [863, 129], [951, 94], [1010, 88]];
+      const paws = [...artwork.querySelectorAll(".dragon-limb")].map(paw => {
+        const [x, y] = paw.style.transformOrigin.split(" ").map(parseFloat);
+        const section = paw.dataset.leg.startsWith("fore") ? dorsal[0] : dorsal[4];
+        const skin = section.querySelector('.dragon-skin-section path[fill="url(#dragon-skin)"]');
+        return { paw, root: new DOMPoint(x, y), skin };
+      });
+      function bodyIsConnected() {
+        const joined = joints.every(([x, y], i) => {
+          const point = new DOMPoint(x, y);
+          const left = point.matrixTransform(sections[i].getScreenCTM());
+          const right = point.matrixTransform(sections[i + 1].getScreenCTM());
+          return Math.hypot(left.x - right.x, left.y - right.y) < 0.5;
+        });
+        return joined && paws.every(({ paw, root, skin }) => {
+          const mounted = root.matrixTransform(paw.getScreenCTM())
+            .matrixTransform(skin.getScreenCTM().inverse());
+          return skin.isPointInFill(mounted);
+        });
+      }
       return slots.map((slot) => {
         select.value = slot.dataset.badgeSlot;
         select.dispatchEvent(new Event("change", { bubbles: true }));
+        const center = (selector) => {
+          const box = document.querySelector(selector).getBoundingClientRect();
+          return { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+        };
+        const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+        const connected = [12, 30, 48.4, 52, 55, 59, 65, 73, 90].every(progress => {
+          seek(progress);
+          return bodyIsConnected();
+        });
+        seek(54.99);
+        const carried = center(".cargo-hinge .mail-packet");
         seek(55);
+        const released = center(".dragon-flight-card");
         const launchedEnvelope = !!document.querySelector(".dragon-flight-card .envelope-fold");
+        seek(56.5);
+        const movingEnvelope = center(".dragon-flight-card");
+        const face = document.querySelector('.dragon-head path[fill="url(#dragon-skin)"]');
+        const eye = document.querySelector(".dragon-eye-glint");
+        const overlap = (a, b) =>
+          Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) *
+          Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+        const faceClear = [57, 58, 59, 60, 61, 62, 63, 64, 65].every(progress => {
+          seek(progress);
+          const cover = document.querySelector(".dragon-flight-card .envelope-shell").getBoundingClientRect();
+          return overlap(eye.getBoundingClientRect(), cover) === 0 &&
+            overlap(face.getBoundingClientRect(), cover) < 0.04 * cover.width * cover.height;
+        });
         seek(64);
         const flare = document.querySelector(".courier-streaks path").getAttribute("d");
         const flapAngle = parseFloat(slot.style.getPropertyValue("--flap-angle"));
@@ -771,10 +811,18 @@ try {
         const impact = Number(slot.style.getPropertyValue("--ink-impact"));
         const reacting = [...document.querySelectorAll("[data-folder-phase=settling]")];
         const soleRecipient = reacting.length === 1 && reacting[0] === slot;
+        seek(54);
+        const rewound = !slot.hasAttribute("data-delivered-badge") &&
+          !document.querySelector(".dragon-flight-card");
         seek(85);
         return {
           badge: slot.dataset.badgeSlot,
           delivered: slot.dataset.deliveredBadge,
+          releaseError: distance(carried, released),
+          movesAtRelease: distance(released, movingEnvelope) > 1,
+          faceClear,
+          connected,
+          rewound,
           envelopeFiled: launchedEnvelope && flare.includes("Z") && flapAngle < -60 &&
             impact > 0.5 && soleRecipient && slot.dataset.folderPhase === "filed" &&
             parseFloat(slot.style.getPropertyValue("--flap-angle")) === 0,
@@ -788,11 +836,14 @@ try {
     for (const landing of landings) {
       assert.equal(landing.delivered, landing.badge);
       assert(landing.envelopeFiled, JSON.stringify({ width, ...landing }));
+      assert(landing.faceClear, JSON.stringify({ width, ...landing }));
+      assert(landing.connected, JSON.stringify({ width, ...landing }));
+      assert(landing.releaseError < 1 && landing.movesAtRelease && landing.rewound, JSON.stringify({ width, ...landing }));
       assert(landing.approachError < 5 && landing.landingError < 1, JSON.stringify({ width, ...landing }));
     }
     assert.equal(await collection.locator("[data-delivered-badge]").count(), badgeTotal);
     await collection.close();
-    pass(`All ${badgeTotal} badges land on their own artwork and stay in their slots at ${width}px`);
+    pass(`The dragon’s joints stay connected through all ${badgeTotal} deliveries at ${width}px`);
   }
   report.status = "passed";
   console.log(`${report.checks.length} standalone checks passed.`);
