@@ -1,60 +1,30 @@
-# Portfolio Images
+# Arquivos visuais do portfólio
 
-## Como adicionar suas imagens:
+## Retrato e identidade
 
-### 1. Foto de Perfil
-- **Nome do arquivo**: `profile.jpg`
-- **Tamanho recomendado**: 500x500px (quadrada)
-- **Formato**: JPG ou PNG
-- **Descrição**: Sua foto profissional para a seção hero
+A apresentação usa `profile.jpg`. O ícone da aba é `favicon.svg` e a imagem de compartilhamento é `social-cover.png`.
 
-### 2. Foto "Sobre Mim"
-- **Nome do arquivo**: `about-me.png`
-- **Tamanho recomendado**: 600x400px
-- **Formato**: PNG (sem fundo) ou JPG
-- **Descrição**: Foto mais descontraída para a seção sobre
+## Capas dos projetos
 
-### 3. Projetos
-Adicione as imagens dos seus projetos na pasta `projects/` com os seguintes nomes:
-- `project-1.jpg` - E-commerce Platform
-- `project-2.jpg` - Mobile Task Manager  
-- `project-3.jpg` - Dashboard Analytics
-- `project-4.jpg` - Brand Identity
-- `project-5.jpg` - Social Network
-- `project-6.jpg` - Fitness App
+Os cinco cartões usam imagens WebP de 1200 × 660 px nesta pasta.
 
-**Tamanho recomendado**: 800x600px
-**Formato**: JPG ou PNG
+| Projeto | Arquivo |
+| --- | --- |
+| Keel | `cover-keel.webp` |
+| Star Wars API | `cover-starwars.webp` |
+| Auxilium | `cover-auxilium.webp` |
+| Analytics Dashboard | `cover-analytics.webp` |
+| Santuário Retsu | `santuario-retsu.webp` |
 
-### 4. Favicon
-- **Nome do arquivo**: `favicon.ico`
-- **Tamanho**: 32x32px ou 16x16px
-- **Formato**: ICO
+Ao trocar uma capa, atualize a descrição em português em `index.html` e em inglês em `js/main.js`. Se mudar o nome do arquivo, ajuste também a lista de arquivos distribuídos. [Script de build](../scripts/build.mjs)
 
-### 5. Currículo
-- **Nome do arquivo**: `resume.pdf`
-- **Formato**: PDF
-- **Descrição**: Seu currículo para download
+A experiência profissional na Ciplafe usa `recepcao-ciplafe.webp`, uma captura de 1920 × 920 px da tela da portaria com dados fictícios. A mesma imagem aparece na ficha e pode ser ampliada.
 
-## Onde encontrar imagens placeholder:
+## Currículos para download
 
-Enquanto você não tem suas próprias imagens, pode usar sites como:
-- **Unsplash** (https://unsplash.com) - Fotos gratuitas de alta qualidade
-- **Pexels** (https://pexels.com) - Fotos e vídeos gratuitos
-- **Placeholder.com** (https://placeholder.com) - Imagens placeholder
-- **Lorem Picsum** (https://picsum.photos) - Imagens aleatórias
+O botão de currículo acompanha o idioma do site. Para atualizar a versão publicada, substitua o PDF em português e o PDF em inglês nos respectivos caminhos.
 
-### Exemplo de URLs para placeholder:
-```
-Foto de perfil: https://picsum.photos/500/500?random=1
-Sobre mim: https://picsum.photos/600/400?random=2
-Projetos: https://picsum.photos/800/600?random=3
-```
+- Português do Brasil — `cv/vinicius-oliveira-pt-br.pdf`
+- Inglês — `cv/vinicius-oliveira-en.pdf`
 
-## Otimização de imagens:
-
-Para melhor performance, otimize suas imagens:
-1. **Compressão**: Use ferramentas como TinyPNG ou Squoosh
-2. **Formato**: Prefira WebP quando possível
-3. **Tamanho**: Não use imagens maiores que o necessário
-4. **Alt text**: Sempre adicione descrições para acessibilidade
+Gere o site com `npm run build` e a prévia de arquivo único com `npm run preview:standalone`. Os dois testes de download conferem o PDF selecionado em cada idioma.

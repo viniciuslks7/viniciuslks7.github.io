@@ -7,6 +7,7 @@
 - Star Wars API: https://github.com/viniciuslks7/API-Starwars
 - Auxilium began at the 2022 robotics hackathon with team Starshooting. The owner worked on it at MigrateDev from May 2023 to January 2025. The [mobile prototype](https://github.com/viniciuslks7/Aulas-de-React) uses React Native and Expo. A [separate browser demo](https://viniciuslks7.github.io/auxilium-demo/) lets visitors explore fictional listings and favorites using HTML, CSS and JavaScript. [Demo source](https://github.com/viniciuslks7/auxilium-demo)
 - The Star Wars API card links directly to the [cache unit tests](https://github.com/viniciuslks7/API-Starwars/blob/main/tests/unit/test_cache_service.py). The Analytics Dashboard case follows the neighborhood query and weighted aggregation in the [delivery chart component](https://github.com/viniciuslks7/Analytics-Dashboard/blob/main/frontend/src/components/Charts/DeliveryMetricsChart.tsx).
+- Santuário Retsu is an interactive 3D story built around nine blades. The woodblock-style cover is based on a view of the gate inside the scene. [Explore the gate](https://viniciuslks7.github.io/santuario-retsu/?place=gate) · [Project source](https://github.com/viniciuslks7/santuario-retsu)
 
 Project implementation descriptions follow public READMEs. This portfolio’s local sandbox is illustrative; it does not call project backends. Keel’s linked demo is the actual domain and application code compiled for the browser with in-memory storage.
 
@@ -18,7 +19,7 @@ On November 25, 2026, Vinicius confirmed his work on Protheus database migration
 
 Vinicius also confirmed Python scripting for servers, support for physical servers and Linux environments, administrative automation, programming instruction, AI in teaching, and harness engineering for AI at SESI.
 
-The reception system replaced the front desk’s paper log and spreadsheets for visitors and fleet movements. The owner’s technical report identifies a modular Node.js application, a local SQLite system of record, and a one-way SQL Server reporting mirror. The public project description covers continuity at the front desk, audit history, and Excel reporting.
+The reception system replaced the front desk’s paper log and spreadsheets for visitors and fleet movements. The owner’s technical report identifies a modular Node.js application, a local SQLite system of record, and a one-way SQL Server reporting mirror. The Ciplafe experience includes a front desk screenshot with sample data and public-facing navigation. The AI review uses a fictional overnight trip to demonstrate the acceptance test in the browser.
 
 ## Learning badges
 

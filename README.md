@@ -7,8 +7,8 @@ Vinicius's bilingual portfolio presents his backend projects, work experience an
 - Portuguese-first site with persistent English toggle
 - Paper, night and system themes with three preset accent colors and a custom picker. Preferences are saved locally and the interface adjusts accent contrast for the current theme.
 - Professional quick view for recruiters
-- Four case studies with direct evaluation paths for Keel, Star Wars API, Auxilium and Analytics Dashboard
-- Project filtering and local backend-concept playground
+- Five illustrated case studies with Japanese woodblock-inspired covers for Keel, Star Wars API, Auxilium, Analytics Dashboard and Santuário Retsu
+- Each case study has a shareable link. The Keel demo lets visitors retry a transfer and try a conflicting amount. The Analytics calculator shows how the delivery average changes with order volume.
 - Fifteen permanent badge positions with original artwork, individual dossiers and issuer links. The collection includes eleven Credly badges, three historical Oracle records and one Claude Academy completion badge.
 - Detailed Chinese-inspired SVG paper dragon with continuous head-to-tail flying waves and physically attached credential banners
 - Automatic enter/toss/exit/re-entry cycles rotate through the badge catalog with independently phased segments, fins, limbs, mane, whiskers, and tail
@@ -21,7 +21,7 @@ Vinicius's bilingual portfolio presents his backend projects, work experience an
 - Four-layer architecture explorer with inspectable illustrative code and request tracing
 - Hidden keyboard/touch margin panels and a local bug-hunt extra
 - Real email link, working clipboard copy, GitHub, and LinkedIn
-- Keyboard command palette: Ctrl/⌘ K, arrow keys, Enter, Escape
+- Quick search finds case studies by name or technology and opens the AI review by terms such as `AGENTS.md`. Use Ctrl/⌘ K or open search from the mobile menu.
 - Native accessible dialogs, reduced-motion support, manual animation pause
 - Mobile/touch layouts; all main content remains available without JavaScript
 - Self-hosted fonts, zero runtime dependencies, no trackers, no fake contact forms
@@ -56,7 +56,7 @@ Pull requests validate their actual head SHA, rather than borrowing an approval 
 
 `npm run test:security` exercises the gate's trusted identity, exact commit selection, polling, API errors and main-only deployment restrictions without using credentials or making network requests. See [docs/SECURITY-GATE.md](docs/SECURITY-GATE.md) for operational limits.
 
-The build allowlists `profile.jpg`, the original vector illustrations, authentic public badge PNGs, licensed local fonts, and the two public résumés in `assets/cv/`. The résumé download follows the selected site language, including in the standalone preview. The legacy `assets/resume.pdf` and historic project media stay outside the deploy artifact.
+The build includes the five WebP project covers and a separate sample-data screenshot for the Ciplafe experience. It also copies the portrait, illustrations, public badge artwork, local fonts and the two public résumés in `assets/cv/`. The résumé download follows the selected site language, including in the standalone preview. See the [asset list](scripts/build.mjs).
 
 ## Content and sources
 

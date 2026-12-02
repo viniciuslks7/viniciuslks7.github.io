@@ -65,18 +65,77 @@ try {
   await page.getByRole("radio", { name: "Papel" }).check();
   await page.locator(".appearance-done").click();
   pass("Theme selector works in the standalone file");
-  assert.equal(await page.locator(".project-card:visible").count(), 4);
+  assert.equal(await page.locator(".project-card:visible").count(), 5);
+  const offlineCovers = new Set();
+  for (const card of await page.locator(".project-card").all()) {
+    const image = card.locator(".project-art img");
+    assert.equal(await image.count(), 1);
+    const src = await image.getAttribute("src");
+    assert.match(src, /^data:image\/(?:webp|png|jpeg);base64,/);
+    await image.scrollIntoViewIfNeeded();
+    await image.evaluate(cover => cover.decode());
+    assert(await image.evaluate(cover => cover.naturalWidth > 0));
+    offlineCovers.add(src);
+  }
+  assert.equal(offlineCovers.size, 5);
+  pass("Each selected project has its own embedded raster cover that decodes offline");
+  await page.locator('[data-filter="3d"]').click();
+  assert.equal(await page.locator(".project-card:visible").getAttribute("data-project"), "santuario-retsu");
+  const receptionLink = page.locator("#ciplafe-projetos #recepcao-ciplafe #recepcao-abrir");
+  assert.match(await receptionLink.getAttribute("href"), /^data:image\/webp;base64,/);
+  await receptionLink.click();
+  const receptionImage = page.locator("#recepcao-imagem img");
+  await receptionImage.evaluate(image => image.decode());
+  assert(await receptionImage.evaluate(image => image.naturalWidth > 0));
+  await page.keyboard.press("Escape");
+  assert(await page.locator('#como-trabalho-com-ia a[href="#recepcao-ciplafe"]').isVisible());
+  pass("The Ciplafe experience opens its bundled reception screenshot offline");
+  const fleetReview = page.locator("#revisao-frota");
+  await fleetReview.locator("summary").click();
+  await fleetReview.locator("#revisao-frota-executar").click();
+  assert.equal(await fleetReview.locator("[role=status]").getAttribute("data-result"), "pass");
+  assert.match(await fleetReview.locator("[role=status]").innerText(), /1 movimento.*DEMO-01/);
+  await fleetReview.locator("summary").click();
+  pass("The offline AI review records both fleet events on one trip");
   await page.locator('[data-filter="data"]').click();
   assert.equal(await page.locator(".project-card:visible").getAttribute("data-project"), "analytics");
+  await page.locator("#analytics-open").click();
+  await page.locator("#analytics-equal").click();
+  assert.equal(await page.locator("#analytics-simple").innerText(), "30 min");
+  assert.equal(await page.locator("#analytics-weighted").innerText(), "30 min");
+  await page.keyboard.press("Escape");
   await page.locator('[data-project-open="analytics"]').click();
   assert.equal(await page.locator("#project-dialog-title").innerText(), "Analytics Dashboard");
+  await page.evaluate(() => Object.defineProperty(navigator, "clipboard", { configurable: true, value: undefined }));
+  await page.locator("#project-share").click();
+  assert(await page.locator("#project-share-url").isVisible());
+  assert.equal(await page.locator("#project-share-url").inputValue(), "https://viniciuslks7.github.io/#case-analytics");
+  await page.evaluate(() => { delete navigator.clipboard; });
   await page.keyboard.press("Escape");
   await page.locator('[data-filter="backend"]').click();
   assert.equal(await page.locator(".project-card:visible").count(), 2);
   await page.locator('[data-project-open="keel"]').click();
   assert(await page.locator("#project-dialog").isVisible());
   await page.keyboard.press("Escape");
-  pass("Project filtering and case-study dialog work offline");
+  pass("Offline project cases provide a public sharing address and the delivery time calculator runs locally");
+  await page.locator('#home a[href="#keel-demo"]').click();
+  await page.locator("#keel-transfer").click();
+  const transferId = await page.locator("#keel-transaction-id").innerText();
+  await page.locator("#keel-transfer").click();
+  assert.equal(await page.locator("#keel-transaction-id").innerText(), transferId);
+  assert.equal(await page.locator("#keel-entry-count").innerText(), "2");
+  assert.equal(await page.locator("#keel-outcome").innerText(), `Mesmo ID ${transferId} · nenhum débito novo`);
+  const offlineBalances = page.locator("#keel-balance-a, #keel-balance-b");
+  const postedBalances = await offlineBalances.allTextContents();
+  await page.locator("#keel-conflict").click();
+  assert.match(await page.locator("#keel-outcome").innerText(), /409/);
+  assert.deepEqual(await offlineBalances.allTextContents(), postedBalances);
+  assert.equal(await page.locator("#keel-transaction-id").innerText(), transferId);
+  assert.equal(await page.locator("#keel-entry-count").innerText(), "2");
+  await page.locator("#keel-reset").click();
+  assert.equal(await page.locator("#keel-entry-count").innerText(), "0");
+  assert(await page.locator("#keel-conflict").isHidden());
+  pass("The Keel replay and conflict keep one transaction in the self-contained file");
   await page.locator("#badge-history > summary").click();
   await page.locator('#badge-history [data-badge-open="aws-cloud-quest"]').click();
   assert(await page.locator("#badge-dialog").isVisible());
@@ -220,21 +279,12 @@ try {
   const topics = JSON.parse(await page.locator("#response-output").innerText());
   assert.equal(topics.contact.email, "vinicius.oliveiratwt@gmail.com");
   assert(!("availableHours" in topics));
-  // The earlier backend filter hides Auxilium; reveal its lazy artwork before decode.
-  await page.locator('[data-filter="all"]').click();
-  await page.locator(".auxilium-illustration").scrollIntoViewIfNeeded();
-  await page.locator(".auxilium-illustration").evaluate((img) => img.decode());
-  assert(
-    (
-      await page.locator(".auxilium-illustration").getAttribute("src")
-    ).startsWith("data:image/svg+xml"),
-  );
   assert(
     (await page.locator("#education-timeline").innerText()).includes("ETEC"),
   );
   assert(!(await page.locator(".work-details").innerText()).includes("FATEC"));
   pass(
-    "V6 personal fictional experiments, education/work separation, and authentic-logo concept cover work in the actual file",
+    "The offline file distinguishes the fictional experiments, education and work history",
   );
   await mkdir("test-results/v5-video", { recursive: true });
   const flightContext = await browser.newContext({
@@ -442,12 +492,11 @@ try {
     "Loop controls finish one cycle cleanly, then resume with a different next credential",
   );
   await flight.locator("#dragon-delivery").hover();
-  await flight.waitForFunction(() =>
-    document
-      .getAnimations()
-      .filter((a) => a.effect?.target?.closest?.("#dragon-caravan"))
-      .every((a) => a.playState === "paused" && !a.pending),
-  );
+  await flight.waitForFunction(() => {
+    const animations = document.querySelector("#dragon-caravan").getAnimations({ subtree: true });
+    return document.querySelector("#dragon-delivery").matches(":hover") &&
+      animations.length > 0 && animations.every((a) => a.playState === "paused" && !a.pending);
+  });
   await flight.evaluate(
     () =>
       new Promise((resolve) =>

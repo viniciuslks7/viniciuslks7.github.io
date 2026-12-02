@@ -114,3 +114,41 @@
   fill: var(--ink);
   pointer-events: none;
 }
+
+/* The two registration corners stay fixed to the receiving folder as its flap moves. */
+[data-slot-destination]:is([data-folder-phase="open"], [data-folder-phase="settling"])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--red), var(--red)) top left / 10px 3px,
+    linear-gradient(var(--red), var(--red)) top left / 3px 10px,
+    linear-gradient(var(--red), var(--red)) bottom right / 10px 3px,
+    linear-gradient(var(--red), var(--red)) bottom right / 3px 10px;
+  background-repeat: no-repeat;
+}
+.dragon-scene-heading #dragon-toggle {
+  margin-inline-start: auto;
+  padding: .45rem .75rem;
+  min-height: 44px;
+  font: 700 .8125rem/1.2 var(--body);
+  text-transform: none;
+  letter-spacing: normal;
+}
+.dragon-scene .dragon-scene-heading .dragon-greet { margin-inline-start: 0; }
+
+@media (max-width: 700px) {
+  .dragon-scene .dragon-scene-heading {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    justify-items: start;
+    gap: .5rem .65rem;
+    scroll-margin-top: var(--header, 72px);
+  }
+  .dragon-scene-heading .dragon-heading { grid-column: 1 / -1; }
+  .dragon-scene-heading #dragon-toggle { margin: 0; }
+}
+@media print {
+  #dragon-toggle { display: none; }
+}

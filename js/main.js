@@ -38,10 +38,15 @@
   $$("[data-i18n-aria]").forEach((node) =>
     originals.set(node.dataset.i18nAria, node.getAttribute("aria-label")),
   );
+  $$("[data-i18n-alt]").forEach((node) =>
+    originals.set(node.dataset.i18nAlt, node.alt),
+  );
   $$("[data-i18n-placeholder]").forEach((node) =>
     originals.set(node.dataset.i18nPlaceholder, node.placeholder),
   );
   const english = {
+    caseShare: "Copy case study link",
+    caseShareLabel: "Case study link",
     appearanceLabel: "Customize appearance",
     appearanceTitle: "Appearance",
     appearanceButton: "Theme",
@@ -60,6 +65,8 @@
     skip: "Skip to content",
     brandSub: "BACKEND DEVELOPER",
     navStory: "Story",
+    mobileSearch: "Search the portfolio",
+    mobileAgentLink: "How I work with AI",
     navProjects: "Projects",
     navCredentials: "Credentials",
     navContact: "Contact",
@@ -67,8 +74,10 @@
     commandLabel: "Open quick navigation",
     introRole: "Software developer",
     introDescription:
-      "At Ciplafe Móveis, I build internal applications, integrate TOTVS Protheus with other systems, and migrate ERP databases. I built the system the reception team uses to log visitors and fleet vehicle movements in place of paper logs and spreadsheets.",
+      "At Ciplafe, I built the system that replaced the reception logbook and fleet spreadsheets. I also develop integrations and migrate TOTVS Protheus databases.",
     exploreProjects: "View projects",
+    heroKeel: "What if I send R$50 twice?",
+    heroKeelDemo: "Keel demo",
     quickView: "Professional summary",
     portraitLocation: "Brazil",
     highlightsLabel: "Portfolio highlights",
@@ -101,44 +110,71 @@
       "Before delegating, I define the problem and what a successful result looks like. I give agents clear responsibilities for investigation, implementation, and review. I then integrate their changes and test the result end to end.",
     agentMotto: "Whatever the problem, I’ll find a way to solve it.",
     agentOrchestration: "Agent orchestration",
+    receptionReviewTitle: "How do I review a return after midnight?",
+    receptionReviewBody: "A vehicle leaves at 23:58 and returns at 00:07 the following day. At shift change, the front desk needs both dates on the same trip. I use this rule from Ciplafe’s reception system to show how I guide an AI-assisted review.",
+    fleetReviewMore: "Follow the review from scope to acceptance",
+    fleetScopeTitle: "AGENTS.md · sample scope",
+    fleetScopeRule: "Limit the change to fleet returns. Close the vehicle’s open trip and preserve its original departure date and time.",
+    fleetReviewTaskTitle: "Reviewer’s task",
+    fleetReviewTask: "Record DEMO-01 leaving on May 12 at 23:58 and returning on May 13 at 00:07. Check that the lookup finds the previous day’s open trip and saving the return preserves the original departure.",
+    fleetAcceptTitle: "Acceptance criteria",
+    fleetAccept: "I accept the result when the vehicle has one trip with the two timestamps below. A duplicate record or an overwritten date fails the test.",
+    fleetDeparture: "Departure",
+    fleetReturn: "Return",
+    fleetLocalNote: "Portfolio example with fictional data. The test runs in memory in your browser.",
+    fleetRun: "Run the test",
+    receptionReviewLink: "Explore the Ciplafe reception system",
+    agentMethodMore: "Tools and how I use them",
     agentInstructionsTitle: "Instructions, skills, and MCP",
     agentInstructions: "I write <code>AGENTS.md</code> and <code>CLAUDE.md</code> files that set the project scope, repository conventions, and verification commands. I turn recurring procedures into skills and use MCP to connect agents to the tools and data each task needs.",
     agentToolsTitle: "Development environments",
-    agentTools: "I use Antigravity, Codex, and Claude Code to run agent tasks from investigation through review. In Cursor and GitHub Copilot, I use editor context to trace code, compare implementations, and review changes. The same project acceptance criteria apply in every environment.",
+    agentTools: "I delegate tasks to agents in Antigravity, Codex and Claude Code. In Cursor and GitHub Copilot, I use editor context to compare implementations and review changes.",
     resumeDownload: "Download résumé (PDF)",
     philosophyFooter: "LEARNING IS PART OF THE PROCESS.",
     projectsKicker: "CASE STUDIES",
     projectsTitle: "Selected projects",
     projectsIntro:
-      "Choose a skill to explore. Try the interfaces for Keel and Auxilium, or start with a test or component in Star Wars API and Analytics Dashboard.",
+      "Try a Keel transfer, explore the Auxilium donation demo or step into a 3D expedition.",
     filterLabel: "Filter projects",
     filterAll: "All",
     filterMobile: "Mobile",
     filterData: "Data",
-    dataCategory: "DATA",
-    projectTechnologies: "Technologies",
-    ledgerDebit: "DEBIT",
-    ledgerCredit: "CREDIT",
-    keelKind: "TRANSACTION CONSISTENCY",
-    keelSummary:
-      "This TypeScript wallet records both sides of every transfer. Try sending the same amount twice with one idempotency key, then check the statements for both accounts.",
-    readCase: "Read case study",
-    keelDemo: "Test a transfer",
-    starwarsKind: "EXTERNAL API CACHING",
+    receptionName: "Ciplafe Reception",
+    receptionOpen: "Enlarge the front desk screenshot with sample data",
+    receptionImageCaption: "Front desk with sample data. Three visitors are on site and one vehicle is out.",
+    receptionZoom: "Original size",
+    receptionImageLabel: "Front desk screenshot",
+    keelKind: "Transactional backend",
+    keelSummary: "I implemented double-entry transfers. Retrying the same request returns the original receipt without debiting the account again.",
+    readCase: "How it was built",
+    keelInlineAction: "Test a retry",
+    starwarsKind: "API integration",
     starwarsTest: "Read the cache tests",
-    starwarsSummary:
-      "This Python API turns SWAPI data into search results and rankings. The cache tests show when the API can reuse an earlier response and when it needs to fetch fresh data.",
-    auxiliumKind: "NAVIGATION & FORMS",
+    starwarsSummary: "I integrated SWAPI in Python, caching film data for 24 hours and other resources for one hour.",
+    auxiliumKind: "Mobile product",
     auxiliumDemo: "Explore the web demo",
-    auxiliumSummary:
-      "The mobile prototype guides people offering or requesting donations. In the separate web demo, filter the fictional listings by city and save a favorite to find it again under Minha atividade.",
-    analyticsKind: "DATA VISUALIZATION",
-    analyticsSummary:
-      "The dashboard compares order volume and average delivery time by neighborhood. Read the chart component to see how each area’s order count affects the average for the group labeled “Outros” (other neighborhoods).",
-    analyticsDecision: "Which neighborhoods appear in the chart?",
-    analyticsInline:
-      "The query returns up to 50 neighborhoods ranked by sales volume. The chart shows the first ten individually and groups the rest of the results into a single bar to keep the comparison readable.",
-    analyticsSource: "Read the component",
+    auxiliumSummary: "I was responsible for the architecture and data model of Auxilium, a donation app we prototyped as a team.",
+    analyticsKind: "Data visualization",
+    analyticsSummary: "For the delivery chart’s “Outros” (Other) bar, I weighted each neighborhood’s average delivery time by its order count.",
+    analyticsSource: "Read the React chart",
+    analyticsTry: "Try the calculation",
+    analyticsDemoTitle: "How long does a delivery take?",
+    analyticsIntro: "Two fictional neighborhoods. The simple average gives each neighborhood equal weight. The weighted average counts every order.",
+    analyticsNorth: "North neighborhood",
+    analyticsSouth: "South neighborhood",
+    analyticsFixedOrders: "10 orders",
+    analyticsInput: "Orders in the South",
+    analyticsEqual: "Match at 10 orders",
+    analyticsSimple: "Simple average",
+    analyticsWeighted: "Weighted average",
+    keelCover: "Woodblock-style print of a ledger on indigo cloth. Each page holds a stack of square-holed copper coins.",
+    starwarsCover: "Woodblock-style star chart. Dunes ripple across a desert planet beneath twin red suns and a small blue moon.",
+    auxiliumCover: "An indigo cloth parcel bears the Auxilium logo. Beside it, a phone shows a book donation from the demo.",
+    analyticsCover: "A paper scroll shows delivery times by neighborhood. In the sample data, the three grouped neighborhoods have a weighted average of 37.5 minutes.",
+    retsuCover: "Woodblock-style view of the Retsu Sanctuary. A bell hangs from the red gate between two stone lanterns on the path to the clan’s blades.",
+    retsuKind: "3D exploration",
+    retsuSummary: "I built the Retsu clan’s dunes in code. Come for the view, explore the nine blades or follow Lia to the ruined archive.",
+    retsuDemo: "Enter the 3D sanctuary",
     browseSource: "Browse the repository index",
     allRepositories: "All repositories",
     sandboxKicker: "LOCAL LAB",
@@ -154,7 +190,7 @@
     skillsKicker: "Technologies",
     skillsTitle: "Tools I<br>work with.",
     skillsIntro:
-      "In my ERP work, I use ADVPL, TLPP and SQL Server. In my public projects, I use TypeScript to model a digital wallet’s transaction rules and Python to cache responses from an external API by resource.",
+      "I use ADVPL, TLPP and SQL Server to work on Ciplafe’s ERP.",
     skillBackend: "INPUT VALIDATION AND BUSINESS RULES",
     skillDataTitle: "Data & ERP",
     skillData: "PROTHEUS CUSTOMIZATION AND SQL QUERIES",
@@ -195,7 +231,7 @@
     emailMe: "Send an email",
     commandTitle: "WHERE TO NEXT?",
     commandSearchLabel: "Search destinations",
-    commandPlaceholder: "Find a chapter or action…",
+    commandPlaceholder: "Find a project, technology or section…",
     commandHint: "↑ ↓ navigate · Enter open · Esc close · Ctrl/⌘ K search",
     awsExamSummary: "I earned the <strong>AWS Certified Cloud Practitioner</strong> certification by examination. The AWS Cloud Quest: Cloud Practitioner badge records completion of the hands-on learning path.",
     awsLearningType: "LEARNING BADGES",
@@ -231,15 +267,6 @@
       "A static illustration study. The flying sequence pauses while you look closer.",
     oct2025: "OCT 2025",
     openSourceLabel: "OPEN SOURCE",
-    keelDecision: "Why use double-entry bookkeeping?",
-    starwarsDecision: "When does the API fetch fresh data?",
-    auxiliumDecision: "When can someone continue registration?",
-    keelInline:
-      "Each transfer creates a debit and a credit for the same amount. The entries preserve enough history to reconstruct each balance and trace a movement back to its transaction.",
-    starwarsInline:
-      "The client keeps film responses for 24 hours and other resources for one hour. Repeat lookups during that window save a call to SWAPI, though a change upstream can take time to appear.",
-    auxiliumInline:
-      "In the React Native prototype, someone requesting help can advance once they enter their name, address and age and select at least one category of donation.",
     workKicker: "WORK EXPERIENCE",
     workTitle: "Software in<br>daily operations.",
     workSummary:
@@ -260,7 +287,7 @@
     githubKicker: "GITHUB",
     githubTitle: "Repository index",
     githubIntro:
-      "Three ways into my code. Open an architecture decision, read the API tests, or see how delivery times are plotted.",
+      "Explore an architecture decision, the API tests, a delivery chart or the code that draws the Retsu desert.",
     githubProfile: "Visit my profile",
     repoKeel:
       "The architecture records explain why balances come from ledger entries and how the system handles simultaneous transfers.",
@@ -272,11 +299,24 @@
     repoDemo: "Browser demo ↗︎",
     repoTests: "Explore the tests ↗︎",
     repoChart: "Chart source ↗︎",
-    architectureKicker: "FOLLOW THE REQUEST’S PATH",
-    architectureTitle: "ONE SYSTEM.<br>FOUR PANELS.",
+    repoRetsu: "See how the dunes and the light in the sky shape the desert you visit in the demo.",
+    retsuSceneSource: "Desert scene code",
+    retsuArtNotes: "Art direction",
+    architectureKicker: "KEEL · LOCAL DEMO",
+    architectureTitle: "What does the<br>request key protect?",
     architectureIntro:
-      "Select each layer to understand its responsibility, or follow a request as it passes through the system.",
-    traceRequest: "Follow the request",
+      "Send R$50 from account A to B. Retry as if the response had been lost. Then try sending R$60 with the same key and check the ledger.",
+    keelAccountA: "A · Sender",
+    keelAccountB: "B · Recipient",
+    keelReceipt: "Transfer receipt",
+    keelKey: "Request key",
+    keelId: "Transaction ID",
+    keelEntries: "Ledger entries",
+    keelConflict: "Try R$60 with the same key",
+    keelReset: "Reset example",
+    keelLayers: "Inside the transfer",
+    keelReplaySource: "View the retry in code ↗︎",
+    traceRequest: "Follow the four layers",
     architectureLabel: "Architecture layers",
     layerHttp: "VALIDATED INPUT",
     layerUsecaseTitle: "USE CASE",
@@ -286,8 +326,8 @@
     layerPersistenceTitle: "ADAPTERS",
     layerPersistence: "MEMORY / POSTGRES",
     architectureNote:
-      "A local model inspired by Keel’s architecture. Examples are simplified, not literal project excerpts.",
-    architectureSource: "Read the original decision ↗︎",
+      "Local model with fictional accounts. The four panels summarize Keel’s implementation.",
+    architectureSource: "Read the idempotency decision ↗︎",
     singleLearningBadge: "LEARNING BADGE",
     singleIssuerCredential: "ISSUER CREDENTIAL · 2023",
     verifyCredly: "Check on Credly",
@@ -310,7 +350,6 @@
     previousPanel: "Previous panel",
     nextPanel: "Next panel",
     dragonKicker: "The credential dragon",
-    dragonPause: "Pause dragon Ⅱ",
     dragonGreetLabel: "Greet the paper dragon",
     dragonGreet: "Greet the dragon",
     dragonCaption:
@@ -403,8 +442,7 @@
     independentTitle: "Independent projects",
     independentDate: "JAN 2023 — PRESENT",
     independentBody:
-      "I build APIs and web applications. In Keel, I document the architecture decisions behind a digital wallet. In Star Wars API, the tests show when the service should fetch fresh data.",
-    prototypeSource: "Mobile prototype source",
+      "I develop and maintain APIs, web applications and interactive experiences that people can explore and use.",
     skillWebTitle: "Web & interfaces",
     skillWeb: "REGISTRATION FORMS AND INTERACTIVE CHARTS",
     skillLanguagesTitle: "Other languages",
@@ -427,8 +465,8 @@
     ciplafeProjectsLink: "View Ciplafe’s internal projects",
     ciplafeProjectsTitle: "Internal projects at Ciplafe",
     ciplafeReceptionTitle: "Reception System",
-    ciplafeReceptionBody: "I built a modular Node.js monolith to log visitors and fleet vehicle movements. Staff can search the history, see who made each change, and export reports to Excel.",
-    ciplafeReceptionData: "The front desk writes to a local SQLite database. SQL Server receives a copy for reporting and auditing, so staff can keep logging activity when the mirror is unavailable.",
+    ciplafeReceptionBody: "I built the Node.js application that front desk staff use to log visitors and fleet movements. The team can search the history and export records to Excel.",
+    ciplafeReceptionData: "SQLite stores the records locally. SQL Server receives a copy for reporting and audits, so the front desk can keep working while the mirror is unavailable.",
     ciplafePropertyTitle: "Property Management System",
     ciplafePropertyBody: "I built a web application with Node.js and SQLite to track urban and rural properties, along with their taxes, contracts, and documents. The data model keeps the property, its land registry record, and its tax registration distinct so each retains its own history.",
     ciplafePropertyStatus: "Undergoing operational validation. The next step is to verify that the services start and stop correctly on the pilot server.",
@@ -447,6 +485,11 @@
       tags: ["TypeScript", "Fastify", "PostgreSQL", "Vitest"],
       repo: "https://github.com/viniciuslks7/Keel",
       demo: "https://viniciuslks7.github.io/Keel/",
+      demoLabel: { pt: "Abrir a carteira completa", en: "Open the full wallet demo" },
+      evidence: {
+        href: "https://github.com/viniciuslks7/Keel/blob/main/docs/adr/0004-idempotency-and-locking.md",
+        pt: "Ler a decisão de arquitetura", en: "Read the architecture decision",
+      },
       pt: {
         summary:
           "Carteira digital em TypeScript que registra débitos e créditos em PostgreSQL e calcula o saldo a partir desses lançamentos.",
@@ -486,6 +529,10 @@
       number: "002",
       tags: ["Python", "HTTPX", "Pydantic", "Google Cloud", "Pytest"],
       repo: "https://github.com/viniciuslks7/API-Starwars",
+      evidence: {
+        href: "https://github.com/viniciuslks7/API-Starwars/blob/main/tests/unit/test_cache_service.py",
+        pt: "Ler os testes do cache", en: "Read the cache tests",
+      },
       pt: {
         summary:
           "Serviço REST para pesquisar personagens, ordenar naves e consultar a cronologia dos filmes com dados da SWAPI.",
@@ -493,7 +540,7 @@
           "Montar uma busca ou um ranking pode exigir várias páginas da fonte. A escolha do prazo de cache afeta tanto o número de chamadas quanto a atualização dos resultados.",
         decisions: [
           "Usar a URL consultada como chave de cache",
-          "Definir a validade de acordo com o tipo de recurso",
+          "Guardar filmes por 24 horas e os demais recursos por uma hora",
           "Manter o acesso à SWAPI em um cliente assíncrono com HTTPX",
         ],
         implementation:
@@ -509,7 +556,7 @@
           "Building a search result or ranking can take several pages from the upstream API. The cache lifetime affects both the number of requests and how quickly a change becomes visible.",
         decisions: [
           "Use the upstream URL as the cache key",
-          "Set the lifetime by resource type",
+          "Cache film data for 24 hours and other resources for one hour",
           "Keep SWAPI access in an asynchronous HTTPX client",
         ],
         implementation:
@@ -524,6 +571,7 @@
       category: "Mobile / Web",
       number: "003",
       repo: "https://github.com/viniciuslks7/Aulas-de-React",
+      repoLabel: { pt: "Código do protótipo mobile", en: "Mobile prototype source" },
       demo: "https://viniciuslks7.github.io/auxilium-demo/",
       tags: ["ETEC 2022", "MigrateDev 2023–2025", "React Native / Expo"],
       pt: {
@@ -534,7 +582,7 @@
         decisions: [
           "Separar os percursos por perfil",
           "Dividir o cadastro em etapas",
-          "Validar os campos antes de encaminhar os dados à tela seguinte",
+          "Pedir nome, endereço, idade e ao menos uma categoria antes de avançar no cadastro de quem recebe",
         ],
         implementation:
           "De maio de 2023 a janeiro de 2025, atuei como cofundador e responsável técnico na MigrateDev. Minha contribuição incluiu a arquitetura da aplicação e a modelagem dos dados.",
@@ -550,7 +598,7 @@
         decisions: [
           "Provide a separate path for each role",
           "Split registration into steps",
-          "Validate each step before passing its data to the next screen",
+          "Require a name, address, age and at least one donation category before the recipient can continue",
         ],
         implementation:
           "From May 2023 to January 2025, I worked as a cofounder and technical lead at MigrateDev. My contribution included application architecture and data modeling.",
@@ -565,11 +613,15 @@
       number: "004",
       tags: ["React", "TypeScript", "ECharts", "FastAPI", "PostgreSQL"],
       repo: "https://github.com/viniciuslks7/Analytics-Dashboard",
+      evidence: {
+        href: "https://github.com/viniciuslks7/Analytics-Dashboard/blob/main/frontend/src/components/Charts/DeliveryMetricsChart.tsx",
+        pt: "Ler o componente do gráfico", en: "Read the chart component",
+      },
       pt: {
         summary: "Painel para restaurantes acompanharem vendas e entregas. A API em FastAPI recebe os filtros e o frontend em React apresenta os resultados por bairro.",
         challenge: "Um bairro com poucos pedidos pode ter um tempo de entrega atípico. Ao combinar vários bairros, a média precisa refletir quantos pedidos cada um representa.",
         decisions: ["Consultar a média e a quantidade de vendas juntas", "Ponderar o tempo de cada bairro pela quantidade de pedidos", "Abrir o detalhamento somente para bairros individuais"],
-        implementation: "O componente soma os tempos médios multiplicados pelos respectivos volumes e divide pelo total de pedidos do grupo. O ECharts exibe o resultado ao lado dos bairros individuais.",
+        implementation: "A consulta traz até 50 bairros por volume de vendas. O gráfico destaca os dez primeiros. Para os demais, multiplica cada tempo médio pelo volume correspondente, soma os resultados e divide pelo total de pedidos do grupo.",
         proof: "Em DeliveryMetricsChart.tsx, acompanhe o cálculo de totalTime e totalQtd até a barra “Outros” e a identificação do grupo no detalhe do gráfico.",
         note: "O README descreve como executar o painel, a API e o PostgreSQL localmente.",
       },
@@ -577,16 +629,59 @@
         summary: "A restaurant dashboard for tracking sales and deliveries. The FastAPI service receives the filters, and the React frontend displays the results by neighborhood.",
         challenge: "An area with few orders can have an unusual delivery time. When several neighborhoods are combined, the average needs to reflect how many orders each one represents.",
         decisions: ["Request both average time and sales count", "Weight each area’s delivery time by its order count", "Enable drill-down for individual neighborhoods only"],
-        implementation: "The component multiplies each mean by the corresponding volume, sums those values and divides by the group’s total orders. ECharts plots the result alongside the individual neighborhoods.",
+        implementation: "The query returns up to 50 neighborhoods by sales volume. The chart shows the top ten individually. For the rest, it multiplies each mean by the corresponding volume, sums those values and divides by the group’s total orders.",
         proof: "In DeliveryMetricsChart.tsx, follow totalTime and totalQtd into the “Outros” bar and the tooltip identifying it as a grouped result.",
         note: "The README explains how to run the dashboard, API and PostgreSQL locally.",
+      },
+    },
+    "santuario-retsu": {
+      title: "Santuário Retsu",
+      category: "3D",
+      number: "005",
+      tags: ["Three.js", "React Three Fiber", "TypeScript"],
+      repo: "https://github.com/viniciuslks7/santuario-retsu",
+      demo: "https://viniciuslks7.github.io/santuario-retsu/",
+      evidence: {
+        href: "https://viniciuslks7.github.io/santuario-retsu/?eco=archive",
+        pt: "Seguir a pista de Lia no arquivo", en: "Follow Lia’s clue in the archive",
+      },
+      pt: {
+        summary: "Uma expedição de fantasia sobre memória, juramentos e o que um clã deixa para quem vem depois. As histórias estão espalhadas pelo deserto.",
+        challenge: "Como contar a história de um lugar que a pessoa pode visitar em qualquer ordem? O primeiro convite é olhar em volta. Cada objeto dá uma razão para chegar mais perto.",
+        decisions: [
+          "Dar a cada uma das nove lâminas um herdeiro e uma história que se abre durante a inspeção",
+          "Ligar o portal, o arquivo e o oásis pelas lembranças de Lia",
+          "Manter as crônicas disponíveis para leitura mesmo quando o navegador não consegue desenhar a cena 3D",
+        ],
+        implementation: "A cena usa React Three Fiber e Three.js. O terreno é gerado em código. Pisos e escombros que se repetem compartilham geometria por meio de instâncias, reduzindo as chamadas de desenho.",
+        proof: "No arquivo em ruínas, Lia procura uma receita da mãe. Leia as pistas e repare nas pequenas luas na margem de uma folha. A descoberta fica salva neste navegador.",
+        note: "O som começa desligado. Nas configurações você pode mudar a luz, reduzir o movimento ou escolher o modo leve.",
+      },
+      en: {
+        summary: "A fantasy expedition about memory, promises and what a clan leaves to the people who come after it. Its stories are scattered across the desert.",
+        challenge: "How do you tell the story of a place people can explore in any order? The first invitation is to look around. Each object gives you a reason to come closer.",
+        decisions: [
+          "Give each of the nine blades an heir and a story you can open while inspecting it",
+          "Connect the gate, archive and oasis through Lia’s memories",
+          "Keep the chronicles readable even when the browser cannot render the 3D scene",
+        ],
+        implementation: "The scene uses React Three Fiber and Three.js. The terrain is generated in code. Repeated floor tiles and pieces of rubble share geometry through instancing to reduce draw calls.",
+        proof: "In the ruined archive, Lia is looking for her mother’s recipe. Read the clues and look for the little moons in the margin of a page. Your discovery is saved in this browser.",
+        note: "The expedition is in Portuguese. Sound starts muted. In settings you can change the light, reduce motion or switch to a lighter rendering mode.",
       },
     },
   };
   function applyLanguage() {
     document.documentElement.lang = language === "en" ? "en" : "pt-BR";
+    $("#portaria-viewport img").alt = t(
+      "Há atalhos para chegadas e saídas, listas de visitas e veículos, e uma tabela com os movimentos do dia.",
+      "Arrival and departure shortcuts sit above separate visitor and vehicle lists and a table of the day’s movements.",
+    );
     $$("[data-i18n]").forEach((node) => {
       node.innerHTML = translate(node.dataset.i18n);
+    });
+    $$("[data-i18n-alt]").forEach((node) => {
+      node.alt = translate(node.dataset.i18nAlt);
     });
     $$("[data-i18n-aria]").forEach((node) =>
       node.setAttribute("aria-label", translate(node.dataset.i18nAria)),
@@ -623,6 +718,9 @@
     );
     updateProjectCount();
     updateMotion();
+    renderKeelTransfer();
+    renderAnalyticsDemo();
+    renderFleetReviewResult();
     renderArchitecture(architectureIndex);
     updateCredentialCount();
     filterFormation();
@@ -633,6 +731,50 @@
     if (activeProject) renderProject(activeProject);
     renderResponse($("#endpoint").value, false);
   }
+  let fleetReviewResult;
+  function recordFleetEvent(movements, vehicle, type, timestamp) {
+    if (type === "departure") {
+      const movement = { id: movements.length + 1, vehicle, departedAt: timestamp, returnedAt: null };
+      movements.push(movement);
+      return movement.id;
+    }
+    const openTrip = movements.find(trip => trip.vehicle === vehicle && trip.returnedAt === null);
+    if (!openTrip) return null;
+    openTrip.returnedAt = timestamp;
+    return openTrip.id;
+  }
+  function renderFleetReviewResult() {
+    if (!fleetReviewResult) return;
+    const { passed, count, trip } = fleetReviewResult;
+    const result = $("#revisao-frota-resultado");
+    result.dataset.result = passed ? "pass" : "fail";
+    if (passed) {
+      const departure = trip.departedAt.replace("T", " ");
+      const arrival = trip.returnedAt.replace("T", " ");
+      result.textContent = t(
+        `Aceito · ${count} movimento para ${trip.vehicle}. Saída ${departure}. Retorno ${arrival}.`,
+        `Passed · ${count} trip for ${trip.vehicle}. Departure ${departure}. Return ${arrival}.`,
+      );
+    } else {
+      result.textContent = t("Reprovado. O registro final diverge do critério de aceite.",
+        "Failed. The final record does not match the acceptance criteria.");
+    }
+  }
+  const runFleetReview = $("#revisao-frota-executar");
+  runFleetReview.hidden = false;
+  runFleetReview.addEventListener("click", () => {
+    const movements = [];
+    const vehicle = "DEMO-01";
+    const departure = "2026-05-12T23:58";
+    const arrival = "2026-05-13T00:07";
+    const departureId = recordFleetEvent(movements, vehicle, "departure", departure);
+    const returnId = recordFleetEvent(movements, vehicle, "return", arrival);
+    const trip = movements.find(movement => movement.id === departureId);
+    const passed = movements.length === 1 && returnId === departureId &&
+      trip?.vehicle === vehicle && trip.departedAt === departure && trip.returnedAt === arrival;
+    fleetReviewResult = { passed, count: movements.length, trip };
+    renderFleetReviewResult();
+  });
   function showToast(message) {
     clearTimeout(toastTimer);
     $("#toast").textContent = message;
@@ -719,12 +861,16 @@
     updateMenuLabel();
   });
   $$("#mobile-nav a").forEach((a) => a.addEventListener("click", closeMobile));
+  $("#mobile-command-open").addEventListener("click", () => {
+    $("#menu-toggle").focus({ preventScroll: true });
+    openCommands();
+  });
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape" || event.isComposing) return;
     const dialog = event.target.closest("dialog[open]");
     if (dialog) {
       event.preventDefault();
-      dialog.close();
+      closeDialog(dialog);
     } else if (!$("#mobile-nav").hidden) {
       closeMobile();
       $("#menu-toggle").focus();
@@ -745,7 +891,7 @@
       `0${count} ${t(count === 1 ? "PROJETO" : "PROJETOS", count === 1 ? "PROJECT" : "PROJECTS")}`;
   }
   $$(".filter").forEach((button) =>
-    button.addEventListener("click", () => {
+    button.addEventListener("click", (event) => {
       activeFilter = button.dataset.filter;
       $$(".filter").forEach((n) => {
         n.classList.toggle("active", n === button);
@@ -757,6 +903,12 @@
         n.classList.remove("pending");
       });
       updateProjectCount();
+      if (event.detail > 0 && activeFilter !== "all" && matchMedia("(max-width: 619px)").matches) {
+        const action = $(".project-card:not([hidden]) .project-proof");
+        if (action && action.getBoundingClientRect().bottom > window.innerHeight) {
+          $(".project-toolbar").scrollIntoView({ block: "start", behavior: "instant" });
+        }
+      }
     }),
   );
   function openDialog(dialog) {
@@ -769,8 +921,68 @@
     syncDragonMotion();
   }
   function closeDialog(dialog) {
-    dialog.close();
+    if (dialog.id === "project-dialog" && activeProject) dismissProjectCase();
+    else dialog.close();
   }
+  const analyticsOrders = $("#analytics-orders");
+  const savedOrderCount = Number(storage.get("vo-analytics-orders"));
+  if (Number.isInteger(savedOrderCount) && savedOrderCount >= 1 && savedOrderCount <= 100)
+    analyticsOrders.value = savedOrderCount;
+  function renderAnalyticsDemo() {
+    const northOrders = 10;
+    const southOrders = analyticsOrders.valueAsNumber;
+    const northMinutes = 20;
+    const southMinutes = 40;
+    const totalOrders = northOrders + southOrders;
+    const totalMinutes = northOrders * northMinutes + southOrders * southMinutes;
+    const mean = totalMinutes / totalOrders;
+    const duration = mean.toLocaleString(t("pt-BR", "en-US"), { maximumFractionDigits: 1 }) + " min";
+    const ordersLabel = southOrders === 1 ? t("1 pedido", "1 order") : t(`${southOrders} pedidos`, `${southOrders} orders`);
+    $("#analytics-south-count").textContent = ordersLabel;
+    analyticsOrders.setAttribute("aria-valuetext", ordersLabel);
+    $("#analytics-weighted").textContent = duration;
+    $("#analytics-weighted-bar").style.width = `${mean / southMinutes * 100}%`;
+    const equals = (totalMinutes * 10) % totalOrders === 0 ? "=" : "≈";
+    $("#analytics-equation").textContent =
+      `(${northOrders} × ${northMinutes} + ${southOrders} × ${southMinutes}) ÷ ${totalOrders} ${equals} ${duration}`;
+  }
+  const analyticsTrigger = $("#analytics-open");
+  analyticsTrigger.hidden = false;
+  analyticsTrigger.addEventListener("click", () => openDialog($("#analytics-demo")));
+  analyticsOrders.addEventListener("input", renderAnalyticsDemo);
+  analyticsOrders.addEventListener("change", () => storage.set("vo-analytics-orders", analyticsOrders.value));
+  $("#analytics-equal").addEventListener("click", () => {
+    analyticsOrders.value = "10";
+    storage.set("vo-analytics-orders", analyticsOrders.value);
+    renderAnalyticsDemo();
+  });
+  const receptionTrigger = $("#recepcao-abrir");
+  const receptionViewer = $("#recepcao-imagem");
+  const receptionViewport = $("#portaria-viewport");
+  const receptionZoom = $("#recepcao-zoom");
+  function setReceptionZoom(enabled) {
+    receptionZoom.setAttribute("aria-pressed", String(enabled));
+    receptionViewport.classList.toggle("is-zoomed", enabled);
+    receptionViewport.scrollTo(0, 0);
+  }
+  receptionTrigger.setAttribute("aria-haspopup", "dialog");
+  receptionTrigger.setAttribute("aria-controls", receptionViewer.id);
+  receptionTrigger.addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    setReceptionZoom(false);
+    openDialog(receptionViewer);
+  });
+  receptionZoom.addEventListener("click", () => {
+    setReceptionZoom(receptionZoom.getAttribute("aria-pressed") !== "true");
+  });
+  function revealLinkedProject() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target?.closest(".project-card[hidden]")) return;
+    $('.filter[data-filter="all"]').click();
+    target.scrollIntoView({ block: "start" });
+  }
+  window.addEventListener("hashchange", revealLinkedProject);
   $$("dialog").forEach((dialog) => {
     dialog.addEventListener("keydown", (event) => {
       if (event.key !== "Tab") return;
@@ -790,8 +1002,6 @@
       }
     });
     dialog.addEventListener("close", () => {
-      if (dialog.id === "project-dialog" && !dialog.open)
-        activeProject = undefined;
       if ($("dialog[open]")) return;
       document.body.style.overflow = "";
       document.body.classList.remove("dialog-open");
@@ -816,16 +1026,120 @@
   function renderProject(id) {
     const project = projectData[id];
     const data = project[language];
+    const demoLabel = project.demoLabel?.[language] || t("Experimentar a demo", "Try the demo");
+    const repoLabel = project.repoLabel?.[language] || t("Explorar no GitHub", "Explore on GitHub");
+    const evidence = project.evidence
+      ? `<a class="text-button" href="${project.evidence.href}" target="_blank" rel="noopener noreferrer">${project.evidence[language]} ↗</a>`
+      : "";
     $("#project-dialog-content").innerHTML =
-      `<p class="chapter-kicker">CASE_${project.number} / ${project.category}</p><h2 id="project-dialog-title">${project.title}</h2><p class="dossier-subtitle">${data.summary}</p><ul class="tags">${project.tags.map((tag) => `<li>${tag}</li>`).join("")}</ul><div class="dossier-grid"><div><h3>${t("01 / O DESAFIO", "01 / THE CHALLENGE")}</h3><p>${data.challenge}</p></div><div><h3>${t("02 / AS DECISÕES", "02 / THE DECISIONS")}</h3><ul>${data.decisions.map((item) => `<li>${item}</li>`).join("")}</ul></div><div><h3>${t("03 / A IMPLEMENTAÇÃO", "03 / THE IMPLEMENTATION")}</h3><p>${data.implementation}</p></div><div><h3>${t("04 / PARA CONFERIR", "04 / THE EVIDENCE")}</h3><p>${data.proof}</p></div></div><p class="dossier-footnote">${data.note}</p><div class="dialog-actions">${project.demo ? `<a class="button button-primary" href="${project.demo}" target="_blank" rel="noopener noreferrer">${t("Experimentar a demo", "Try the demo")} ↗︎</a>` : ""}${project.repo ? `<a class="button button-light" href="${project.repo}" target="_blank" rel="noopener noreferrer">${t("Explorar no GitHub", "Explore on GitHub")} ↗︎</a>` : `<a class="button button-primary" href="mailto:vinicius.oliveiratwt@gmail.com">${t("Conversar sobre o projeto", "Talk about the project")} ↗︎</a>`}</div>`;
+      `<p class="chapter-kicker">CASE_${project.number} / ${project.category}</p><h2 id="project-dialog-title">${data.title ?? project.title}</h2><p class="dossier-subtitle">${data.summary}</p><ul class="tags">${project.tags.map((tag) => `<li>${tag}</li>`).join("")}</ul><div class="dossier-grid"><div><h3>${t("01 / O DESAFIO", "01 / THE CHALLENGE")}</h3><p>${data.challenge}</p></div><div><h3>${t("02 / AS DECISÕES", "02 / THE DECISIONS")}</h3><ul>${data.decisions.map((item) => `<li>${item}</li>`).join("")}</ul></div><div><h3>${t("03 / A IMPLEMENTAÇÃO", "03 / THE IMPLEMENTATION")}</h3><p>${data.implementation}</p></div><div><h3>${t("04 / PARA CONFERIR", "04 / THE EVIDENCE")}</h3><p>${data.proof}</p>${evidence}</div></div><p class="dossier-footnote">${data.note}</p><div class="dialog-actions">${project.demo ? `<a class="button button-primary" href="${project.demo}" target="_blank" rel="noopener noreferrer">${demoLabel} ↗︎</a>` : ""}${project.repo ? `<a class="button button-light" href="${project.repo}" target="_blank" rel="noopener noreferrer">${repoLabel} ↗︎</a>` : `<a class="button button-primary" href="mailto:vinicius.oliveiratwt@gmail.com">${t("Conversar sobre o projeto", "Talk about the project")} ↗︎</a>`}</div>`;
   }
-  $$("[data-project-open]").forEach((button) =>
-    button.addEventListener("click", () => {
-      activeProject = button.dataset.projectOpen;
-      renderProject(activeProject);
-      openDialog($("#project-dialog"));
-    }),
-  );
+  const projectDialog = $("#project-dialog");
+  const caseTriggers = new Map($$("[data-project-open]").map((link) => [link.dataset.projectOpen, link]));
+  const canonicalPage = $('link[rel="canonical"]').href;
+  function caseShareURL(id) {
+    const url = new URL(location.protocol === "file:" ? canonicalPage : location.href);
+    url.search = "";
+    url.hash = "case-" + id;
+    return url.href;
+  }
+  let caseReturnHash;
+
+  function focusProjectCard(trigger) {
+    if ($("dialog[open]")) return;
+    trigger.focus({ preventScroll: true });
+    const rect = trigger.getBoundingClientRect();
+    if (rect.top < $(".site-header").getBoundingClientRect().bottom || rect.bottom > innerHeight) {
+      trigger.scrollIntoView({ block: "center", behavior: "instant" });
+    }
+  }
+  function syncProjectRoute() {
+    const id = location.hash.startsWith("#case-") ? location.hash.slice(6) : "";
+    const trigger = caseTriggers.get(id);
+    if (trigger) {
+      if (activeProject === id && projectDialog.open) return;
+      if (trigger.closest(".project-card").hidden) $('.filter[data-filter="all"]').click();
+      const previous = $("dialog[open]");
+      if (previous && previous !== projectDialog) previous.close();
+      activeProject = id;
+      caseReturnHash = history.state?.portfolioCase === id ? history.state.caseFrom : null;
+      $("#project-share-status").textContent = "";
+      $("#project-share-url").hidden = true;
+      $("#project-share-url").value = caseShareURL(id);
+      renderProject(id);
+      if (!projectDialog.open) {
+        trigger.focus({ preventScroll: true });
+        openDialog(projectDialog);
+      }
+      projectDialog.scrollTop = 0;
+      $("[data-close]", projectDialog).focus({ preventScroll: true });
+    } else if (activeProject) {
+      const previousTrigger = caseTriggers.get(activeProject);
+      activeProject = undefined;
+      projectDialog.close();
+      // Browser Back should return to the triggering card. A different
+      // explicit fragment, such as #contact, keeps its own scroll destination.
+      if (location.hash === caseReturnHash) {
+        focusProjectCard(previousTrigger);
+        requestAnimationFrame(() => {
+          if (location.hash === caseReturnHash) focusProjectCard(previousTrigger);
+        });
+      }
+    }
+  }
+  function dismissProjectCase() {
+    const id = activeProject;
+    const trigger = caseTriggers.get(id);
+    const from = caseReturnHash;
+    activeProject = undefined;
+    projectDialog.close();
+    if (history.state?.portfolioCase === id) {
+      // Only traverse an entry pushed by a case link in this document.
+      window.addEventListener("popstate", () => requestAnimationFrame(() => {
+        if (location.hash === from) focusProjectCard(trigger);
+      }), { once: true });
+      history.back();
+    } else {
+      const title = $("h3[id]", trigger.closest(".project-card"));
+      history.replaceState(history.state, "", "#" + title.id);
+    }
+    focusProjectCard(trigger);
+  }
+  for (const [id, link] of caseTriggers) {
+    if (location.protocol === "file:") link.href = caseShareURL(id);
+    link.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      const hash = "#case-" + id;
+      if (location.hash !== hash) {
+        history.pushState({ ...history.state, portfolioCase: id, caseFrom: location.hash }, "", hash);
+      }
+      syncProjectRoute();
+    });
+  }
+  projectDialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeDialog(projectDialog);
+  });
+  window.addEventListener("popstate", syncProjectRoute);
+  window.addEventListener("hashchange", syncProjectRoute);
+  $("#project-share").addEventListener("click", async () => {
+    const id = activeProject;
+    const field = $("#project-share-url");
+    const status = $("#project-share-status");
+    try {
+      await navigator.clipboard.writeText(caseShareURL(id));
+      if (activeProject !== id) return;
+      field.hidden = true;
+      status.textContent = t("Link copiado.", "Link copied.");
+    } catch {
+      if (activeProject !== id) return;
+      field.hidden = false;
+      field.focus();
+      field.select();
+      status.textContent = t("Copie o endereço selecionado.", "Copy the selected address.");
+    }
+  });
   $$("[data-open]").forEach((button) =>
     button.addEventListener("click", () => {
       if (button.dataset.open === "quick") openDialog($("#quick-dialog"));
@@ -1019,14 +1333,20 @@
         hash: "#home",
       },
       {
-        label: t("História & experiência", "Story & experience"),
+        label: t("Projetos & laboratório", "Projects & playground"),
         hint: "01",
+        hash: "#projects",
+      },
+      {
+        label: t("História & experiência", "Story & experience"),
+        hint: "02",
         hash: "#story",
       },
       {
-        label: t("Projetos & laboratório", "Projects & playground"),
-        hint: "02",
-        hash: "#projects",
+        label: t("Como trabalho com IA", "How I work with AI"),
+        keywords: "IA AI agentes agents AGENTS.md CLAUDE.md MCP skills orquestração orchestration harness engineering",
+        hint: t("Experiência", "Experience"),
+        hash: "#como-trabalho-com-ia",
       },
       { label: "GitHub / @viniciuslks7", hint: "↗︎", hash: "#github" },
       {
@@ -1061,16 +1381,30 @@
       },
     ];
   }
+  function commandWords(text) {
+    return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[\s/&·,–-]+/).filter(Boolean);
+  }
   function renderCommands() {
     const search = $("#command-search");
-    const query = search.value.trim().toLocaleLowerCase();
-    filteredCommands = commandItems().filter((item) =>
-      item.label
-        .toLocaleLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .includes(query.normalize("NFD").replace(/[\u0300-\u036f]/g, "")),
-    );
+    const terms = commandWords(search.value);
+    const items = commandItems();
+    if (terms.length) {
+      for (const [id, project] of Object.entries(projectData)) {
+        const matchedTag = project.tags.find(tag => commandWords(tag).some(word => terms.includes(word)));
+        items.push({
+          label: project[language].title ?? project.title,
+          keywords: project.tags.join(" "),
+          hint: matchedTag || t("Estudo", "Case study"),
+          projectId: id,
+        });
+      }
+    }
+    filteredCommands = items.filter(item => {
+      const words = commandWords(item.label + " " + (item.keywords || ""));
+      return terms.every(term => words.some(word =>
+        term.length > 2 ? word.includes(term) : word.startsWith(term)
+      ));
+    });
     commandIndex = Math.min(
       commandIndex,
       Math.max(0, filteredCommands.length - 1),
@@ -1078,7 +1412,7 @@
     const options = filteredCommands
       .map(
         (item, index) =>
-          `<button type="button" role="option" id="command-option-${index}" class="command-result" data-command="${index}" tabindex="-1"><span>${item.label}</span><small aria-hidden="true">${item.hint} ↗︎</small></button>`,
+          `<button type="button" role="option" id="command-option-${index}" class="command-result" data-command="${index}" tabindex="-1"><span>${item.label}</span><small${item.projectId ? "" : ' aria-hidden="true"'}>${item.hint}</small></button>`,
       )
       .join("");
     $("#command-results").innerHTML =
@@ -1117,10 +1451,12 @@
     const item = filteredCommands[index];
     if (!item) return;
     $("#command-dialog").close();
-    if (item.hash) {
+    if (item.projectId) {
+      $(`[data-project-open="${item.projectId}"]`).click();
+    } else if (item.hash) {
       location.hash = item.hash;
       const section = $(item.hash);
-      const heading = $("h1,h2", section);
+      const heading = $("h1,h2,h3", section);
       if (heading) {
         heading.tabIndex = -1;
         heading.focus({ preventScroll: true });
@@ -1160,11 +1496,106 @@
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
       event.preventDefault();
       const open = $("dialog[open]");
-      if (open) open.close();
+      if (open) closeDialog(open);
       openCommands();
     }
   });
-  // One request, four understandable layers. All code snippets below are illustrative.
+  // The two accounts and key stay fixed. Only the amount changes in the conflict example.
+  const keelRequest = { key: "keel-50", amountCents: 5000 };
+  const keelChangedAmountCents = 6000;
+  const keelLedger = new Map();
+  let keelNextId = 1;
+  let keelAttempts = 0;
+  let keelResult = "empty";
+  function renderKeelTransfer() {
+    const record = keelLedger.get(keelRequest.key);
+    const format = new Intl.NumberFormat(language === "en" ? "en-US" : "pt-BR", {
+      style: "currency", currency: "BRL",
+    });
+    const money = (cents) => format.format(cents / 100);
+    const before = t("Saldo inicial", "Starting balance");
+    const after = t("Após o envio", "After sending");
+    const balances = { A: 10000, B: 0 };
+    for (const entry of record?.entries ?? []) {
+      balances[entry.account] += entry.direction === "DEBIT" ? -entry.amountCents : entry.amountCents;
+    }
+    $("#keel-balance-a").textContent = money(balances.A);
+    $("#keel-balance-b").textContent = money(balances.B);
+    $("#keel-preview-a").textContent = record
+      ? before + " · " + money(10000)
+      : after + " · " + money(balances.A - keelRequest.amountCents);
+    $("#keel-preview-b").textContent = record
+      ? before + " · " + money(0)
+      : after + " · " + money(balances.B + keelRequest.amountCents);
+    $("#keel-transaction-id").textContent = record?.id ?? "—";
+    $("#keel-entry-count").textContent = String(record?.entries.length ?? 0);
+    $("#keel-transfer").textContent = record
+      ? t("Repetir a mesma transferência", "Retry the same transfer")
+      : t("Transferir R$ 50", "Transfer R$50");
+    $("#keel-conflict").hidden = !record;
+    $("#keel-conflict").disabled = !record;
+    let status = keelResult === "reset"
+      ? t("Exemplo reiniciado. Extrato vazio.", "Example reset. Empty ledger.")
+      : t("Nenhuma transferência enviada.", "No transfer sent yet.");
+    if (keelResult === "posted") {
+      status = t(`ID ${record.id} · R$ 50 transferidos`, `ID ${record.id} · R$50 transferred`);
+    } else if (keelResult === "replayed") {
+      status = t(`Mesmo ID ${record.id} · nenhum débito novo`, `Same ID ${record.id} · no new debit`);
+    } else if (keelResult === "conflict") {
+      status = t(
+        "409 · Conflito. A chave keel-50 já registra R$ 50. O pedido de R$ 60 foi recusado. O extrato mantém os dois lançamentos.",
+        "409 · Conflict. The key keel-50 already records R$50. The R$60 request was rejected. The ledger still has its original two entries.",
+      );
+    }
+    $("#keel-outcome").textContent = status;
+    $("#keel-attempt").textContent = keelAttempts > 1
+      ? t(` Tentativa ${keelAttempts}.`, ` Attempt ${keelAttempts}.`)
+      : "";
+    $("#keel-status").dataset.result = record ? keelResult : "empty";
+  }
+  function submitKeelTransfer(amountCents, button) {
+    const original = keelLedger.get(keelRequest.key);
+    if (original) {
+      keelResult = amountCents === original.amountCents ? "replayed" : "conflict";
+    } else {
+      keelLedger.set(keelRequest.key, {
+        id: "TX-" + String(keelNextId++).padStart(4, "0"),
+        amountCents,
+        entries: [
+          { account: "A", direction: "DEBIT", amountCents },
+          { account: "B", direction: "CREDIT", amountCents },
+        ],
+      });
+      keelResult = "posted";
+    }
+    keelAttempts++;
+    renderKeelTransfer();
+    stopTrace();
+    renderArchitecture(1);
+    if (matchMedia("(max-width: 760px)").matches) {
+      const status = $("#keel-status").getBoundingClientRect();
+      const header = $(".site-header").getBoundingClientRect();
+      if (status.top < header.bottom || button.getBoundingClientRect().bottom > window.innerHeight) {
+        $(".keel-actions").scrollIntoView({ block: "center", behavior: "instant" });
+      }
+    }
+  }
+  $("#keel-transfer").addEventListener("click", (event) => {
+    submitKeelTransfer(keelRequest.amountCents, event.currentTarget);
+  });
+  $("#keel-conflict").addEventListener("click", (event) => {
+    submitKeelTransfer(keelChangedAmountCents, event.currentTarget);
+  });
+  $("#keel-reset").addEventListener("click", () => {
+    keelLedger.clear();
+    keelAttempts = 0;
+    keelResult = "reset";
+    renderKeelTransfer();
+    stopTrace();
+    renderArchitecture(0);
+  });
+
+  // The four panels follow the latest request. Snippets summarize the original implementation.
   let architectureIndex = 0;
   let traceTimer;
   let traceRunning = false;
@@ -1173,49 +1604,49 @@
       file: "infrastructure / http",
       pt: {
         title: "A porta de entrada",
-        body: "A camada HTTP recebe a requisição, valida seu formato e traduz o resultado para uma resposta. As regras de negócio ficam fora daqui.",
+        body: "A rota POST /transfers recebe as duas contas e o valor em centavos. A chave vem no cabeçalho Idempotency-Key. Observe o valor do último pedido enviado com essa chave.",
       },
       en: {
         title: "The entry point",
-        body: "The HTTP layer receives the request, validates its shape, and translates the result into a response. Business rules stay outside this layer.",
+        body: "POST /transfers receives the two accounts and the amount in integer cents. The key arrives in the Idempotency-Key header. Check the amount in the latest request sent with that key.",
       },
-      code: "// Simplified, illustrative example\nconst input = schema.parse(request.body);\nconst result = await deposit.execute(input);\nreturn reply.code(201).send(result);",
+      code: 'POST /transfers\nIdempotency-Key: keel-50\n\nfromAccountId: accountA.id\ntoAccountId: accountB.id',
     },
     {
       file: "application / use-cases",
       pt: {
-        title: "Quem coordena o trabalho",
-        body: "O caso de uso orquestra a operação: acessa portas de persistência, aplica regras do domínio e coordena a unidade de trabalho. Ele não depende do Fastify.",
+        title: "A chave já foi usada?",
+        body: "O caso de uso procura a chave e compara as contas e o valor. Se tudo coincidir, devolve a transação original. Um valor diferente para a mesma chave gera um conflito antes de qualquer lançamento.",
       },
       en: {
-        title: "Coordinating the work",
-        body: "The use case orchestrates the operation: it uses persistence ports, applies domain rules, and coordinates a unit of work. It does not depend on Fastify.",
+        title: "Has this key been used?",
+        body: "The use case looks up the key and compares the accounts and amount. An exact match returns the original transaction. A different amount for the same key causes a conflict before any entries are posted.",
       },
-      code: "// Simplified, illustrative example\nawait unitOfWork.run(async () => {\n  const account = await accounts.find(id);\n  const entry = postTransaction(account, amount);\n  await ledger.append(entry);\n});",
+      code: "const original = await findReplayedTransaction(\n  transactions, idempotencyKey, expectedLegs\n);\nif (original) return original;",
     },
     {
       file: "domain / rules",
       pt: {
-        title: "As regras que não negociam",
-        body: "O domínio representa valores em centavos e exige que a soma dos débitos seja igual à dos créditos. A API e a demo no navegador aplicam essa mesma regra.",
+        title: "Um débito, um crédito",
+        body: "O domínio representa R$ 50 como 5.000 centavos. Para o primeiro envio, cria uma transação com dois lançamentos de mesmo valor: débito na conta A e crédito na B. No reenvio, o caso de uso já retornou o resultado.",
       },
       en: {
-        title: "Rules that do not compromise",
-        body: "The domain stores amounts in integer cents and requires total debits to equal total credits. The API and the browser demo both apply this rule.",
+        title: "One debit, one credit",
+        body: "The domain represents R$50 as 5,000 integer cents. The first request creates one transaction with two equal entries: a debit for account A and a credit for B. On a retry, the use case has already returned the result.",
       },
-      code: '// Simplified, illustrative example\nconst amountCents = 4000;\nconst entries = [\n  { side: "DEBIT", amountCents },\n  { side: "CREDIT", amountCents }\n];\n// debit - credit === 0',
+      code: 'const legs = [\n  { accountId: accountA.id, direction: "DEBIT", amount },\n  { accountId: accountB.id, direction: "CREDIT", amount }\n];',
     },
     {
       file: "infrastructure / persistence",
       pt: {
-        title: "A mesma porta, outro adaptador",
-        body: "PostgreSQL persiste a aplicação no servidor. O adaptador in-memory atende testes e a demo no navegador. O domínio continua o mesmo; muda como os dados são armazenados.",
+        title: "O que fica gravado",
+        body: "O serviço em PostgreSQL grava a chave e os lançamentos na mesma transação. A demo do Keel usa um adaptador em memória. Em ambos, a repetição encontra o registro anterior e os saldos ficam iguais.",
       },
       en: {
-        title: "The same port, a different adapter",
-        body: "PostgreSQL persists the server application. The in-memory adapter powers tests and the browser demo. The domain stays the same; data storage changes.",
+        title: "What gets stored",
+        body: "On the server, PostgreSQL stores the key and entries in the same transaction. Keel’s browser demo uses an in-memory adapter. In both cases a retry finds the original record and the balances stay the same.",
       },
-      code: "// Simplified, illustrative example\ninterface LedgerRepository {\n  append(entries: Entry[]): Promise<void>;\n}\n// PostgreSQL adapter → server\n// In-memory adapter → tests / browser demo",
+      code: "await transactions.save(transaction);\n\n// PostgreSQL: server\n// InMemoryUnitOfWork: browser demo",
     },
   ];
   function renderArchitecture(index) {
@@ -1225,11 +1656,28 @@
       const selected = Number(button.dataset.architecture) === index;
       button.classList.toggle("active", selected);
       button.setAttribute("aria-pressed", String(selected));
+      if (selected) button.setAttribute("aria-describedby", "architecture-description keel-layer-result");
+      else button.removeAttribute("aria-describedby");
     });
     $("#architecture-file").textContent = layer.file;
     $("#architecture-detail-title").textContent = layer[language].title;
     $("#architecture-description").textContent = layer[language].body;
-    $("#architecture-code").textContent = layer.code;
+    const receipt = keelLedger.get(keelRequest.key);
+    const observations = [
+      t("Envios com a chave keel-50: ", "Requests with key keel-50: ") + keelAttempts,
+      receipt
+        ? (keelResult === "conflict" ? t("409 · ID original preservado: ", "409 · Original ID retained: ")
+            : keelResult === "replayed" ? t("ID recuperado: ", "Replayed ID: ") : t("ID criado: ", "New ID: ")) + receipt.id
+        : t("A chave keel-50 está disponível.", "The key keel-50 is available."),
+      receipt
+        ? t("Conta A: −R$ 50 · Conta B: +R$ 50", "Account A: −R$50 · Account B: +R$50")
+        : t("Aguardando o primeiro débito e crédito.", "Waiting for the first debit and credit."),
+      t("Lançamentos desta transferência: ", "Entries for this transfer: ") + (receipt?.entries.length ?? 0),
+    ];
+    $("#keel-layer-result").textContent = observations[index];
+    $("#architecture-code").textContent = index === 0
+      ? layer.code + "\namountCents: " + (keelResult === "conflict" ? keelChangedAmountCents : keelRequest.amountCents)
+      : layer.code;
     $("#architecture-code").setAttribute(
       "aria-label",
       t("Exemplo ilustrativo de código", "Illustrative code example"),
@@ -1244,6 +1692,7 @@
     $(".architecture-lab").classList.remove("tracing");
   }
   $$("[data-architecture]").forEach((button) => {
+    button.setAttribute("aria-controls", "keel-layer-detail");
     button.addEventListener("click", () => {
       stopTrace();
       renderArchitecture(Number(button.dataset.architecture));
@@ -1266,10 +1715,7 @@
     stopTrace();
     traceRunning = true;
     $("#trace-request").disabled = true;
-    $("#trace-request").textContent = t(
-      "Seguindo a requisição…",
-      "Following the request…",
-    );
+    $("#trace-request").textContent = t("Percorrendo as camadas…", "Following the layers…");
     $(".architecture-lab").classList.add("tracing");
     let step = 0;
     const advance = () => {
@@ -1278,8 +1724,8 @@
         stopTrace();
         showToast(
           t(
-            "Requisição concluída: responsabilidades separadas",
-            "Request complete: separate responsibilities",
+            "Percurso concluído na camada de persistência.",
+            "Trace complete at the persistence layer.",
           ),
         );
         return;
@@ -1400,7 +1846,8 @@
   }
   function flightPhase(progress) {
     if (progress >= receivedAt) return "filed";
-    return progress >= releaseAt ? "released" : "approaching";
+    if (progress >= releaseAt) return "released";
+    return progress >= .44 ? "aiming" : "approaching";
   }
   function dragonStatusText() {
     if (!dragonCanMove() && dragon.state === "delivered")
@@ -1414,13 +1861,24 @@
 
     const phase = flightPhase(dragon.progress);
     let caption = t("O guardião se aproxima com o envelope.", "The guardian approaches with the envelope.");
-    if (phase === "released")
+    if (phase === "aiming")
+      caption = t("O guardião baixa as garras sobre a pasta escolhida.", "The guardian lowers its claws toward the selected folder.");
+    else if (phase === "released")
       caption = t("Envelope solto, a caminho da pasta.", "Envelope released and heading for its folder.");
     else if (phase === "filed")
       caption = t("Badge na pasta. O guardião se afasta.", "Badge filed. The guardian flies on.");
     return dragon.userPaused || !dragonCanMove()
       ? t("Voo pausado. ", "Flight paused. ") + caption
       : caption;
+  }
+  function dragonToggleText() {
+    if (!dragonCanMove()) return t("Entregar sem voo", "Deliver without flight");
+    if (dragon.state === "delivered") return t("Repetir voo", "Replay flight");
+    if (dragon.state !== "walking") return t("Iniciar voo", "Start flight");
+    if (dragon.userPaused) return t("Continuar voo", "Resume flight");
+    return dragon.readPaused
+      ? t("Pausa para leitura", "Paused for reading")
+      : t("Pausar voo", "Pause flight");
   }
   function updateDragonStatus() {
     const moving =
@@ -1434,16 +1892,7 @@
     $("#dragon-cargo").inert = moving;
     $("#dragon-cargo").setAttribute("aria-hidden", String(moving));
     $(".dragon-scene").classList.toggle("dragon-moving", moving);
-    $("#dragon-toggle").setAttribute("aria-pressed", String(!moving));
-    $("#dragon-toggle").textContent = !dragonCanMove()
-      ? t("Modo estático", "Static mode")
-      : dragon.userPaused
-        ? t("Continuar ▷", "Continue ▷")
-        : dragon.readPaused
-          ? t("Pausa para leitura", "Paused for reading")
-          : dragon.state === "walking"
-            ? t("Pausar Ⅱ", "Pause Ⅱ")
-            : t("Iniciar ▷", "Play ▷");
+    $("#dragon-toggle").textContent = dragonToggleText();
     $("#dragon-start").innerHTML =
       `<span>${t("Voar & entregar", "Fly & deliver")}</span> →`;
     const key = dragonStatusText();
@@ -1513,6 +1962,7 @@
     [990, 94],
   ];
   const waveCycle = 3000;
+  const releaseAt = 0.55, receivedAt = 0.71;
   function dragonWave(x, time) {
     const length = 875, tau = Math.PI * 2;
     const position = (x - 230) / length;
@@ -1522,9 +1972,17 @@
     const amplitude = 12 + 22 * position;
     const wave = Math.sin(phase) + 0.16 * Math.sin(2 * phase + 0.7);
     const derivative = Math.cos(phase) + 0.32 * Math.cos(2 * phase + 0.7);
+    // The snout sights the pocket first. The neck follows and settles while
+    // the rear of the body still carries the travelling wave.
+    const p = time / dragon.duration;
+    const lag = Math.max(0, position) * .09;
+    const nearHead = Math.max(0, 1 - position * 1.38);
+    const cue = smooth((p - .34 - lag) / .12) * (1 - smooth((p - .58 - lag) / .11));
+    const brace = cue * nearHead;
     return {
-      y: amplitude * wave,
-      angle: Math.atan((22 * wave - tau * amplitude * derivative) / length) * 180 / Math.PI,
+      y: amplitude * wave * (1 - .89 * brace) + 35 * brace,
+      angle: Math.atan((22 * wave - tau * amplitude * derivative) / length) * 180 / Math.PI
+        * (1 - .89 * brace) - 18 * brace,
     };
   }
 
@@ -1537,11 +1995,13 @@
     const keys = [
       [0, m.startX, m.y + lift, -5],
       [0.22, m.startX + distance * 0.55, m.y - lift * 0.92, -6],
-      [0.38, dockX - distance * 0.22, m.y - lift, 2],
-      [0.51, dockX - distance * 0.025, dockY - 8, 8],
-      [0.57, dockX, dockY, 4],
-      [0.67, dockX - 14 * m.scale, dockY - lift * 0.50, -6],
-      [0.78, dockX + distance * 0.14, dockY - lift * 1.12, -8],
+      [0.36, dockX - distance * 0.25, m.y - lift * 1.15, -2],
+      [0.46, dockX - distance * 0.065, dockY - lift * .55, 10],
+      [0.51, dockX - 2 * m.scale, dockY, 5],
+      [releaseAt, dockX, dockY + m.scale, 3],
+      [0.59, dockX, dockY, 2],
+      [0.68, dockX - 9 * m.scale, dockY - lift * .46, -6],
+      [0.79, dockX + distance * 0.14, dockY - lift * 1.12, -8],
       [1, m.exitX, m.y - lift, -2],
     ];
     return (progress) => {
@@ -1564,6 +2024,12 @@
       transform: sample((i / 64) * waveCycle),
       offset: i / 64,
     }));
+  }
+  function journeyFrames(sample) {
+    return Array.from({ length: 241 }, (_, i) => {
+      const offset = i / 240;
+      return { transform: sample(offset * dragon.duration, offset), offset };
+    });
   }
   function updateDragonRibbon(time) {
     const points = [[245, 135], ...dragonAnchors].map(([x, y]) => [
@@ -1598,7 +2064,6 @@
     if (dragon.state === "walking" && dragon.travel.playState === "running")
       dragon.raf = requestAnimationFrame(dragonTick);
   }
-  const releaseAt = 0.55, receivedAt = 0.71;
   const unit = (n) => Math.min(1, Math.max(0, n));
   function smooth(n) {
     const t = unit(n);
@@ -1662,7 +2127,9 @@
     $("#dragon-stage").dataset.launchCredential = dragon.selected;
   }
   function courierPoint(f, targetX, targetY, progress) {
-    const u = (1 - unit(progress)) ** 2.45, t = 1 - u;
+    // Leave the envelope suspended under the open claw for a beat, then
+    // settle over the real seal before its folder closes around it.
+    const t = smooth((progress - .105) / .78), u = 1 - t;
     const dx = targetX - f.x, dy = targetY - f.y;
     const lift = Math.min(90, Math.max(32, Math.hypot(dx, dy) * 0.26));
     const crest = Math.max(12, Math.min(f.y, targetY) - lift);
@@ -1682,10 +2149,10 @@
     const { x, y, t } = courierPoint(f, tx, ty, q);
     const width = f.width + (target.width - f.width) * t;
     const height = f.height + (target.height - f.height) * t;
-    const turn = Math.sin(Math.PI * t) * (22 - 46 * t);
+    const turn = Math.sin(Math.PI * t) * (28 - 55 * t);
     const rotation = f.angle * (1 - t) + turn;
     f.card.style.transform = `translate(${x - f.width / 2}px,${y - f.height / 2}px) rotate(${rotation}deg) scale(${width / f.width},${height / f.height})`;
-    f.card.style.setProperty("--envelope-ink", String(1 - smooth((q - 0.63) / 0.33)));
+    f.card.style.setProperty("--envelope-ink", String(1 - smooth((q - 0.76) / 0.22)));
     f.card.dataset.flightProgress = q.toFixed(3);
 
     // Three tapered strokes trace the letter's recent path, including when
@@ -1800,6 +2267,7 @@
       $("#dragon-caravan"), routeFrames,
       { duration: dragon.duration, easing: "linear" }, start,
     );
+    const journeyOptions = { duration: dragon.duration, easing: "linear" };
     const options = {
       duration: waveCycle,
       iterations: Infinity,
@@ -1808,28 +2276,27 @@
     $$(".dragon-segment").forEach((segment, i) =>
       addDragonAnimation(
         segment,
-        waveFrames((time) => {
+        journeyFrames((time) => {
           const w = dragonWave(dragonAnchors[i][0], time);
           return `translateY(${w.y}px) rotate(${w.angle}deg)`;
         }),
-        options,
+        journeyOptions,
         start,
       ),
     );
     $$(".cargo-hinge").forEach((hinge) => {
       const x = dragonAnchors[Number(hinge.dataset.cargoSegment)][0];
-      const frames = Array.from({ length: 241 }, (_, i) => {
-        const offset = i / 240, time = offset * dragon.duration;
+      const frames = journeyFrames((time, offset) => {
         const body = dragonWave(x, time);
         // Gravity keeps the mail beneath its joint. Delayed banking and a
         // damped kick after the release make the remaining envelopes swing.
         const bank = route(Math.max(0, offset - 0.014)).bank;
-        const elapsed = Math.max(0, time - dragon.duration * 0.55) / 1000;
+        const elapsed = Math.max(0, time - dragon.duration * releaseAt) / 1000;
         const recoil = 9 * Math.exp(-1.6 * elapsed) * Math.sin(5.9 * elapsed);
         const swing = -0.78 * bank - 0.40 * dragonWave(x, time - 180).angle + recoil;
-        return { offset, transform: `translateY(${body.y * 1050 / 1240}px) rotate(${swing}deg)` };
+        return `translateY(${body.y * 1050 / 1240}px) rotate(${swing}deg)`;
       });
-      addDragonAnimation(hinge, frames, { duration: dragon.duration, easing: "linear" }, start);
+      addDragonAnimation(hinge, frames, journeyOptions, start);
     });
     $$(".dragon-limb").forEach((limb) => {
       const fore = limb.dataset.leg.includes("fore"),
@@ -1837,33 +2304,37 @@
         x = fore ? 345 : 805;
       addDragonAnimation(
         limb,
-        waveFrames((time) => {
-          const w = dragonWave(x, time),
-            curl =
-              (fore ? -37 : 33) +
-              7 * Math.sin((time / waveCycle) * 2 * Math.PI - (far ? 1.6 : 0));
-          return `translateY(${w.y - 16}px) rotate(${curl + w.angle * 0.5}deg)`;
+        journeyFrames((time, progress) => {
+          const w = dragonWave(x, time);
+          const lag = (far ? .014 : 0) + (fore ? 0 : .055);
+          const reach = smooth((progress - .39 - lag) / .095);
+          const retract = smooth((progress - .57 - lag) / .075);
+          const extension = reach * (1 - retract);
+          const idle = 7 * Math.sin((time / waveCycle) * 2 * Math.PI - (far ? 1.6 : 0));
+          const curl = (fore ? -37 : 33) + extension * (fore ? 38 : -15)
+            + idle * (1 - extension);
+          return `translateY(${w.y - 16 + extension * 9}px) rotate(${curl + w.angle * 0.5}deg)`;
         }),
-        options,
+        journeyOptions,
         start,
       );
     });
     addDragonAnimation(
       $(".dragon-head"),
-      waveFrames((time) => {
+      journeyFrames((time) => {
         const w = dragonWave(230, time);
         return `translateY(${w.y}px) rotate(${w.angle * 0.8}deg)`;
       }),
-      options,
+      journeyOptions,
       start,
     );
     addDragonAnimation(
       $(".dragon-tail"),
-      waveFrames((time) => {
+      journeyFrames((time) => {
         const w = dragonWave(990, time);
         return `translateY(${w.y}px) rotate(${Math.max(-8, Math.min(8, w.angle * 0.65 + 3 * Math.sin((time / waveCycle) * 2 * Math.PI - 1.3)))}deg)`;
       }),
-      options,
+      journeyOptions,
       start,
     );
     [
@@ -1987,8 +2458,11 @@
     ),
   );
   function revealDragonFlight() {
-    if (dragonCanMove())
-      $("#dragon-stage").scrollIntoView({ block: "start", behavior: "auto" });
+    if (!dragonCanMove()) return;
+    const frame = matchMedia("(max-width: 700px)").matches
+      ? $(".dragon-scene-heading") : $("#dragon-stage");
+    // Settle the scene before the reader can point at a badge to pause the flight.
+    frame.scrollIntoView({ block: "start", behavior: "instant" });
   }
   $("#dragon-start").addEventListener("click", () => {
     revealDragonFlight();
@@ -2465,6 +2939,7 @@
   );
   document.body.classList.add("has-js");
   applyLanguage();
+  syncProjectRoute();
   updateProgress();
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(

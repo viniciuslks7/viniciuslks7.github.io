@@ -1,5 +1,7 @@
 # Customização do Portfolio
 
+> Este guia acompanha o layout original. O [README](README.md) reúne as instruções de manutenção atuais e o [guia de publicação](GITHUB_PAGES_SETUP.md) descreve a entrega no GitHub Pages.
+
 ## ✏️ Como Personalizar Seu Portfolio
 
 ### 1. Informações Pessoais

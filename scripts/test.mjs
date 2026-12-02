@@ -108,9 +108,14 @@ try {
   assert.equal(await page.locator("html").getAttribute("lang"), "pt-BR");
   assert.equal(await page.locator("#command-open").getAttribute("aria-label"), "Abrir navegação rápida");
   assert.equal(await page.locator("#quick-dialog [data-close]").getAttribute("aria-label"), "Fechar");
-  assert.equal(await page.locator("#command-search").getAttribute("placeholder"), "Buscar um capítulo ou ação…");
+  assert.equal(await page.locator("#command-search").getAttribute("placeholder"), "Buscar projeto, tecnologia ou seção…");
   assert.equal(errors.length, 0, JSON.stringify(errors));
   pass("PT-BR is the default language");
+  assert.deepEqual(
+    await page.locator("main > section[id]").evaluateAll(sections => sections.slice(0, 2).map(section => section.id)),
+    ["home", "projects"],
+  );
+  assert(await page.locator('#home .intro-actions a[href="#projects"]').isVisible());
   await checkNoOverflow(page, "Desktop 1440");
   await audit(page, "Desktop PT");
   await screenshot(page, "desktop-home");
@@ -156,29 +161,195 @@ try {
   assert.equal(await page.locator(".project-card:visible").count(), 1);
   await page.locator('[data-filter="data"]').click();
   assert.equal(await page.locator(".project-card:visible").getAttribute("data-project"), "analytics");
-  pass("Mobile and data project filters");
+  pass("Full-stack and data project filters");
+  const retsu = page.locator('#santuario-retsu[data-project="santuario-retsu"]');
+  const retsuTrigger = retsu.locator('[data-project-open="santuario-retsu"]');
+  const retsuRepo = "https://github.com/viniciuslks7/santuario-retsu";
+  await page.locator('[data-filter="3d"]').click();
+  assert.equal(await page.locator(".project-card:visible").count(), 1);
+  assert(await retsu.isVisible());
+  assert.equal(await page.locator("#project-count").innerText(), "01 PROJETO");
+  const retsuSummary = retsu.locator('[data-i18n="retsuSummary"]');
+  const retsuPortuguese = await retsuSummary.innerText();
+  const reception = page.locator("#ciplafe-projetos article#recepcao-ciplafe");
+  assert.equal(await page.locator('#projects #recepcao-ciplafe, [data-filter="internos"]').count(), 0);
+  await page.locator('#como-trabalho-com-ia a[href="#recepcao-ciplafe"]').click();
+  assert.equal(new URL(page.url()).hash, "#recepcao-ciplafe");
+  assert(await reception.isVisible());
+  const receptionText = await reception.innerText();
+  for (const term of ["Node.js", "SQLite", "SQL Server", "Excel", "frota"]) assert(receptionText.includes(term));
+  assert.equal(await reception.locator("img").count(), 1);
+  const receptionProof = reception.locator("#recepcao-abrir");
+  assert.equal(await receptionProof.getAttribute("href"), "assets/recepcao-ciplafe.webp");
+  await receptionProof.click();
+  const imageViewer = page.locator("#recepcao-imagem");
+  assert(await imageViewer.isVisible());
+  const zoom = imageViewer.locator("#recepcao-zoom");
+  assert.equal(await zoom.getAttribute("aria-pressed"), "false");
+  await zoom.click();
+  assert.equal(await zoom.getAttribute("aria-pressed"), "true");
+  await zoom.click();
+  assert.equal(await zoom.getAttribute("aria-pressed"), "false");
+  await page.keyboard.press("Escape");
+  assert(await imageViewer.isHidden());
+  assert(await receptionProof.evaluate(link => link === document.activeElement));
+  pass("The AI example links to the Ciplafe reception experience, where its screenshot zooms and restores focus");
   await page.locator('[data-filter="all"]').click();
-  assert.equal(await page.locator(".project-card:visible").count(), 4);
+  assert.equal(await page.locator(".project-card:visible").count(), 5);
+  assert.equal(await page.locator("#project-count").innerText(), "05 PROJETOS");
+  const projectCovers = page.locator(".project-card .project-art img");
+  const portugueseCovers = await projectCovers.evaluateAll(images => images.map(image => image.alt));
+  assert.equal(portugueseCovers.length, 5);
+  assert(portugueseCovers.every(description => description.trim()));
   pass("Filters reset correctly after repeated use");
   const projectEvidence = {
-    keel: "https://viniciuslks7.github.io/Keel/",
+    keel: "#keel-demo",
     starwars: "https://github.com/viniciuslks7/API-Starwars/blob/main/tests/unit/test_cache_service.py",
     auxilium: "https://viniciuslks7.github.io/auxilium-demo/",
-    analytics: "https://github.com/viniciuslks7/Analytics-Dashboard/blob/main/frontend/src/components/Charts/DeliveryMetricsChart.tsx",
+    analytics: "#analytics-demo",
+    "santuario-retsu": "https://viniciuslks7.github.io/santuario-retsu/",
   };
   for (const [project, url] of Object.entries(projectEvidence)) {
-    assert.equal(await page.locator(`[data-project="${project}"] .project-proof`).getAttribute("href"), url);
+    const card = page.locator(`[data-project="${project}"]`);
+    const heading = card.locator(".project-copy h3");
+    const contribution = card.locator(".project-summary");
+    const actions = card.locator(".project-actions");
+    assert(await heading.evaluate((node) => node.nextElementSibling?.matches(".project-summary")));
+    assert(await contribution.evaluate((node) => node.nextElementSibling?.matches(".project-actions")));
+    const boxes = await Promise.all([heading, contribution, actions].map(part => part.boundingBox()));
+    assert(boxes.every(Boolean) && boxes[0].y < boxes[1].y && boxes[1].y < boxes[2].y, project);
+    const proof = card.locator(".project-proof");
+    const target = await proof.getAttribute("href") || "#" + await proof.getAttribute("aria-controls");
+    assert.equal(target, url);
+    assert.equal(await card.locator("[data-project-open]").getAttribute("href"), "#case-" + project);
+    assert.equal(await card.locator("a:visible, button:visible").count(), 2);
+    assert.match(await card.locator("[data-project-open]").innerText(), /Como foi feito/i);
   }
-  for (const id of ["keel", "starwars", "auxilium", "analytics"]) {
+  for (const id of Object.keys(projectEvidence)) {
     await page.locator(`[data-project-open="${id}"]`).click();
     assert(await page.locator("#project-dialog").isVisible());
+    assert.equal(new URL(page.url()).hash, "#case-" + id);
     assert((await page.locator("#project-dialog").innerText()).length > 500);
     await audit(page, `Project dialog ${id}`);
     if (id === "keel") await screenshot(page, "project-keel");
+    if (id === "santuario-retsu") {
+      assert.match(await page.locator("#project-dialog-title").innerText(), /Retsu/i);
+      assert(await page.locator(`#project-dialog a[href="${retsuRepo}"]`).isVisible());
+    }
+    if (id === "auxilium") {
+      assert(await page.locator('#project-dialog a[href="https://github.com/viniciuslks7/Aulas-de-React"]').isVisible());
+    }
     await page.locator("#project-dialog [data-close]").click();
     assert(!(await page.locator("#project-dialog").isVisible()));
+    assert.equal(await page.locator(":focus").getAttribute("data-project-open"), id);
   }
   pass("All project dossiers open, close, and expose actual details");
+  const direct = await context.newPage();
+  await direct.goto(base + "/#projects");
+  await direct.locator('[data-project-open="auxilium"]').click();
+  await direct.reload();
+  const directCase = direct.locator("#project-dialog");
+  await directCase.waitFor({ state: "visible" });
+  assert.match(await direct.locator("#project-dialog-title").innerText(), /Auxilium/);
+  await direct.locator("#project-share").click();
+  assert.equal(await direct.evaluate(() => navigator.clipboard.readText()), base + "/#case-auxilium");
+  await direct.goBack();
+  await directCase.waitFor({ state: "hidden" });
+  await direct.goForward();
+  await directCase.waitFor({ state: "visible" });
+  await direct.close();
+  pass("A shared case URL opens after reload and follows browser Back and Forward");
+  await page.locator("#analytics-open").click();
+  assert.equal(await page.locator("#analytics-orders").inputValue(), "90");
+  assert.equal(await page.locator("#analytics-simple").innerText(), "30 min");
+  assert.equal(await page.locator("#analytics-weighted").innerText(), "38 min");
+  await page.locator("#analytics-equal").click();
+  assert.equal(await page.locator("#analytics-weighted").innerText(), "30 min");
+  await page.locator("#analytics-orders").press("End");
+  assert.equal(await page.locator("#analytics-orders").inputValue(), "100");
+  assert.notEqual(await page.locator("#analytics-weighted").innerText(), "30 min");
+  assert.equal(await page.locator("#analytics-simple").innerText(), "30 min");
+  await audit(page, "Delivery time calculator");
+  await page.keyboard.press("Escape");
+  assert.equal(await page.locator(":focus").getAttribute("id"), "analytics-open");
+  pass("Changing order volume updates the weighted delivery time and leaves the simple average intact");
+  await page.locator('#home a[href="#keel-demo"]').click();
+  assert.equal(new URL(page.url()).hash, "#keel-demo");
+  const transfer = page.locator("#keel-transfer");
+  const conflict = page.locator("#keel-conflict");
+  assert(await conflict.isHidden());
+  const outcome = page.locator("#keel-outcome");
+  assert.equal(await page.locator('#keel-demo [role="status"], #keel-demo [aria-live]').count(), 1);
+  const balances = page.locator("#keel-balance-a, #keel-balance-b");
+  const openingBalances = await balances.allTextContents();
+  assert.equal(openingBalances.length, 2);
+  await transfer.press("Enter");
+  const postedBalances = await balances.allTextContents();
+  const transactionId = await page.locator("#keel-transaction-id").textContent();
+  const entries = await page.locator("#keel-entry-count").textContent();
+  assert.notDeepEqual(postedBalances, openingBalances);
+  assert(postedBalances.every(balance => /50[,.]00/.test(balance)));
+  assert.match(entries, /2/);
+  assert(transactionId.trim().length > 2);
+  assert(await conflict.isVisible());
+  for (let repeat = 0; repeat < 2; repeat++) {
+    await transfer.press("Enter");
+    assert.deepEqual(await balances.allTextContents(), postedBalances);
+    assert.equal(await page.locator("#keel-transaction-id").textContent(), transactionId);
+    assert.equal(await page.locator("#keel-entry-count").textContent(), entries);
+    assert.equal(await outcome.innerText(), `Mesmo ID ${transactionId} · nenhum débito novo`);
+  }
+  await page.locator("#language").click();
+  assert.equal(await page.locator("#keel-transaction-id").textContent(), transactionId);
+  assert.match(await transfer.innerText(), /retry|repeat|resend|again/i);
+  assert.equal(await outcome.innerText(), `Same ID ${transactionId} · no new debit`);
+  const englishBalances = await balances.allTextContents();
+  await conflict.press("Enter");
+  assert.match(await outcome.innerText(), /409/);
+  assert.match(await outcome.innerText(), /60/);
+  assert.match(await outcome.innerText(), /50/);
+  assert.equal(await page.locator("#keel-status").getAttribute("data-result"), "conflict");
+  assert.deepEqual(await balances.allTextContents(), englishBalances);
+  await page.locator("#language").click();
+  assert.match(await outcome.innerText(), /409/);
+  await conflict.press("Enter");
+  assert.equal(await page.locator("#keel-transaction-id").textContent(), transactionId);
+  assert.equal(await page.locator("#keel-entry-count").textContent(), entries);
+  assert.deepEqual(await balances.allTextContents(), postedBalances);
+  await transfer.press("Enter");
+  assert.equal(await outcome.innerText(), `Mesmo ID ${transactionId} · nenhum débito novo`);
+  assert.equal(await page.locator("#keel-entry-count").textContent(), entries);
+  await page.locator("#keel-reset").click();
+  assert.deepEqual(await balances.allTextContents(), openingBalances);
+  assert(await conflict.isHidden());
+  assert.equal(await page.locator("#keel-entry-count").textContent(), "0");
+  pass("Keel distinguishes an identical retry from a conflicting amount and preserves the ledger across language changes");
+  const agentReview = page.locator("#como-trabalho-com-ia .agent-case");
+  assert(await agentReview.locator('a[href="#recepcao-ciplafe"]').isVisible());
+  const fleetCase = agentReview.locator("#revisao-frota");
+  await fleetCase.locator("summary").press("Enter");
+  assert.match(await fleetCase.innerText(), /AGENTS\.md/);
+  const runFleetTest = fleetCase.locator("#revisao-frota-executar");
+  const fleetResult = fleetCase.locator("#revisao-frota-resultado");
+  await runFleetTest.press("Enter");
+  const acceptedPt = await fleetResult.innerText();
+  assert.equal(await fleetResult.getAttribute("data-result"), "pass");
+  assert.match(acceptedPt, /1 movimento.*DEMO-01/);
+  assert.match(acceptedPt, /2026-05-12.*2026-05-13/);
+  assert.match(acceptedPt, /23[h:]58/);
+  assert.match(acceptedPt, /00[h:]07/);
+  await page.locator("#language").click();
+  const acceptedEn = await fleetResult.innerText();
+  assert(acceptedEn.trim() && acceptedEn !== acceptedPt);
+  await runFleetTest.click();
+  assert.equal(await fleetResult.innerText(), acceptedEn);
+  await page.locator("#language").click();
+  assert.equal(await fleetResult.innerText(), acceptedPt);
+  await fleetCase.locator("summary").press("Enter");
+  pass("The illustrated AI review runs the overnight fleet acceptance example and translates its result");
+  await page.locator(".agent-toolkit > summary").click();
+  assert.match(await page.locator(".agent-toolkit").innerText(), /AGENTS\.md/);
+  await page.locator(".agent-toolkit > summary").click();
   await page.locator("#endpoint").selectOption("ledger");
   await page.locator("#run-request").click();
   await page.waitForFunction(
@@ -214,6 +385,14 @@ try {
   pass("Interrupted request recovers on endpoint change");
   await page.locator("#language").click();
   assert.equal(await page.locator("html").getAttribute("lang"), "en");
+  const englishCovers = await projectCovers.evaluateAll(images => images.map(image => image.alt));
+  assert.equal(englishCovers.length, 5);
+  assert(englishCovers.every((description, index) => description.trim() && description !== portugueseCovers[index]));
+  assert.match(await agentReview.innerText(), /following day[\s\S]*both dates/i);
+  assert.match(await reception.innerText(), /fleet/i);
+  await receptionProof.click();
+  assert.equal(await zoom.innerText(), "Original size");
+  await page.keyboard.press("Escape");
   assert.equal(await page.locator(".course-spotlight").getAttribute("id"), latestBadge.id);
   assert.equal(await page.locator(".course-spotlight time").getAttribute("datetime"), latestBadge.issued);
   assert.equal((await page.locator(".course-spotlight .course-description p").textContent()).trim(), latestBadge.en);
@@ -277,6 +456,21 @@ try {
   await page.keyboard.press("Escape");
   assert.equal(await page.evaluate(() => document.activeElement.id), "command-open");
   pass("Keyboard command palette searches and navigates");
+  await page.keyboard.press("Control+k");
+  await page.locator("#command-search").fill("AGENTS.md");
+  await page.locator("#command-search").press("Enter");
+  assert.equal(new URL(page.url()).hash, "#como-trabalho-com-ia");
+  assert.equal(await page.locator(":focus").getAttribute("id"), "agent-method-title");
+  await page.locator('[data-filter="fullstack"]').click();
+  await page.keyboard.press("Control+k");
+  await page.locator("#command-search").fill("PyThOn");
+  await page.locator("#command-search").press("Enter");
+  await page.locator("#project-dialog").waitFor({state: "visible"});
+  assert.equal(new URL(page.url()).hash, "#case-starwars");
+  assert.match(await page.locator("#project-dialog-title").innerText(), /Star Wars/);
+  await page.keyboard.press("Escape");
+  await page.locator('[data-filter="all"]').click();
+  pass("Quick search opens the AI review and finds a project by technology across active filters");
   await page.keyboard.press("Control+k");
   await page.locator("#command-search").fill("inexistente");
   assert(
@@ -369,22 +563,13 @@ try {
   pass(
     "Broader toolkit is readable and supported by public project links without proficiency percentages",
   );
-  await page.locator(".auxilium-illustration").evaluate((img) => img.decode());
   assert(
     (
       await page.locator('[data-project="auxilium"] .project-copy').innerText()
     ).includes("protótipo"),
   );
-  assert.equal(
-    await page
-      .locator(
-        '[data-project="auxilium"] a[href="https://github.com/viniciuslks7/Aulas-de-React"]',
-      )
-      .count(),
-    1,
-  );
   pass(
-    "Auxilium uses an original concept cover with authentic logo and an honest public-prototype source link",
+    "The Auxilium case identifies its historical mobile prototype",
   );
   await page.locator("#endpoint").selectOption("profile");
   let profile = JSON.parse(await page.locator("#response-output").innerText());
@@ -418,21 +603,14 @@ try {
       .count(),
     1,
   );
-  assert.equal(await page.locator(".repository-row").count(), 3);
+  assert.equal(await page.locator(".repository-row").count(), 4);
+  assert(await page.locator(`.repository-row a[href="${retsuRepo}"]`).isVisible());
   assert(
     (await page.locator("#github").innerText()).includes("Analytics-Dashboard"),
   );
   assert.equal(await page.locator(".work-details details[open]").count(), 1);
-  for (const id of ["keel", "starwars", "auxilium", "analytics"]) {
-    const detail = page.locator(`[data-project="${id}"] .inline-case`);
-    await detail.locator("summary").click();
-    assert(await detail.evaluate((node) => node.open));
-    assert((await detail.locator("p").innerText()).length > 100);
-    await detail.locator("summary").click();
-    assert(!(await detail.evaluate((node) => node.open)));
-  }
   pass(
-    "Visible GitHub profile/repositories, detailed work context, and inline project disclosures",
+    "Visible GitHub profile, repository index and detailed work context",
   );
   await page.locator(".work-details details").nth(1).locator("summary").click();
   assert(
@@ -790,17 +968,29 @@ try {
   );
   await page.locator("#home").scrollIntoViewIfNeeded();
   await page.locator("#chapter-next").click();
-  assert.equal(new URL(page.url()).hash, "#story");
+  assert.equal(new URL(page.url()).hash, "#projects");
   await page.locator("#chapter-prev").click();
   assert.equal(new URL(page.url()).hash, "#home");
   await page.goBack();
-  assert.equal(new URL(page.url()).hash, "#story");
+  assert.equal(new URL(page.url()).hash, "#projects");
   await page.goForward();
   assert.equal(new URL(page.url()).hash, "#home");
   pass(
     "Panel reader next/previous navigation preserves browser Back/Forward history",
   );
   await page.locator("#language").click();
+  await page.locator('[data-filter="3d"]').click();
+  assert.equal(await page.locator("#project-count").innerText(), "01 PROJECT");
+  const retsuEnglish = await retsuSummary.innerText();
+  assert(retsuEnglish.trim() && retsuEnglish !== retsuPortuguese);
+  await retsuTrigger.focus();
+  await page.keyboard.press("Enter");
+  assert(await page.locator("#project-dialog").getByRole("heading", { name: /THE EVIDENCE/ }).isVisible());
+  assert(await page.locator(`#project-dialog a[href="${projectEvidence["santuario-retsu"]}"]`).isVisible());
+  await page.keyboard.press("Escape");
+  assert.equal(await page.locator(":focus").getAttribute("data-project-open"), "santuario-retsu");
+  await page.locator('[data-filter="all"]').click();
+  pass("The 3D project card translates, opens from the keyboard and restores focus on Escape");
   await page.locator('[data-architecture="2"]').click();
   assert(
     (await page.locator("#architecture-description").innerText()).includes(
@@ -904,12 +1094,69 @@ try {
     }
     await c.close();
   }
+  const phoneFlight = await browser.newContext({
+    ...devices["iPhone 13"], viewport: { width: 390, height: 664 },
+    reducedMotion: "no-preference",
+  });
+  const phone = await phoneFlight.newPage();
+  await phone.goto(base);
+  await phone.locator('.intro-action-pair a[href="#projects"]').tap();
+  await phone.locator('[data-filter="3d"]').tap();
+  const filteredAction = await phone.locator("#santuario-retsu .project-proof").boundingBox();
+  assert(filteredAction && filteredAction.y >= 0 && filteredAction.y + filteredAction.height <= 664);
+  pass("Choosing 3D by touch keeps the primary action in the mobile viewport");
+  await phone.locator('[data-filter="all"]').tap();
+  await phone.locator('#home a[href="#dragon"]').tap();
+  await phone.waitForFunction(() => parseInt(document.querySelector("#dragon-progress").textContent) > 0);
+  const toggleInScene = await phone.locator("#dragon-toggle").evaluate(button => {
+    const bounds = button.getBoundingClientRect();
+    const scene = document.querySelector("#dragon-stage").getBoundingClientRect();
+    const header = document.querySelector(".site-header").getBoundingClientRect();
+    return bounds.top >= header.bottom && bounds.bottom <= innerHeight &&
+      scene.top < innerHeight && scene.bottom > bounds.bottom;
+  });
+  assert(toggleInScene, "Flight and pause control must share the mobile viewport");
+  await phone.locator("#dragon-toggle").tap();
+  const heldProgress = await phone.locator("#dragon-progress").innerText();
+  await phone.waitForTimeout(300);
+  assert.equal(await phone.locator("#dragon-progress").innerText(), heldProgress);
+  await phone.locator("#dragon-toggle").press("Enter");
+  await phone.waitForFunction(held => document.querySelector("#dragon-progress").textContent !== held, heldProgress);
+  await phone.locator('[data-project="keel"] .project-proof').tap();
+  const phoneTransfer = phone.locator("#keel-transfer");
+  await phoneTransfer.tap();
+  const firstId = await phone.locator("#keel-transaction-id").textContent();
+  await phoneTransfer.tap();
+  assert.equal(await phone.locator("#keel-outcome").innerText(), `Mesmo ID ${firstId} · nenhum débito novo`);
+  assert(await phoneTransfer.evaluate(button => {
+    const action = button.getBoundingClientRect();
+    const result = document.querySelector("#keel-status").getBoundingClientRect();
+    const header = document.querySelector(".site-header").getBoundingClientRect();
+    return Math.min(action.top, result.top) >= header.bottom &&
+      Math.max(action.bottom, result.bottom) <= innerHeight;
+  }), "The repeat button and its confirmation must share the 390×664 viewport");
+  pass("The transfer retry confirms the same ID and debit count beside the mobile button");
+  await phone.locator("#keel-conflict").tap();
+  assert.match(await phone.locator("#keel-outcome").innerText(), /409/);
+  assert.equal(await phone.locator("#keel-transaction-id").innerText(), firstId);
+  assert.equal(await phone.locator("#keel-entry-count").innerText(), "2");
+  await phoneFlight.close();
+  pass("Mobile shortcut frames the flight and its pause control, with tap to pause and keyboard resume");
   const touchContext = await browser.newContext({
     ...devices["iPhone 13"],
     reducedMotion: "reduce",
   });
   const touch = await touchContext.newPage();
   await touch.goto(base);
+  await touch.locator("#menu-toggle").tap();
+  await touch.locator("#mobile-agent-link").tap();
+  assert.equal(await touch.locator(":focus").getAttribute("id"), "agent-method-title");
+  await touch.locator("#menu-toggle").tap();
+  await touch.locator("#mobile-command-open").tap();
+  await touch.locator("#command-search").fill("santuario");
+  assert.match(await touch.locator(".command-result").first().innerText(), /Retsu/);
+  await touch.keyboard.press("Escape");
+  assert.equal(await touch.locator(":focus").getAttribute("id"), "menu-toggle");
   await touch.locator("#menu-toggle").tap();
   await touch.locator("#mobile-nav [data-open=quick]").focus();
   await touch.keyboard.press("Escape");
@@ -1323,6 +1570,37 @@ try {
   const noJS = await noJSContext.newPage();
   await noJS.goto(base);
   assert(await noJS.locator("#hero-title").isVisible());
+  const staticRetsu = noJS.locator("#santuario-retsu");
+  assert(await staticRetsu.locator(`a[href="${projectEvidence["santuario-retsu"]}"]`).isVisible());
+  assert(await staticRetsu.locator(`a[href="${retsuRepo}"]`).isVisible());
+  const coverSources = new Set();
+  for (const project of Object.keys(projectEvidence)) {
+    const art = noJS.locator(`[data-project="${project}"] .project-art img`);
+    assert.equal(await art.count(), 1, project);
+    assert((await art.getAttribute("alt"))?.trim(), project);
+    await art.scrollIntoViewIfNeeded();
+    await art.evaluate(image => image.decode());
+    assert(await art.evaluate(image => image.naturalWidth > 0), project);
+    const src = await art.getAttribute("src");
+    assert.match(src, /^assets\/.+\.(?:webp|png|jpe?g)$/i);
+    coverSources.add(src);
+  }
+  assert.equal(coverSources.size, 5);
+  const staticReception = noJS.locator("#ciplafe-projetos #recepcao-ciplafe");
+  assert(await staticReception.locator('a[href="assets/recepcao-ciplafe.webp"]').isVisible());
+  const receptionCover = staticReception.locator('img[src$="assets/recepcao-ciplafe.webp"]');
+  await receptionCover.scrollIntoViewIfNeeded();
+  await receptionCover.evaluate(image => image.decode());
+  assert(await receptionCover.evaluate(image => image.naturalWidth > 0));
+  assert(await noJS.locator('[data-project="auxilium"] a[href="https://github.com/viniciuslks7/Aulas-de-React"]').isVisible());
+  assert(await noJS.locator('#como-trabalho-com-ia a[href="#recepcao-ciplafe"]').isVisible());
+  const staticReview = noJS.locator("#revisao-frota");
+  await staticReview.locator("summary").press("Enter");
+  const reviewText = await staticReview.innerText();
+  assert.match(reviewText, /AGENTS\.md/);
+  assert.match(reviewText, /23[h:]58/);
+  assert.match(reviewText, /00[h:]07/);
+  assert.match(await noJS.locator(".keel-nojs").innerText(), /409/);
   assert.equal(await noJS.locator(".badge-card[data-credential-category='cloud'] .badge-verify").count(), historyCount("cloud"));
   assert.equal(await noJS.locator("[data-badge-slot]:visible").count(), catalog.length);
   assert.equal(await noJS.locator('[data-badge-slot="claude-101"]').getAttribute("href"), expectedSlots["claude-101"]);

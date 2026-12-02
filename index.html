@@ -40,9 +40,10 @@
     <link rel="stylesheet" href="css/appearance.css" />
     <noscript>
       <style>
-        .chapter-dock, .secret-ink-button, .architecture-lab, .header-tools,
+        .chapter-dock, .secret-ink-button, .keel-interactive, .keel-layers,
+        .architecture-steps, .architecture-detail, .header-tools,
         .filter-group, .sandbox, [data-open], [data-project-open],
-        .dragon-controls, .dragon-greet, .dragon-status, .dragon-cycle-note, .dragon-caption,
+        .dragon-controls, #dragon-toggle, .dragon-greet, .dragon-status, .dragon-cycle-note, .dragon-caption,
         .formation-tools, #formation-more, .credential-filters, #copy-email {
           display: none !important;
         }
@@ -90,8 +91,8 @@
         aria-label="Navegação principal"
         data-i18n-aria="navLabel"
       >
-        <a href="#story" data-i18n="navStory">História</a
-        ><a href="#projects" data-i18n="navProjects">Projetos</a
+        <a href="#projects" data-i18n="navProjects">Projetos</a
+        ><a href="#story" data-i18n="navStory">História</a
         ><a href="#github">GitHub</a
         ><a href="#credentials" data-i18n="navCredentials">Credenciais</a
         ><a href="#contact" data-i18n="navContact">Contato</a>
@@ -135,8 +136,10 @@
       </div>
     </header>
     <nav class="mobile-nav" id="mobile-nav" aria-label="Navegação móvel" data-i18n-aria="mobileNavLabel" hidden>
-      <a href="#story" data-i18n="navStory">História</a
-      ><a href="#projects" data-i18n="navProjects">Projetos</a
+      <button class="text-button" type="button" id="mobile-command-open" aria-haspopup="dialog" aria-controls="command-dialog" data-i18n="mobileSearch">Buscar no portfólio</button>
+      <a href="#projects" data-i18n="navProjects">Projetos</a
+      ><a href="#story" data-i18n="navStory">História</a
+      ><a href="#agent-method-title" id="mobile-agent-link" data-i18n="mobileAgentLink">Como trabalho com IA</a
       ><a href="#github">GitHub</a
       ><a href="#credentials" data-i18n="navCredentials">Credenciais</a
       ><a href="#contact" data-i18n="navContact">Contato</a
@@ -149,20 +152,23 @@
             <p class="intro-role" data-i18n="introRole">Desenvolvedor de software</p>
             <h1 id="hero-title">Vinicius <span>Oliveira<span class="name-period">.</span></span></h1>
             <p class="intro-description" data-i18n="introDescription">
-              Na Ciplafe Móveis, desenvolvo sistemas internos e trabalho com integrações e migrações de bases do TOTVS Protheus. Para a recepção, criei o sistema que substituiu o caderno e as planilhas de visitas e movimentações da frota.
+              Na Ciplafe, criei o sistema que substituiu o caderno da recepção e as planilhas da frota. Também desenvolvo integrações e migro bases do TOTVS Protheus.
             </p>
             <div class="intro-actions">
-              <a class="button button-primary" href="#projects" data-i18n="exploreProjects">Ver projetos</a>
-              <button class="button button-light" data-open="quick" data-i18n="quickView">Resumo profissional</button>
-              <a class="button button-light cv-download" lang="pt-BR" hreflang="pt-BR" href="assets/cv/vinicius-oliveira-pt-br.pdf" download="vinicius-oliveira-pt-br.pdf"><span data-i18n="resumeDownload">Baixar currículo (PDF)</span></a>
-              <a class="button button-light cv-download" lang="en" hreflang="en" href="assets/cv/vinicius-oliveira-en.pdf" download="vinicius-oliveira-en.pdf">Download résumé (PDF)</a>
+              <div class="intro-action-pair">
+                <a class="button button-primary hero-keel-link" href="#keel-demo"><small data-i18n="heroKeelDemo">Demo do Keel</small><span data-i18n="heroKeel">E se eu enviar R$ 50 duas vezes?</span></a>
+                <a class="button button-light" href="#projects" data-i18n="exploreProjects">Ver projetos</a>
+              </div>
+              <div class="intro-utility">
+                <a class="cv-download" lang="pt-BR" hreflang="pt-BR" href="assets/cv/vinicius-oliveira-pt-br.pdf" download="vinicius-oliveira-pt-br.pdf"><span data-i18n="resumeDownload">Baixar currículo (PDF)</span></a>
+                <a class="cv-download" lang="en" hreflang="en" href="assets/cv/vinicius-oliveira-en.pdf" download="vinicius-oliveira-en.pdf">Download résumé (PDF)</a>
+                <button type="button" data-open="quick" data-i18n="quickView">Resumo profissional</button>
+              </div>
             </div>
             <div class="intro-social hero-profile-links">
               <a href="https://github.com/viniciuslks7" target="_blank" rel="noopener noreferrer">GitHub</a>
               <span aria-hidden="true">/</span>
               <a href="https://www.linkedin.com/in/vinicius-oliveira-72698a1ab/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <span aria-hidden="true">/</span>
-              <a href="#contact" data-i18n="navContact">Contato</a>
             </div>
           </div>
           <figure class="portrait-cover">
@@ -191,209 +197,6 @@
         </nav>
       </section>
       <section
-        class="page-section story-section"
-        id="story"
-        aria-labelledby="story-title"
-      >
-        <div class="section-heading reveal">
-          <div>
-            <p class="chapter-kicker">
-              <span class="chapter-number" lang="ja" aria-hidden="true">一</span
-              ><span data-i18n="storyKicker">Trajetória</span>
-            </p>
-            <h2 id="story-title" data-i18n="storyTitle">Da ETEC<br />ao backend.</h2>
-          </div>
-          <p data-i18n="storyIntro">Comecei o curso técnico em Química em 2017. Quando concluí a graduação em Sistemas para Internet, em 2026, já havia trabalhado no protótipo do Auxilium e no backend de sistemas educacionais do SESI.</p>
-        </div>
-        <div class="work-context" id="professional-journey">
-          <article class="work-intro">
-            <p class="small-label" data-i18n="workKicker">EXPERIÊNCIA PROFISSIONAL</p>
-            <h3 data-i18n="workTitle">Software na<br />operação.</h3>
-            <p data-i18n="workSummary">No SESI, combinei desenvolvimento de sistemas, automação de servidores e uso de IA no ensino. Na Ciplafe, trabalho com o ERP da indústria e desenvolvo aplicações para as equipes de patrimônio e de TI.</p>
-          </article>
-          <div class="work-details">
-            <details open>
-              <summary>
-                <span>Ciplafe Móveis</span
-                ><small data-i18n="workCurrent">JUL 2026 — ATUAL</small>
-              </summary>
-              <ul>
-                <li data-i18n="workCiplafe1">
-                  Adapto rotinas e campos do TOTVS Protheus em ADVPL e TLPP. Também aplico patches e mantenho os ambientes do ERP.
-                </li>
-                <li data-i18n="workCiplafe2">
-                  Faço migrações de bases do Protheus e atualizo os dados dos ambientes. Escrevo consultas em SQL Server e uso o TOTVS RM BI para organizar as informações que as equipes consultam no dia a dia.
-                </li>
-                <li data-i18n="workCiplafe3">
-                  Automatizo tarefas com Python e desenvolvo aplicações internas com Node.js, tanto para a operação da empresa quanto para a equipe de TI.
-                </li>
-              </ul>
-              <a class="work-projects-link" href="#ciplafe-projetos"><span data-i18n="ciplafeProjectsLink">Ver projetos internos da Ciplafe</span> <span aria-hidden="true">↓</span></a>
-            </details>
-            <details>
-              <summary>
-                <span>SESI Fernandópolis</span
-                ><small>JUN 2024 — JUN 2026</small>
-              </summary>
-              <ul>
-                <li data-i18n="workSesi1">
-                  Desenvolvi o backend de aplicações educacionais e sistemas internos com Python e PostgreSQL.
-                </li>
-                <li data-i18n="workSesi2">
-                  Escrevi scripts em Python para tarefas de servidor, automatizei rotinas administrativas e prestei suporte a servidores físicos e a ambientes Linux e Windows.
-                </li>
-                <li data-i18n="workSesi3">Orientei atividades de programação e apoiei o uso de IA no ensino. Também trabalhei com harness engineering para IA.</li>
-              </ul>
-            </details>
-            <details>
-              <summary>
-                <span>MigrateDev</span
-                ><small data-i18n="workMigrateDate">MAI 2023 — JAN 2025</small>
-              </summary>
-              <p data-i18n="workMigrate">
-                Cofundei a MigrateDev e fui responsável técnico pelo Auxilium. Trabalhei com a equipe na arquitetura da aplicação e na modelagem dos dados do protótipo.
-              </p>
-            </details>
-            <details>
-              <summary>
-                <span data-i18n="independentTitle">Projetos independentes</span
-                ><small data-i18n="independentDate">JAN 2023 — ATUAL</small>
-              </summary>
-              <p data-i18n="independentBody">
-                Desenvolvo APIs e aplicações web. No Keel, documento as decisões de arquitetura de uma carteira digital. Na Star Wars API, os testes mostram quando o serviço deve consultar a fonte de dados novamente.
-              </p>
-            </details>
-          </div>
-        </div>
-        <section id="ciplafe-projetos" class="work-projects" aria-labelledby="ciplafe-projects-title">
-          <h3 data-i18n="ciplafeProjectsTitle" id="ciplafe-projects-title">Projetos internos na Ciplafe</h3>
-          <div class="work-projects-grid">
-            <article>
-              <h4 data-i18n="ciplafeReceptionTitle">Sistema de Recepção</h4>
-              <p data-i18n="ciplafeReceptionBody">Desenvolvi um monólito modular em Node.js para registrar visitas e movimentações da frota. A equipe consulta o histórico, identifica quem fez cada alteração e exporta relatórios para Excel.</p>
-              <p class="work-project-status" data-i18n="ciplafeReceptionData">O balcão grava no SQLite local. O SQL Server recebe uma cópia para consulta e auditoria, de modo que uma indisponibilidade do espelho não interrompe o atendimento.</p>
-            </article>
-            <article>
-              <h4 data-i18n="ciplafePropertyTitle">Sistema de Gestão Patrimonial</h4>
-              <p data-i18n="ciplafePropertyBody">Desenvolvi uma aplicação web em Node.js e SQLite para acompanhar imóveis urbanos e rurais, seus tributos, contratos e documentos. O modelo distingue o imóvel, a matrícula em cartório e a inscrição tributária, preservando o histórico de cada um.</p>
-              <p data-i18n="ciplafePropertyStatus" class="work-project-status">Em homologação operacional. A próxima etapa é validar a partida e a parada dos serviços no servidor do piloto.</p>
-            </article>
-            <article>
-              <h4 data-i18n="ciplafeErpTitle">Central de Atualizações do Protheus</h4>
-              <p data-i18n="ciplafeErpBody">Criei um painel que compara versões do ERP e confere os pacotes antes da aplicação. Um diário vincula cada atualização ao ambiente, ao pacote e ao operador. A equipe pode conferir as etapas de backup, retomar o trabalho e investigar falhas pelo mesmo registro.</p>
-              <p data-i18n="ciplafeErpStatus" class="work-project-status">Piloto assistido. O ensaio usou um pacote real e simulou a aplicação do patch e a operação dos serviços. A primeira janela real de atualização está pendente.</p>
-            </article>
-            <article>
-              <h4 data-i18n="ciplafeInfraTitle">Central de Atualizações de Infraestrutura</h4>
-              <p data-i18n="ciplafeInfraBody">Desenvolvi uma central para atualizar remotamente o Claude, o Node.js e o Python nos computadores da rede. Pelo mesmo painel, a TI verifica se o Claude e as conexões MCP de cada estação estão funcionando.</p>
-            </article>
-          </div>
-        </section>
-        <div class="story-panels">
-          <article class="story-panel origin-panel reveal">
-            <span class="panel-corner">01A</span
-            ><span class="story-symbol" aria-hidden="true">&lt;/&gt;</span>
-            <h3 data-i18n="originTitle">Da Química ao Auxilium</h3>
-            <p data-i18n="originBody">
-              Na ETEC Professor Armando José Farinazzo, estudei Química entre
-              2017 e 2019. Em 2019, participei da equipe CROWS no Fórmula Drone,
-              na administração e nas operações. Acompanhar montagem e
-              programação despertou minha curiosidade pela tecnologia.
-            </p>
-            <p data-i18n="originComputing">
-              No Técnico em Informática (2022–2023), essa curiosidade virou
-              projetos. O Auxilium nasceu na ETEC, com a equipe Starshooting, no
-              hackathon de 2022.
-            </p>
-            <details class="origin-extension">
-              <summary data-i18n="hardwareTitle">
-                Vivência voluntária · hardware & redes
-              </summary>
-              <p data-i18n="hardwareBody">
-                No laboratório de hardware e redes da ETEC, participei de testes
-                de fontes e equipamentos, montagem e organização de componentes,
-                preparação de computadores para doação, aplicação de pasta
-                térmica e apoio à configuração de servidores e cabeamento RJ45.
-              </p>
-            </details>
-            <div class="stamp">
-              <span data-i18n="award">AUXILIUM</span
-              ><strong data-i18n="awardPlace">2º LUGAR</strong
-              ><small data-i18n="awardEvent"
-                >HACKATHON ACADÊMICO · ROBÓTICA · 2022</small
-              ><a
-                class="award-proof"
-                href="https://blogs.oracle.com/academy/cps-5-hackathon"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-i18n="awardSource"
-                >Oracle Academy ↗︎</a
-              >
-            </div>
-          </article>
-          <article class="story-panel journey-panel reveal">
-            <span class="panel-corner">01B</span>
-            <p class="small-label" data-i18n="journeyLabel">FORMAÇÃO ACADÊMICA</p>
-            <ol class="timeline education-timeline" id="education-timeline">
-              <li>
-                <span class="timeline-date">2017 — 2019</span>
-                <h3>ETEC · Química</h3>
-                <p data-i18n="educationChemistry">
-                  Técnico em Química. O contato com o projeto Fórmula Drone
-                  aproximou ciência, equipe e tecnologia.
-                </p>
-              </li>
-              <li>
-                <span class="timeline-date">2022 — JUL 2023</span>
-                <h3>ETEC · Informática</h3>
-                <p data-i18n="educationComputing">
-                  Técnico em Informática, concluído em julho de 2023.
-                  Programação, hardware e o Auxilium em equipe.
-                </p>
-              </li>
-              <li>
-                <span class="timeline-date">JUL 2023 — JUL 2026</span>
-                <h3>FATEC Jales</h3>
-                <p data-i18n="education">
-                  Tecnólogo em Sistemas para Internet.
-                </p>
-              </li>
-            </ol>
-            <details class="education-presentation">
-              <summary data-i18n="academicTitle">
-                Apresentação acadêmica · FATEC Jales
-              </summary>
-              <p class="academic-detail" data-i18n="academicBody">
-                Trabalho apresentado na VIII Jornada Acadêmica, Científica e
-                Tecnológica, em maio de 2026: controle veicular com
-                microcontrolador e ambiente físico em escala reduzida para
-                apoiar o treinamento de condutores.
-              </p>
-            </details>
-          </article>
-          <article class="story-panel philosophy-panel agent-method reveal" id="como-trabalho-com-ia" aria-labelledby="agent-method-title">
-            <header>
-              <h3 id="agent-method-title" data-i18n="philosophyTitle">Como trabalho<br />com IA</h3>
-              <p data-i18n="agentMotto">Não importa o problema, eu resolvo.</p>
-            </header>
-            <div class="agent-method-grid">
-              <div>
-                <h4 data-i18n="agentOrchestration">Orquestração de agentes</h4>
-                <p data-i18n="philosophyBody">Defino o problema e o critério de aceite antes de delegar. Divido a investigação, a implementação e a revisão entre agentes com escopos claros. Depois, integro as mudanças e testo o resultado de ponta a ponta.</p>
-              </div>
-              <div>
-                <h4 data-i18n="agentInstructionsTitle">Instruções, skills e MCP</h4>
-                <p data-i18n="agentInstructions">Escrevo <code>AGENTS.md</code> e <code>CLAUDE.md</code> com o escopo do projeto, as convenções do repositório e os comandos de validação. Transformo procedimentos recorrentes em skills e uso MCP para conectar os agentes às ferramentas e aos dados de cada tarefa.</p>
-              </div>
-              <div>
-                <h4 data-i18n="agentToolsTitle">Ambientes de desenvolvimento</h4>
-                <p data-i18n="agentTools">No Antigravity, no Codex e no Claude Code, conduzo tarefas por agentes, da investigação à revisão. No Cursor e no GitHub Copilot, uso o contexto do editor para navegar pelo código, comparar implementações e revisar alterações. Os critérios de aceite acompanham o projeto em qualquer ambiente.</p>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-      <section
         class="page-section projects-section"
         id="projects"
         aria-labelledby="projects-title"
@@ -401,7 +204,7 @@
         <div class="section-heading reveal">
           <div>
             <p class="chapter-kicker">
-              <span class="chapter-number" lang="ja" aria-hidden="true">二</span
+              <span class="chapter-number" lang="ja" aria-hidden="true">一</span
               ><span data-i18n="projectsKicker">ESTUDOS DE CASO</span>
             </p>
             <h2 id="projects-title" data-i18n="projectsTitle">
@@ -409,9 +212,7 @@
             </h2>
           </div>
           <p data-i18n="projectsIntro">
-            Escolha uma competência para explorar. No Keel e no Auxilium você
-            experimenta a interface. Na Star Wars API e no Analytics Dashboard,
-            o ponto de partida é um teste ou componente do projeto.
+            Teste uma transferência no Keel, explore a demo de doações do Auxilium ou entre em uma expedição 3D.
           </p>
         </div>
         <div class="project-toolbar">
@@ -441,71 +242,30 @@
               Mobile
             </button>
             <button class="filter" data-filter="data" aria-pressed="false" aria-controls="project-grid" data-i18n="filterData">Dados</button>
+            <button class="filter" data-filter="3d" aria-pressed="false" aria-controls="project-grid">3D</button>
           </div>
           <span class="small-label" id="project-count" aria-live="polite"
-            >04 PROJETOS</span
+            >05 PROJETOS</span
           >
         </div>
-        <div class="projects-grid" id="project-grid">
+        <div class="projects-grid" id="project-grid" data-visible-count="5">
           <article
             class="project-card featured-project reveal"
             data-category="backend"
             data-project="keel"
           >
-            <div class="project-art keel-art" aria-hidden="true">
-              <div class="ledger-art" aria-hidden="true">
-                <span class="ledger-name">Keel</span>
-                <div class="ledger-line">
-                  <span data-i18n="ledgerDebit">DÉBITO</span><strong>− 4000</strong>
-                </div>
-                <div class="ledger-line">
-                  <span data-i18n="ledgerCredit">CRÉDITO</span><strong>+ 4000</strong>
-                </div>
-                <div class="ledger-total">
-                  <span>Σ</span><span>= 0</span
-                  ><span class="ledger-check">✓</span>
-                </div>
-              </div>
+            <div class="project-art project-cover">
+              <img src="assets/cover-keel.webp" width="1200" height="660" alt="Gravura de um livro de contas sobre tecido índigo. Em cada página há uma pilha de moedas de cobre com furo quadrado." data-i18n-alt="keelCover" loading="lazy" decoding="async" />
             </div>
-            <div class="project-copy">
-              <div class="project-topline">
-                <span>BACKEND</span
-                ><span class="project-kind" data-i18n="keelKind"
-                  >CONSISTÊNCIA TRANSACIONAL</span
-                >
-              </div>
+            <div class="project-copy" id="case-keel">
+              <p class="project-topline"><span class="project-kind" data-i18n="keelKind">Backend transacional</span></p>
               <h3 id="keel-name">Keel</h3>
-              <p data-i18n="keelSummary">
-                Uma carteira em TypeScript registra as duas pontas de cada transferência.
-                Na demo, repita um envio com a mesma chave e confira os extratos das duas
-                contas.
-              </p>
-              <ul class="tags" aria-label="Tecnologias" data-i18n-aria="projectTechnologies">
-                <li>TypeScript</li>
-                <li>Fastify</li>
-                <li>PostgreSQL</li>
-              </ul>
-              <details class="inline-case">
-                <summary data-i18n="keelDecision">
-                  Por que usar partidas dobradas?
-                </summary>
-                <p data-i18n="keelInline">
-                  Cada transferência gera um débito e um crédito do mesmo valor. O histórico
-                  de lançamentos permite reconstruir o saldo e identificar a operação que deu
-                  origem a cada movimento.
-                </p>
-              </details>
+              <p class="project-summary" data-i18n="keelSummary">Implementei transferências em partidas dobradas. Reenviar o mesmo pedido recupera o comprovante original sem debitar a conta de novo.</p>
               <div class="project-actions">
-                <a
-                  class="text-button project-proof"
-                  href="https://viniciuslks7.github.io/Keel/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><span data-i18n="keelDemo">Testar uma transferência</span> ↗︎</a>
-                <button class="text-button" data-project-open="keel" aria-haspopup="dialog" aria-labelledby="keel-case keel-name">
-                  <span id="keel-case" data-i18n="readCase">Ler estudo de caso</span
-                  ><span aria-hidden="true">+</span></button>
+                <a class="text-button project-proof" href="#keel-demo" data-i18n="keelInlineAction">Testar o reenvio</a>
+                <a class="text-button" href="#case-keel" data-project-open="keel" aria-haspopup="dialog" aria-controls="project-dialog" aria-labelledby="keel-case keel-name"><span id="keel-case" data-i18n="readCase">Como foi feito</span></a>
               </div>
+              <noscript><p class="project-sources"><a href="https://viniciuslks7.github.io/Keel/">Abrir a carteira completa</a> · <a href="https://github.com/viniciuslks7/Keel">Código do Keel</a></p></noscript>
             </div>
           </article>
           <article
@@ -513,50 +273,18 @@
             data-category="backend"
             data-project="starwars"
           >
-            <div class="project-art starwars-art" aria-hidden="true">
-              <div class="orbit orbit-one" aria-hidden="true"></div>
-              <div class="orbit orbit-two" aria-hidden="true"></div>
-              <div class="planet" aria-hidden="true"></div>
-              <span class="starwars-title" aria-hidden="true"
-                >STAR<br />WARS</span>
+            <div class="project-art project-cover">
+              <img src="assets/cover-starwars.webp" width="1200" height="660" alt="Mapa celeste em estilo de xilogravura. As dunas de um planeta formam ondas sob dois sóis vermelhos e uma pequena lua azul." data-i18n-alt="starwarsCover" loading="lazy" decoding="async" />
             </div>
-            <div class="project-copy">
-              <div class="project-topline">
-                <span>BACKEND</span
-                ><span class="project-kind" data-i18n="starwarsKind">CACHE DE API EXTERNA</span>
-              </div>
+            <div class="project-copy" id="case-starwars">
+              <p class="project-topline"><span class="project-kind" data-i18n="starwarsKind">Integração de APIs</span></p>
               <h3 id="starwars-name">Star Wars API</h3>
-              <p data-i18n="starwarsSummary">
-                Esta API em Python organiza dados da SWAPI em buscas e rankings. Os testes
-                de cache mostram quando uma resposta anterior pode ser usada e quando a API
-                precisa voltar à fonte.
-              </p>
-              <ul class="tags" aria-label="Tecnologias" data-i18n-aria="projectTechnologies">
-                <li>Python</li>
-                <li>HTTPX</li>
-                <li>Google Cloud</li>
-              </ul>
-              <details class="inline-case">
-                <summary data-i18n="starwarsDecision">
-                  Quando a API volta à fonte?
-                </summary>
-                <p data-i18n="starwarsInline">
-                  O cliente HTTPX guarda respostas sobre filmes por 24 horas e as dos demais
-                  recursos por uma hora. Nesse intervalo, consultas repetidas poupam uma
-                  chamada à SWAPI, e mudanças na fonte podem demorar a aparecer.
-                </p>
-              </details>
+              <p class="project-summary" data-i18n="starwarsSummary">Integrei a SWAPI em Python com cache de 24 horas para filmes e de uma hora para os demais recursos.</p>
               <div class="project-actions">
-                <a
-                  class="text-button project-proof"
-                  href="https://github.com/viniciuslks7/API-Starwars/blob/main/tests/unit/test_cache_service.py"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><span data-i18n="starwarsTest">Ver testes do cache</span> ↗︎</a>
-                <button class="text-button" data-project-open="starwars" aria-haspopup="dialog" aria-labelledby="starwars-case starwars-name">
-                  <span id="starwars-case" data-i18n="readCase">Ler estudo de caso</span
-                  ><span aria-hidden="true">+</span></button>
+                <a class="text-button project-proof" href="https://github.com/viniciuslks7/API-Starwars/blob/main/tests/unit/test_cache_service.py" target="_blank" rel="noopener noreferrer" data-i18n="starwarsTest">Ver testes do cache</a>
+                <a class="text-button" href="#case-starwars" data-project-open="starwars" aria-haspopup="dialog" aria-controls="project-dialog" aria-labelledby="starwars-case starwars-name"><span id="starwars-case" data-i18n="readCase">Como foi feito</span></a>
               </div>
+              <noscript><p class="project-sources"><a href="https://github.com/viniciuslks7/API-Starwars">Código da Star Wars API</a></p></noscript>
             </div>
           </article>
           <article
@@ -564,84 +292,48 @@
             data-category="fullstack"
             data-project="auxilium"
           >
-            <div class="project-art auxilium-art" aria-hidden="true">
-              <img
-                class="auxilium-illustration"
-                src="assets/auxilium-illustration.svg"
-                alt=""
-                width="600"
-                height="430"
-                loading="lazy"
-              />
+            <div class="project-art project-cover">
+              <img src="assets/cover-auxilium.webp" width="1200" height="660" alt="Um embrulho de tecido índigo traz a marca do Auxilium. Ao lado, o celular mostra uma doação de livros na demo." data-i18n-alt="auxiliumCover" loading="lazy" decoding="async" />
             </div>
-            <div class="project-copy">
-              <div class="project-topline">
-                <span>MOBILE</span
-                ><span class="project-kind" data-i18n="auxiliumKind"
-                  >NAVEGAÇÃO E FORMULÁRIOS</span
-                >
-              </div>
+            <div class="project-copy" id="case-auxilium">
+              <p class="project-topline"><span class="project-kind" data-i18n="auxiliumKind">Produto mobile</span></p>
               <h3 id="auxilium-name">Auxilium</h3>
-              <p data-i18n="auxiliumSummary">
-                O protótipo mobile orienta quem quer doar e quem precisa de ajuda. Na demo
-                web, filtre os itens fictícios por cidade e salve um favorito para revê-lo
-                em Minha atividade.
-              </p>
-              <ul class="tags" aria-label="Tecnologias" data-i18n-aria="projectTechnologies">
-                <li>React Native</li>
-                <li>Expo</li>
-                <li>JavaScript</li>
-              </ul>
-              <details class="inline-case">
-                <summary data-i18n="auxiliumDecision">
-                  Como o cadastro avança?
-                </summary>
-                <p data-i18n="auxiliumInline">
-                  No protótipo em React Native, o cadastro de quem precisa de ajuda só avança
-                  depois que a pessoa informa nome, endereço e idade e escolhe pelo menos um
-                  tipo de doação.
-                </p>
-                <a class="text-button" href="https://github.com/viniciuslks7/Aulas-de-React" target="_blank" rel="noopener noreferrer"><span data-i18n="prototypeSource">Código do protótipo mobile</span> ↗</a>
-              </details>
+              <p class="project-summary" data-i18n="auxiliumSummary">Fui responsável pela arquitetura e pela modelagem de dados do Auxilium, um protótipo de doações que desenvolvemos em equipe.</p>
               <div class="project-actions">
-                <a
-                  class="text-button project-proof"
-                  href="https://viniciuslks7.github.io/auxilium-demo/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><span data-i18n="auxiliumDemo">Explorar a demo web</span>
-                  ↗</a>
-                <button class="text-button" data-project-open="auxilium" aria-haspopup="dialog" aria-labelledby="auxilium-case auxilium-name">
-                  <span id="auxilium-case" data-i18n="readCase">Ler estudo de caso</span
-                  ><span aria-hidden="true">+</span></button>
+                <a class="text-button project-proof" href="https://viniciuslks7.github.io/auxilium-demo/" target="_blank" rel="noopener noreferrer" data-i18n="auxiliumDemo">Explorar a demo web</a>
+                <a class="text-button" href="#case-auxilium" data-project-open="auxilium" aria-haspopup="dialog" aria-controls="project-dialog" aria-labelledby="auxilium-case auxilium-name"><span id="auxilium-case" data-i18n="readCase">Como foi feito</span></a>
               </div>
+              <noscript><p class="project-sources"><a href="https://github.com/viniciuslks7/Aulas-de-React">Código do protótipo mobile</a></p></noscript>
             </div>
           </article>
           <article class="project-card reveal" data-category="data" data-project="analytics">
-            <div class="project-art analytics-art" aria-hidden="true">
-              <div class="analytics-sheet">
-                <span>Analytics</span>
-                <div class="analytics-bars"><i></i><i></i><i></i><i></i></div>
-              </div>
+            <div class="project-art project-cover">
+              <img src="assets/cover-analytics.webp" width="1200" height="660" alt="Um rolo de papel exibe o gráfico de entregas por bairro. Nos dados de exemplo, a média ponderada dos três bairros agrupados é de 37,5 minutos." data-i18n-alt="analyticsCover" loading="lazy" decoding="async" />
             </div>
-            <div class="project-copy">
-              <div class="project-topline">
-                <span data-i18n="dataCategory">DADOS</span>
-                <span class="project-kind" data-i18n="analyticsKind">VISUALIZAÇÃO DE DADOS</span>
-              </div>
+            <div class="project-copy" id="case-analytics">
+              <p class="project-topline"><span class="project-kind" data-i18n="analyticsKind">Visualização de dados</span></p>
               <h3 id="analytics-name">Analytics Dashboard</h3>
-              <p data-i18n="analyticsSummary">O painel cruza volume de pedidos e tempo médio de entrega por bairro. No código do gráfico, veja como o número de pedidos de cada bairro influencia a média exibida em “Outros”.</p>
-              <ul class="tags" aria-label="Tecnologias" data-i18n-aria="projectTechnologies">
-                <li>React</li><li>ECharts</li><li>FastAPI</li>
-              </ul>
-              <details class="inline-case">
-                <summary data-i18n="analyticsDecision">Quais bairros entram na comparação?</summary>
-                <p data-i18n="analyticsInline">A consulta retorna até 50 bairros por volume de vendas. O gráfico destaca os dez primeiros e reúne os demais resultados em “Outros” para manter a comparação legível.</p>
-              </details>
+              <p class="project-summary" data-i18n="analyticsSummary">No gráfico de entregas, ponderei o tempo médio de cada bairro pelo número de pedidos ao calcular a barra “Outros”.</p>
               <div class="project-actions">
-                <a class="text-button project-proof" href="https://github.com/viniciuslks7/Analytics-Dashboard/blob/main/frontend/src/components/Charts/DeliveryMetricsChart.tsx" target="_blank" rel="noopener noreferrer"><span data-i18n="analyticsSource">Ler o componente</span> ↗</a>
-                <button class="text-button" data-project-open="analytics" aria-haspopup="dialog" aria-labelledby="analytics-case analytics-name"><span id="analytics-case" data-i18n="readCase">Ler estudo de caso</span><span aria-hidden="true">+</span></button>
+                <button type="button" id="analytics-open" class="text-button project-proof" aria-haspopup="dialog" aria-controls="analytics-demo" data-i18n="analyticsTry" hidden>Testar o cálculo</button>
+                <a class="text-button" href="#case-analytics" data-project-open="analytics" aria-haspopup="dialog" aria-controls="project-dialog" aria-labelledby="analytics-case analytics-name"><span id="analytics-case" data-i18n="readCase">Como foi feito</span></a>
               </div>
+              <noscript><details class="project-sources"><summary>Ver um exemplo do cálculo</summary><p>Em dois bairros fictícios, o Norte tem 10 pedidos com média de 20 min e o Sul tem 90 com média de 40 min. A média simples dos bairros é 30 min. Considerando cada pedido, a média é (10 × 20 + 90 × 40) ÷ 100 = 38 min. Com 10 pedidos em cada bairro, as duas médias seriam 30 min.</p><p><a href="https://github.com/viniciuslks7/Analytics-Dashboard/blob/main/frontend/src/components/Charts/DeliveryMetricsChart.tsx">Ler o gráfico em React</a> · <a href="https://github.com/viniciuslks7/Analytics-Dashboard">Código do painel</a></p></details></noscript>
+            </div>
+          </article>
+          <article class="project-card retsu-card reveal" id="santuario-retsu" data-project="santuario-retsu" data-category="3d" aria-labelledby="retsu-name">
+            <div class="project-art project-cover">
+              <img src="assets/santuario-retsu.webp" width="1200" height="660" alt="Gravura do Santuário Retsu. Um sino pende do portal vermelho entre duas lanternas de pedra, diante do caminho que leva às lâminas do clã." data-i18n-alt="retsuCover" loading="lazy" decoding="async" />
+            </div>
+            <div class="project-copy" id="case-santuario-retsu">
+              <p class="project-topline"><span class="project-kind" data-i18n="retsuKind">Exploração em 3D</span></p>
+              <h3 id="retsu-name">Santuário Retsu</h3>
+              <p class="project-summary" data-i18n="retsuSummary">Modelei em código as dunas do Clã Retsu. Entre pela vista, explore as nove lâminas ou siga Lia até o arquivo em ruínas.</p>
+              <div class="project-actions">
+                <a class="text-button project-proof" href="https://viniciuslks7.github.io/santuario-retsu/" target="_blank" rel="noopener noreferrer" data-i18n="retsuDemo">Entrar no santuário 3D</a>
+                <a class="text-button" href="#case-santuario-retsu" data-project-open="santuario-retsu" aria-haspopup="dialog" aria-controls="project-dialog" aria-labelledby="retsu-case retsu-name"><span id="retsu-case" data-i18n="readCase">Como foi feito</span></a>
+              </div>
+              <noscript><p class="project-sources"><a href="https://viniciuslks7.github.io/santuario-retsu/?eco=archive">Seguir a pista de Lia</a> · <a href="https://github.com/viniciuslks7/santuario-retsu">Código do santuário</a></p></noscript>
             </div>
           </article>
         </div>
@@ -736,24 +428,49 @@
           </div>
         </div>
         <div class="architecture-lab" id="architecture">
+          <section id="keel-demo" aria-labelledby="keel-demo-title" tabindex="-1">
           <div class="architecture-heading">
             <div>
               <p class="chapter-kicker">
                 <span class="mini-square" aria-hidden="true"></span
                 ><span data-i18n="architectureKicker"
-                  >SIGA O CAMINHO DA REQUISIÇÃO</span
+                  >KEEL · DEMONSTRAÇÃO LOCAL</span
                 >
               </p>
-              <h3 data-i18n="architectureTitle">
-                UM SISTEMA.<br />QUATRO PAINÉIS.
+              <h3 id="keel-demo-title" data-i18n="architectureTitle">
+                O que a chave<br />do pedido protege?
               </h3>
               <p data-i18n="architectureIntro">
-                Toque em cada camada para entender sua responsabilidade ou
-                acompanhe uma requisição atravessando o sistema.
+                Envie R$ 50 da conta A para a B. Repita o pedido como se a resposta tivesse se perdido. Depois, tente enviar R$ 60 com a mesma chave e confira o extrato.
               </p>
             </div>
-            <button class="button button-primary" id="trace-request">
-              <span data-i18n="traceRequest">Seguir a requisição</span> →
+          </div>
+          <div class="keel-interactive">
+            <div class="keel-accounts">
+              <div class="keel-account"><span data-i18n="keelAccountA">A · Origem</span><strong id="keel-balance-a">R$ 100,00</strong><small id="keel-preview-a">Após o envio · R$ 50,00</small></div>
+              <div class="keel-account"><span data-i18n="keelAccountB">B · Destino</span><strong id="keel-balance-b">R$ 0,00</strong><small id="keel-preview-b">Após o envio · R$ 50,00</small></div>
+            </div>
+            <div class="keel-actions">
+              <p id="keel-status" role="status" aria-atomic="true"><strong id="keel-outcome">Nenhuma transferência enviada.</strong><span id="keel-attempt" class="sr-only"></span></p>
+              <button class="button button-primary" id="keel-transfer" type="button">Transferir R$ 50</button>
+              <button class="button button-light" id="keel-conflict" type="button" data-i18n="keelConflict" hidden disabled>Tentar R$ 60 com a mesma chave</button>
+              <button class="text-button" id="keel-reset" type="button" data-i18n="keelReset">Reiniciar exemplo</button>
+            </div>
+            <div class="keel-receipt">
+              <h4 data-i18n="keelReceipt">Comprovante da transferência</h4>
+              <dl>
+                <div><dt data-i18n="keelKey">Chave do pedido</dt><dd><code>keel-50</code></dd></div>
+                <div><dt data-i18n="keelId">ID da transação</dt><dd><code id="keel-transaction-id">—</code></dd></div>
+                <div><dt data-i18n="keelEntries">Lançamentos</dt><dd id="keel-entry-count">0</dd></div>
+              </dl>
+            </div>
+          </div>
+          <noscript><div class="keel-nojs"><p>A conta A começa com R$ 100 e a B com R$ 0. No primeiro envio de R$ 50, a conta A recebe um débito e a B, um crédito. Cada conta fica com R$ 50. Reenviar o mesmo pedido com a chave <code>keel-50</code> devolve o comprovante original.</p><p>Ao tentar enviar R$ 60 com a mesma chave, o resultado é <strong>409 · Conflito</strong>. Essa chave já identifica a transferência de R$ 50. O ID continua o mesmo e o extrato mantém os dois lançamentos originais.</p></div></noscript>
+          </section>
+          <div class="keel-layers">
+            <h4 data-i18n="keelLayers">Por dentro da transferência</h4>
+            <button class="text-button" id="trace-request" type="button">
+              <span data-i18n="traceRequest">Seguir as quatro camadas</span> →
             </button>
           </div>
           <div
@@ -795,41 +512,286 @@
               ><span data-i18n="layerPersistence">MEMÓRIA / POSTGRES</span>
             </button>
           </div>
-          <div class="architecture-detail">
+          <div class="architecture-detail" id="keel-layer-detail">
             <div>
               <p class="small-label" id="architecture-file">
                 infrastructure / http
               </p>
               <h4 id="architecture-detail-title">A porta de entrada</h4>
-              <p id="architecture-description" aria-live="polite">
-                A camada HTTP recebe a requisição, valida seu formato e traduz o
-                resultado para uma resposta. As regras de negócio ficam fora
-                daqui.
+              <p id="architecture-description">
+                A API recebe as duas contas, o valor em centavos e a chave do pedido. Repetir a operação exige os mesmos dados e a mesma chave.
               </p>
+              <p id="keel-layer-result"></p>
             </div>
             <pre
               id="architecture-code"
               tabindex="0"
               aria-label="Exemplo ilustrativo de código"
             >
-// Simplified, illustrative example
-const input = schema.parse(request.body);
-const result = await deposit.execute(input);
-return reply.code(201).send(result);</pre
+POST /transfers
+Idempotency-Key: keel-50
+
+fromAccountId: accountA.id
+toAccountId: accountB.id
+amountCents: 5000</pre
             >
           </div>
           <p class="architecture-footnote">
             <span data-i18n="architectureNote"
-              >Modelo local inspirado na arquitetura do Keel. Os exemplos são
-              simplificados, não trechos literais do projeto.</span
+              >Modelo local com contas fictícias. Os quatro painéis resumem a implementação do Keel.</span
             ><a
-              href="https://github.com/viniciuslks7/Keel/blob/main/docs/adr/0002-hexagonal-architecture.md"
+              href="https://github.com/viniciuslks7/Keel/blob/main/src/application/use-cases/transfer-funds.ts"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-i18n="keelReplaySource"
+              >Ver o reenvio no código ↗︎</a
+            ><a
+              href="https://github.com/viniciuslks7/Keel/blob/main/docs/adr/0004-idempotency-and-locking.md"
               target="_blank"
               rel="noopener noreferrer"
               data-i18n="architectureSource"
-              >Ler a decisão original ↗︎</a
+              >Ler a decisão sobre idempotência ↗︎</a
             >
           </p>
+        </div>
+      </section>
+      <section
+        class="page-section story-section"
+        id="story"
+        aria-labelledby="story-title"
+      >
+        <div class="section-heading reveal">
+          <div>
+            <p class="chapter-kicker">
+              <span class="chapter-number" lang="ja" aria-hidden="true">二</span
+              ><span data-i18n="storyKicker">Trajetória</span>
+            </p>
+            <h2 id="story-title" data-i18n="storyTitle">Da ETEC<br />ao backend.</h2>
+          </div>
+          <p data-i18n="storyIntro">Comecei o curso técnico em Química em 2017. Quando concluí a graduação em Sistemas para Internet, em 2026, já havia trabalhado no protótipo do Auxilium e no backend de sistemas educacionais do SESI.</p>
+        </div>
+        <div class="work-context" id="professional-journey">
+          <article class="work-intro">
+            <p class="small-label" data-i18n="workKicker">EXPERIÊNCIA PROFISSIONAL</p>
+            <h3 data-i18n="workTitle">Software na<br />operação.</h3>
+            <p data-i18n="workSummary">No SESI, combinei desenvolvimento de sistemas, automação de servidores e uso de IA no ensino. Na Ciplafe, trabalho com o ERP da indústria e desenvolvo aplicações para as equipes de patrimônio e de TI.</p>
+          </article>
+          <div class="work-details">
+            <details open>
+              <summary>
+                <span>Ciplafe Móveis</span
+                ><small data-i18n="workCurrent">JUL 2026 — ATUAL</small>
+              </summary>
+              <ul>
+                <li data-i18n="workCiplafe1">
+                  Adapto rotinas e campos do TOTVS Protheus em ADVPL e TLPP. Também aplico patches e mantenho os ambientes do ERP.
+                </li>
+                <li data-i18n="workCiplafe2">
+                  Faço migrações de bases do Protheus e atualizo os dados dos ambientes. Escrevo consultas em SQL Server e uso o TOTVS RM BI para organizar as informações que as equipes consultam no dia a dia.
+                </li>
+                <li data-i18n="workCiplafe3">
+                  Automatizo tarefas com Python e desenvolvo aplicações internas com Node.js, tanto para a operação da empresa quanto para a equipe de TI.
+                </li>
+              </ul>
+              <a class="work-projects-link" href="#ciplafe-projetos"><span data-i18n="ciplafeProjectsLink">Ver projetos internos da Ciplafe</span> <span aria-hidden="true">↓</span></a>
+            </details>
+            <details>
+              <summary>
+                <span>SESI Fernandópolis</span
+                ><small>JUN 2024 — JUN 2026</small>
+              </summary>
+              <ul>
+                <li data-i18n="workSesi1">
+                  Desenvolvi o backend de aplicações educacionais e sistemas internos com Python e PostgreSQL.
+                </li>
+                <li data-i18n="workSesi2">
+                  Escrevi scripts em Python para tarefas de servidor, automatizei rotinas administrativas e prestei suporte a servidores físicos e a ambientes Linux e Windows.
+                </li>
+                <li data-i18n="workSesi3">Orientei atividades de programação e apoiei o uso de IA no ensino. Também trabalhei com harness engineering para IA.</li>
+              </ul>
+            </details>
+            <details>
+              <summary>
+                <span>MigrateDev</span
+                ><small data-i18n="workMigrateDate">MAI 2023 — JAN 2025</small>
+              </summary>
+              <p data-i18n="workMigrate">
+                Cofundei a MigrateDev e fui responsável técnico pelo Auxilium. Trabalhei com a equipe na arquitetura da aplicação e na modelagem dos dados do protótipo.
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span data-i18n="independentTitle">Projetos independentes</span
+                ><small data-i18n="independentDate">JAN 2023 — ATUAL</small>
+              </summary>
+              <p data-i18n="independentBody">
+                Desenvolvo e mantenho APIs, aplicações web e experiências interativas que disponibilizo para consulta e uso.
+              </p>
+            </details>
+          </div>
+        </div>
+        <section id="ciplafe-projetos" class="work-projects" aria-labelledby="ciplafe-projects-title">
+          <h3 data-i18n="ciplafeProjectsTitle" id="ciplafe-projects-title">Projetos internos na Ciplafe</h3>
+          <div class="work-projects-grid">
+            <article id="recepcao-ciplafe" aria-labelledby="recepcao-name">
+              <h4 id="recepcao-name" data-i18n="ciplafeReceptionTitle">Sistema de Recepção</h4>
+              <p data-i18n="ciplafeReceptionBody">Desenvolvi a aplicação em Node.js que a portaria usa para registrar visitas e movimentações da frota. A equipe consulta o histórico e exporta os registros para Excel.</p>
+              <p data-i18n="ciplafeReceptionData">Os registros ficam no SQLite local. O SQL Server recebe uma cópia para consulta e auditoria, o que permite ao balcão continuar atendendo enquanto o espelho está indisponível.</p>
+              <a id="recepcao-abrir" class="reception-capture" href="assets/recepcao-ciplafe.webp">
+                <img src="assets/recepcao-ciplafe.webp" width="1920" height="920" loading="lazy" decoding="async" alt="" />
+                <span data-i18n="receptionOpen">Ampliar a tela da Portaria com dados fictícios</span>
+              </a>
+            </article>
+            <article>
+              <h4 data-i18n="ciplafePropertyTitle">Sistema de Gestão Patrimonial</h4>
+              <p data-i18n="ciplafePropertyBody">Desenvolvi uma aplicação web em Node.js e SQLite para acompanhar imóveis urbanos e rurais, seus tributos, contratos e documentos. O modelo distingue o imóvel, a matrícula em cartório e a inscrição tributária, preservando o histórico de cada um.</p>
+              <p data-i18n="ciplafePropertyStatus" class="work-project-status">Em homologação operacional. A próxima etapa é validar a partida e a parada dos serviços no servidor do piloto.</p>
+            </article>
+            <article>
+              <h4 data-i18n="ciplafeErpTitle">Central de Atualizações do Protheus</h4>
+              <p data-i18n="ciplafeErpBody">Criei um painel que compara versões do ERP e confere os pacotes antes da aplicação. Um diário vincula cada atualização ao ambiente, ao pacote e ao operador. A equipe pode conferir as etapas de backup, retomar o trabalho e investigar falhas pelo mesmo registro.</p>
+              <p data-i18n="ciplafeErpStatus" class="work-project-status">Piloto assistido. O ensaio usou um pacote real e simulou a aplicação do patch e a operação dos serviços. A primeira janela real de atualização está pendente.</p>
+            </article>
+            <article>
+              <h4 data-i18n="ciplafeInfraTitle">Central de Atualizações de Infraestrutura</h4>
+              <p data-i18n="ciplafeInfraBody">Desenvolvi uma central para atualizar remotamente o Claude, o Node.js e o Python nos computadores da rede. Pelo mesmo painel, a TI verifica se o Claude e as conexões MCP de cada estação estão funcionando.</p>
+            </article>
+          </div>
+        </section>
+        <div class="story-panels">
+          <article class="story-panel origin-panel reveal">
+            <span class="panel-corner">02A</span
+            ><span class="story-symbol" aria-hidden="true">&lt;/&gt;</span>
+            <h3 data-i18n="originTitle">Da Química ao Auxilium</h3>
+            <p data-i18n="originBody">
+              Na ETEC Professor Armando José Farinazzo, estudei Química entre
+              2017 e 2019. Em 2019, participei da equipe CROWS no Fórmula Drone,
+              na administração e nas operações. Acompanhar montagem e
+              programação despertou minha curiosidade pela tecnologia.
+            </p>
+            <p data-i18n="originComputing">
+              No Técnico em Informática (2022–2023), essa curiosidade virou
+              projetos. O Auxilium nasceu na ETEC, com a equipe Starshooting, no
+              hackathon de 2022.
+            </p>
+            <details class="origin-extension">
+              <summary data-i18n="hardwareTitle">
+                Vivência voluntária · hardware & redes
+              </summary>
+              <p data-i18n="hardwareBody">
+                No laboratório de hardware e redes da ETEC, participei de testes
+                de fontes e equipamentos, montagem e organização de componentes,
+                preparação de computadores para doação, aplicação de pasta
+                térmica e apoio à configuração de servidores e cabeamento RJ45.
+              </p>
+            </details>
+            <div class="stamp">
+              <span data-i18n="award">AUXILIUM</span
+              ><strong data-i18n="awardPlace">2º LUGAR</strong
+              ><small data-i18n="awardEvent"
+                >HACKATHON ACADÊMICO · ROBÓTICA · 2022</small
+              ><a
+                class="award-proof"
+                href="https://blogs.oracle.com/academy/cps-5-hackathon"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="awardSource"
+                >Oracle Academy ↗︎</a
+              >
+            </div>
+          </article>
+          <article class="story-panel journey-panel reveal">
+            <span class="panel-corner">02B</span>
+            <p class="small-label" data-i18n="journeyLabel">FORMAÇÃO ACADÊMICA</p>
+            <ol class="timeline education-timeline" id="education-timeline">
+              <li>
+                <span class="timeline-date">2017 — 2019</span>
+                <h3>ETEC · Química</h3>
+                <p data-i18n="educationChemistry">
+                  Técnico em Química. O contato com o projeto Fórmula Drone
+                  aproximou ciência, equipe e tecnologia.
+                </p>
+              </li>
+              <li>
+                <span class="timeline-date">2022 — JUL 2023</span>
+                <h3>ETEC · Informática</h3>
+                <p data-i18n="educationComputing">
+                  Técnico em Informática, concluído em julho de 2023.
+                  Programação, hardware e o Auxilium em equipe.
+                </p>
+              </li>
+              <li>
+                <span class="timeline-date">JUL 2023 — JUL 2026</span>
+                <h3>FATEC Jales</h3>
+                <p data-i18n="education">
+                  Tecnólogo em Sistemas para Internet.
+                </p>
+              </li>
+            </ol>
+            <details class="education-presentation">
+              <summary data-i18n="academicTitle">
+                Apresentação acadêmica · FATEC Jales
+              </summary>
+              <p class="academic-detail" data-i18n="academicBody">
+                Trabalho apresentado na VIII Jornada Acadêmica, Científica e
+                Tecnológica, em maio de 2026: controle veicular com
+                microcontrolador e ambiente físico em escala reduzida para
+                apoiar o treinamento de condutores.
+              </p>
+            </details>
+          </article>
+          <article class="story-panel philosophy-panel agent-method reveal" id="como-trabalho-com-ia" aria-labelledby="agent-method-title">
+            <header>
+              <h3 id="agent-method-title" data-i18n="philosophyTitle" tabindex="-1">Como trabalho<br />com IA</h3>
+              <p data-i18n="agentMotto">Não importa o problema, eu resolvo.</p>
+            </header>
+            <section class="agent-case" aria-labelledby="reception-review-title">
+              <h4 id="reception-review-title" data-i18n="receptionReviewTitle">Como revisar uma virada de dia?</h4>
+              <p class="agent-case-intro" data-i18n="receptionReviewBody">Um veículo sai às 23h58 e volta às 00h07 do dia seguinte. Na troca de turno, a portaria precisa ver as duas datas na mesma viagem. Uso essa regra da Recepção da Ciplafe para mostrar como conduzo uma revisão com IA.</p>
+              <details class="fleet-review" id="revisao-frota">
+                <summary data-i18n="fleetReviewMore">Ver a revisão da regra ao aceite</summary>
+                <div class="fleet-review-steps">
+                  <section>
+                    <h5 data-i18n="fleetScopeTitle">AGENTS.md · exemplo de escopo</h5>
+                    <blockquote data-i18n="fleetScopeRule">Restrinja a mudança ao retorno da frota. Encerre o movimento em aberto do veículo e preserve a data e a hora da saída.</blockquote>
+                  </section>
+                  <section>
+                    <h5 data-i18n="fleetReviewTaskTitle">Tarefa do revisor</h5>
+                    <p data-i18n="fleetReviewTask">Registre a saída do DEMO-01 em 12 de maio às 23h58 e o retorno em 13 de maio às 00h07. Confira se a busca encontra a viagem aberta do dia anterior e se a gravação conserva a saída original.</p>
+                  </section>
+                  <section>
+                    <h5 data-i18n="fleetAcceptTitle">Critério de aceite</h5>
+                    <p data-i18n="fleetAccept">Aceito o resultado quando há um único movimento para o veículo com os dois horários abaixo. Um segundo registro ou uma data sobrescrita faz o teste falhar.</p>
+                    <dl class="fleet-review-expected">
+                      <div><dt data-i18n="fleetDeparture">Saída</dt><dd><time datetime="2026-05-12T23:58">2026-05-12 23:58</time></dd></div>
+                      <div><dt data-i18n="fleetReturn">Retorno</dt><dd><time datetime="2026-05-13T00:07">2026-05-13 00:07</time></dd></div>
+                    </dl>
+                  </section>
+                </div>
+                <p class="fleet-review-note" data-i18n="fleetLocalNote">Exemplo do portfólio com dados fictícios. O teste roda em memória, no navegador.</p>
+                <button id="revisao-frota-executar" class="button button-light" type="button" data-i18n="fleetRun" hidden>Executar o teste</button>
+                <p id="revisao-frota-resultado" role="status" aria-atomic="true"></p>
+              </details>
+              <a class="agent-case-link" href="#recepcao-ciplafe" data-i18n="receptionReviewLink">Conhecer a Recepção da Ciplafe</a>
+            </section>
+            <details class="agent-toolkit">
+              <summary data-i18n="agentMethodMore">Ferramentas e método de trabalho</summary>
+              <div class="agent-method-grid">
+              <div>
+                <h4 data-i18n="agentOrchestration">Orquestração de agentes</h4>
+                <p data-i18n="philosophyBody">Defino o problema e o critério de aceite antes de delegar. Divido a investigação, a implementação e a revisão entre agentes com escopos claros. Depois, integro as mudanças e testo o resultado de ponta a ponta.</p>
+              </div>
+              <div>
+                <h4 data-i18n="agentInstructionsTitle">Instruções, skills e MCP</h4>
+                <p data-i18n="agentInstructions">Escrevo <code>AGENTS.md</code> e <code>CLAUDE.md</code> com o escopo do projeto, as convenções do repositório e os comandos de validação. Transformo procedimentos recorrentes em skills e uso MCP para conectar os agentes às ferramentas e aos dados de cada tarefa.</p>
+              </div>
+              <div>
+                <h4 data-i18n="agentToolsTitle">Ambientes de desenvolvimento</h4>
+                <p data-i18n="agentTools">No Antigravity, no Codex e no Claude Code, distribuo tarefas entre agentes. No Cursor e no GitHub Copilot, uso o contexto do editor para comparar implementações e revisar alterações.</p>
+              </div>
+              </div>
+            </details>
+          </article>
         </div>
       </section>
       <section
@@ -849,8 +811,8 @@ return reply.code(201).send(result);</pre
               Índice de repositórios
             </h2>
             <p data-i18n="githubIntro">
-              Três pontos de entrada no meu código. Abra uma decisão de
-              arquitetura, leia os testes da API ou examine um gráfico de entregas.
+              Explore uma decisão de arquitetura, os testes da API, um gráfico de
+              entregas ou o código que desenha o deserto dos Retsu.
             </p>
           </div>
           <a
@@ -967,6 +929,17 @@ return reply.code(201).send(result);</pre
               >
             </div>
           </article>
+          <article class="repository-row">
+            <div>
+              <h3><a class="repo-title" href="https://github.com/viniciuslks7/santuario-retsu" target="_blank" rel="noopener noreferrer">Santuário Retsu <span aria-hidden="true">↗</span></a></h3>
+              <p data-i18n="repoRetsu">Acompanhe no código como o relevo das dunas e a luz do céu dão forma ao deserto que você visita na demo.</p>
+              <span class="repo-stack">Three.js / React Three Fiber / TypeScript</span>
+            </div>
+            <div class="repo-links">
+              <a href="https://github.com/viniciuslks7/santuario-retsu/blob/main/frontend/src/components/scene/DesertEnvironment.tsx" target="_blank" rel="noopener noreferrer" data-i18n="retsuSceneSource">Código do deserto</a>
+              <a href="https://github.com/viniciuslks7/santuario-retsu/blob/main/docs/research.md" target="_blank" rel="noopener noreferrer" data-i18n="retsuArtNotes">Direção artística</a>
+            </div>
+          </article>
         </div>
         <div class="github-footer">
           <a
@@ -992,7 +965,7 @@ return reply.code(201).send(result);</pre
             </p>
             <h2 id="skills-title" data-i18n="skillsTitle">Ferramentas<br />de trabalho.</h2>
           </div>
-          <p data-i18n="skillsIntro">No trabalho com ERP, uso ADVPL, TLPP e SQL Server. Nos projetos públicos, aplico TypeScript às regras de uma carteira digital e Python ao consumo de uma API externa com cache por recurso.</p>
+          <p data-i18n="skillsIntro">No ERP da Ciplafe, trabalho com ADVPL, TLPP e SQL Server.</p>
         </div>
         <div class="skills-grid broader-skills">
           <article class="skill-panel reveal">
@@ -1177,6 +1150,9 @@ return reply.code(201).send(result);</pre
         <div class="dragon-scene" id="dragon">
           <div class="dragon-scene-heading">
             <h3 class="dragon-heading" data-i18n="dragonKicker">O dragão das credenciais</h3>
+            <button class="button button-light" id="dragon-toggle" type="button" aria-controls="dragon-stage">
+              Iniciar voo
+            </button>
             <button
               class="dragon-greet"
               id="dragon-greet"
@@ -1594,13 +1570,6 @@ return reply.code(201).send(result);</pre
               <button class="button button-primary" id="dragon-start">
                 <span data-i18n="dragonStart">Voar & entregar</span>
                 →</button
-              ><button
-                class="button button-light"
-                id="dragon-toggle"
-                aria-pressed="false"
-                data-i18n="dragonPause"
-              >
-                Pausar Ⅱ</button
               ><button
                 class="text-button"
                 id="dragon-reset"
@@ -3465,6 +3434,26 @@ return reply.code(201).send(result);</pre
       </button>
     </nav>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <dialog class="analytics-dialog" id="analytics-demo" aria-labelledby="analytics-demo-title">
+      <button class="dialog-close" type="button" data-close aria-label="Fechar" data-i18n-aria="closeLabel">×</button>
+      <h2 id="analytics-demo-title" data-i18n="analyticsDemoTitle">Quanto demora uma entrega?</h2>
+      <p class="analytics-intro" data-i18n="analyticsIntro">Dois bairros fictícios. A média simples dá o mesmo peso a cada bairro. A ponderada conta cada pedido.</p>
+      <dl class="analytics-neighborhoods">
+        <div><dt data-i18n="analyticsNorth">Bairro Norte</dt><dd><strong>20 min</strong><span data-i18n="analyticsFixedOrders">10 pedidos</span></dd></div>
+        <div><dt data-i18n="analyticsSouth">Bairro Sul</dt><dd><strong>40 min</strong><span id="analytics-south-count">90 pedidos</span></dd></div>
+      </dl>
+      <div class="analytics-control">
+        <label for="analytics-orders" data-i18n="analyticsInput">Pedidos no Sul</label>
+        <button type="button" id="analytics-equal" data-i18n="analyticsEqual">Igualar a 10 pedidos</button>
+        <input type="range" id="analytics-orders" min="1" max="100" step="1" value="90" />
+      </div>
+      <dl class="analytics-comparison">
+        <div><dt data-i18n="analyticsSimple">Média simples</dt><dd><strong id="analytics-simple">30 min</strong><span class="analytics-track" aria-hidden="true"><i></i></span></dd></div>
+        <div aria-live="polite" aria-atomic="true"><dt data-i18n="analyticsWeighted">Média ponderada</dt><dd><strong id="analytics-weighted">38 min</strong><span class="analytics-track" aria-hidden="true"><i id="analytics-weighted-bar"></i></span></dd></div>
+      </dl>
+      <p class="analytics-equation" id="analytics-equation">(10 × 20 + 90 × 40) ÷ 100 = 38 min</p>
+      <a class="analytics-source" href="https://github.com/viniciuslks7/Analytics-Dashboard/blob/main/frontend/src/components/Charts/DeliveryMetricsChart.tsx" target="_blank" rel="noopener noreferrer" data-i18n="analyticsSource">Ler o gráfico em React</a>
+    </dialog>
     <dialog class="appearance-dialog" id="appearance-dialog" aria-labelledby="appearance-title">
       <button class="dialog-close" type="button" data-close aria-label="Fechar" data-i18n-aria="closeLabel">×</button>
       <h2 id="appearance-title" data-i18n="appearanceTitle">Aparência</h2>
@@ -3558,6 +3547,20 @@ return reply.code(201).send(result);</pre
       </p>
     </dialog>
     <dialog
+      id="recepcao-imagem"
+      class="reception-preview"
+      aria-labelledby="recepcao-imagem-title">
+      <button type="button" class="dialog-close" data-close aria-label="Fechar" data-i18n-aria="closeLabel" autofocus>×</button>
+      <h2 id="recepcao-imagem-title" data-i18n="receptionName">Recepção da Ciplafe</h2>
+      <div class="reception-caption">
+        <p data-i18n="receptionImageCaption">Portaria com dados fictícios. Três visitas estão em aberto e um veículo está na rua.</p>
+        <button type="button" class="button button-light" id="recepcao-zoom" aria-controls="portaria-viewport" aria-pressed="false" data-i18n="receptionZoom">Tamanho original</button>
+      </div>
+      <div class="reception-viewport" id="portaria-viewport" tabindex="0" role="region" aria-label="Captura da tela de Portaria" data-i18n-aria="receptionImageLabel">
+        <img src="assets/recepcao-ciplafe.webp" width="1920" height="920" loading="lazy" alt="Há atalhos para chegadas e saídas, listas de visitas e veículos, e uma tabela com os movimentos do dia." />
+      </div>
+    </dialog>
+    <dialog
       id="project-dialog"
       class="dossier-dialog"
       aria-labelledby="project-dialog-title"
@@ -3571,6 +3574,11 @@ return reply.code(201).send(result);</pre
         ×
       </button>
       <div id="project-dialog-content"></div>
+      <div class="case-sharing">
+        <button type="button" class="text-button" id="project-share" data-i18n="caseShare">Copiar link do estudo</button>
+        <span id="project-share-status" role="status"></span>
+        <input id="project-share-url" type="url" readonly hidden aria-label="Link do estudo" data-i18n-aria="caseShareLabel" />
+      </div>
     </dialog>
     <dialog
       id="quick-dialog"
@@ -3608,7 +3616,7 @@ return reply.code(201).send(result);</pre
         </div>
         <div>
           <dt data-i18n="quickProjects">PARA EXPLORAR</dt>
-          <dd>Keel · Star Wars API · Auxilium · Analytics Dashboard</dd>
+          <dd>Keel · Star Wars API · Auxilium · Analytics Dashboard · Santuário Retsu</dd>
         </div>
       </dl>
       <div class="dialog-actions">
@@ -3650,7 +3658,7 @@ return reply.code(201).send(result);</pre
         aria-controls="command-options"
         aria-expanded="false"
         type="search"
-        placeholder="Buscar um capítulo ou ação…"
+        placeholder="Buscar projeto, tecnologia ou seção…"
         autocomplete="off"
         data-i18n-placeholder="commandPlaceholder"
       />

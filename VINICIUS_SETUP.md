@@ -1,5 +1,7 @@
 # Portfolio Personalizado - Vinicius Oliveira
 
+> Registro da primeira versão do portfólio. Para manter a versão atual, consulte o [README](README.md) e o [guia dos arquivos visuais](assets/README.md).
+
 ## ✅ Personalizações Realizadas
 
 ### 📝 **Informações Pessoais Atualizadas:**
